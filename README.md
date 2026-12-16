@@ -21,6 +21,13 @@ The site is pure HTML5, CSS3, and standalone SVG graphics—no build step, stati
 ├── collections.html            # Generic collection traits (collections-traits)
 ├── style.css                   # Restrained copper & slate typography and responsive layout
 ├── logo.svg                    # Vector Rust Amplify emblem (favicon, header, hero)
+├── favicon.ico                 # Multi-size browser favicon (16x16, 32x32, 48x48)
+├── favicon-32x32.png           # 32x32 raster PNG favicon
+├── apple-touch-icon.png        # 180x180 iOS/Safari touch icon
+├── icon-192.png                # 192x192 web app manifest icon
+├── icon-512.png                # 512x512 web app manifest icon
+├── site.webmanifest            # Web App Manifest (name, theme color, icons)
+├── og/                         # 1200x630 Open Graph & Twitter/X social preview PNGs + GitHub banner
 ├── logos/                      # Vector emblems of production projects using Amplify
 ├── diagrams/
 │   ├── cap-*.svg               # Technical feature highlight card illustrations
@@ -69,8 +76,9 @@ open index.html       # macOS
 This repository is pre-configured for GitHub Pages with the custom apex domain `amplify.rs`:
 
 - `CNAME` declares `amplify.rs` as the custom domain.
-- `.nojekyll` bypasses Jekyll so GitHub Pages serves static HTML, CSS, and SVG files verbatim.
-- `.github/workflows/deploy.yml` stages only the public site assets (`*.html`, `style.css`, `logo.svg`, `logos/`, `diagrams/`, `CNAME`, `.nojekyll`) and deploys them to GitHub Pages on pushes to `master` or `main`.
+- `.nojekyll` bypasses Jekyll so GitHub Pages serves static HTML, CSS, SVG, and PNG files verbatim.
+- `.github/workflows/deploy.yml` stages only the public site assets (`*.html`, `style.css`, `logo.svg`, `favicon.ico`, `favicon-32x32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest`, `og/`, `logos/`, `diagrams/`, `CNAME`, `.nojekyll`) and deploys them to GitHub Pages on pushes to `master` or `main`.
+- `og/github-social-preview.png` (`1280×640`) can also be uploaded directly under **Settings → General → Social preview** in the GitHub repository settings.
 
 ### DNS Configuration
 
