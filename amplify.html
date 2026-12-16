@@ -103,7 +103,7 @@
             <strong><code>Wrapper</code></strong>: defines <code>type Inner</code> along with <code>from_inner</code>, <code>as_inner</code>, <code>to_inner</code> (cloning when <code>Inner: Clone</code>), <code>into_inner</code>, and <code>copy</code> (when <code>Inner: Copy</code>)—implemented automatically by <a href="amplify-derive.html"><code>#[derive(Wrapper)]</code></a> and implemented out of the box for <code>confined::Array</code> and <code>Bytes*</code>.
           </li>
           <li>
-            <strong><code>WrapperMut</code></strong>: adds <code>as_inner_mut(&amp;mut self) -&gt; &amp;mut Self::Inner</code> for mutable newtypes.
+            <strong><code>WrapperMut</code></strong>: adds <code class="code-wrap">as_inner_mut(&amp;mut self) -&gt; &amp;mut Self::Inner</code> for mutable newtypes.
           </li>
           <li>
             <strong><code>ByteArray</code></strong> (re-exported from <a href="collections.html"><code>collections-traits</code></a>): uniform interface for cryptographic-grade fixed-size byte arrays (<code>from_slice</code>, <code>from_byte_array</code>, <code>to_byte_array</code>, <code>as_slice</code>).
@@ -112,20 +112,20 @@
 
         <h3>Multiple Blanket Implementations via Strategy Holders</h3>
         <p>
-          Rust’s trait coherence rules forbid writing two blanket implementations <code>impl&lt;T: BoundA&gt; MyTrait for T</code> and <code>impl&lt;T: BoundB&gt; MyTrait for T</code> because a future type might satisfy both bounds. <code>amplify::strategy::Holder&lt;T, S&gt;</code> (pioneered by Martin Habov&scaron;tiak) resolves this cleanly on stable Rust without runtime cost:
+          Rust’s trait coherence rules forbid writing two blanket implementations <code class="code-wrap">impl&lt;T: BoundA&gt; MyTrait for T</code> and <code class="code-wrap">impl&lt;T: BoundB&gt; MyTrait for T</code> because a future type might satisfy both bounds. <code class="code-wrap">amplify::strategy::Holder&lt;T, S&gt;</code> (pioneered by Martin Habov&scaron;tiak) resolves this cleanly on stable Rust without runtime cost:
         </p>
         <ul>
           <li>
-            Library authors define a marker <code>trait Strategy { type Strategy; }</code> and write a single blanket implementation of <code>MyTrait for T</code> delegating through <code>Holder&lt;&amp;T, T::Strategy&gt;</code>.
+            Library authors define a marker <code class="code-wrap">trait Strategy { type Strategy; }</code> and write a single blanket implementation of <code>MyTrait for T</code> delegating through <code>Holder&lt;&amp;T, T::Strategy&gt;</code>.
           </li>
           <li>
-            Each distinct blanket strategy implements <code>MyTrait for Holder&lt;&amp;T, StrategyMarker&gt;</code>—completely non-overlapping in the eyes of the compiler—while concrete or generic types select a strategy with a three-line <code>impl Strategy</code> block.
+            Each distinct blanket strategy implements <code class="code-wrap">MyTrait for Holder&lt;&amp;T, StrategyMarker&gt;</code>—completely non-overlapping in the eyes of the compiler—while concrete or generic types select a strategy with a three-line <code>impl Strategy</code> block.
           </li>
         </ul>
 
         <h3>Unboxed Composable Sum Errors</h3>
         <p>
-          When a small helper can fail in two or three distinct ways that do not merit defining a dedicated error enum or heap-allocating <code>Box&lt;dyn Error&gt;</code>, <code>amplify::error::MultiError&lt;A, B, C = Infallible&gt;</code> and <code>amplify::traits::IntoMultiError</code> combine two or three concrete <code>core::error::Error</code> types on the stack with zero-cost widening helpers (<code>from_a</code>, <code>from_b</code>, <code>from_c</code>, <code>with_second</code>, <code>with_third</code>).
+          When a small helper can fail in two or three distinct ways that do not merit defining a dedicated error enum or heap-allocating <code>Box&lt;dyn Error&gt;</code>, <code class="code-wrap">amplify::error::MultiError&lt;A, B, C = Infallible&gt;</code> and <code>amplify::traits::IntoMultiError</code> combine two or three concrete <code>core::error::Error</code> types on the stack with zero-cost widening helpers (<code>from_a</code>, <code>from_b</code>, <code>from_c</code>, <code>with_second</code>, <code>with_third</code>).
         </p>
 
         <h3>Type-Checked Zero, Empty, and Default Macros</h3>

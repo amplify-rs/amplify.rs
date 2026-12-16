@@ -99,7 +99,7 @@
 
         <h3>Byte-Counting Readers, Writers, and Infinite-Source Guards</h3>
         <p>
-          <code>ReadCounter&lt;R&gt;</code>, <code>WriteCounter&lt;W&gt;</code>, and bidirectional <code>IoCounter&lt;S&gt;</code> wrap any stream and record exact bytes transferred through the adapter. Dedicated constructors <code>ReadCounter::zeros()</code>, <code>ReadCounter::repeat(byte)</code>, and <code>ReadCounter::repeat_with_count(byte, initial)</code> provide repeating byte sources that explicitly reject unbounded <code>read_to_end</code> and <code>read_to_string</code> calls rather than exhausting memory, while <code>NullIo</code> supplies a zero-cost sink/empty endpoint.
+          <code>ReadCounter&lt;R&gt;</code>, <code>WriteCounter&lt;W&gt;</code>, and bidirectional <code>IoCounter&lt;S&gt;</code> wrap any stream and record exact bytes transferred through the adapter. Dedicated constructors <code>ReadCounter::zeros()</code>, <code>ReadCounter::repeat(byte)</code>, and <code class="code-wrap">ReadCounter::repeat_with_count(byte, initial)</code> provide repeating byte sources that explicitly reject unbounded <code>read_to_end</code> and <code>read_to_string</code> calls rather than exhausting memory, while <code>NullIo</code> supplies a zero-cost sink/empty endpoint.
         </p>
 
         <h3>Full-Duplex Stream Splitting and Pairing</h3>
@@ -109,7 +109,7 @@
 
         <h3>Seekable Deque Cursors with Write Limits</h3>
         <p>
-          <code>CursorDeque</code> implements <code>Read</code>, <code>Write</code>, and <code>Seek</code> over <code>VecDeque&lt;u8&gt;</code>, allowing callers to pop consumed front bytes without shifting buffer memory while still seeking and writing freely. When untrusted input controls seek offsets, <code>CursorDeque::with_write_limit(deque, max_end)</code> caps the maximum end position of writes—including any zero-filled gap created after seeking past the current buffer end—returning <code>ErrorKind::FileTooLarge</code> instead of allocating gigabytes of zeros.
+          <code>CursorDeque</code> implements <code>Read</code>, <code>Write</code>, and <code>Seek</code> over <code>VecDeque&lt;u8&gt;</code>, allowing callers to pop consumed front bytes without shifting buffer memory while still seeking and writing freely. When untrusted input controls seek offsets, <code class="code-wrap">CursorDeque::with_write_limit(deque, max_end)</code> caps the maximum end position of writes—including any zero-filled gap created after seeking past the current buffer end—returning <code>ErrorKind::FileTooLarge</code> instead of allocating gigabytes of zeros.
         </p>
         <p>
           In <code>no_std</code> environments with <code>alloc</code> enabled, <code>amplify_io</code> also exports <code>AsDequeRef</code> and <code>AsDequeMut</code> traits for generic access to <code>alloc::collections::VecDeque</code> buffers.

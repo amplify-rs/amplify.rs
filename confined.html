@@ -80,7 +80,7 @@
           Crate: <code>confined</code> &middot; Facade: <code>amplify::confined</code>, <code>amplify::array</code> &middot; Repository: <a href="https://github.com/rust-amplify/confined"><code>rust-amplify/confined</code></a> &middot; License: Apache-2.0
         </p>
         <p class="lead">
-          <code>confined</code> wraps standard, allocator-aware, and fixed-capacity Rust collections in a zero-overhead newtype—<code>Confined&lt;C, const MIN_LEN: usize, const MAX_LEN: usize&gt;</code>—making minimum and maximum element counts (or string byte lengths) part of the type signature across construction, iterator collection, and mutation.
+          <code>confined</code> wraps standard, allocator-aware, and fixed-capacity Rust collections in a zero-overhead newtype—<code class="code-wrap">Confined&lt;C, const MIN_LEN: usize, const MAX_LEN: usize&gt;</code>—making minimum and maximum element counts (or string byte lengths) part of the type signature across construction, iterator collection, and mutation.
         </p>
       </div>
 
@@ -90,7 +90,7 @@
           In standard Rust, a <code>Vec&lt;Key&gt;</code> or <code>BTreeMap&lt;Id, Entry&gt;</code> cannot express "non-empty", "between 1 and 15 signers", or "at most 65,535 bytes". Without type-level bounds, either every downstream function repeats defensive length checks, or serialization code risks silent truncation when casting <code>usize</code> lengths into wire prefixes.
         </p>
         <p>
-          <code>Confined&lt;C, MIN_LEN, MAX_LEN&gt;</code> has the exact memory layout of <code>C</code>. Input is validated once at the boundary, and every function receiving the confined value can rely on those bounds without runtime re-validation.
+          <code class="code-wrap">Confined&lt;C, MIN_LEN, MAX_LEN&gt;</code> has the exact memory layout of <code>C</code>. Input is validated once at the boundary, and every function receiving the confined value can rely on those bounds without runtime re-validation.
         </p>
 
         <figure class="diagram-figure">
@@ -197,14 +197,14 @@
       <section id="arrays">
         <h2>Fixed-Length Arrays and Cryptographic Byte Wrappers</h2>
         <p>
-          Alongside dynamically sized collections, <code>confined::array</code> (re-exported at the root of <code>amplify</code>) provides <code>Array&lt;T, const LEN: usize, const REVERSE_STR: bool&gt;</code> and fixed byte wrappers: <code>Bytes&lt;LEN&gt;</code>, <code>Bytes4</code>, <code>Bytes16</code>, <code>Bytes20</code>, <code>Bytes32</code>, <code>Bytes32StrRev</code> (displaying reversed hex for Bitcoin-style double-SHA identifiers), and <code>Bytes64</code>—complete with <a href="collections.html"><code>ByteArray</code></a> trait support, bitwise operators, hex parsing/formatting, Serde, and optional <code>rand</code> constructors.
+          Alongside dynamically sized collections, <code>confined::array</code> (re-exported at the root of <code>amplify</code>) provides <code class="code-wrap">Array&lt;T, const LEN: usize, const REVERSE_STR: bool&gt;</code> and fixed byte wrappers: <code>Bytes&lt;LEN&gt;</code>, <code>Bytes4</code>, <code>Bytes16</code>, <code>Bytes20</code>, <code>Bytes32</code>, <code>Bytes32StrRev</code> (displaying reversed hex for Bitcoin-style double-SHA identifiers), and <code>Bytes64</code>—complete with <a href="collections.html"><code>ByteArray</code></a> trait support, bitwise operators, hex parsing/formatting, Serde, and optional <code>rand</code> constructors.
         </p>
       </section>
 
       <section id="containers">
         <h2>Supported Containers and Cargo Features</h2>
         <p>
-          Built on <a href="collections.html"><code>collections-traits</code></a>, <code>Confined</code> wraps <code>Vec&lt;T, A&gt;</code> (including custom <code>core::alloc::Allocator</code> instances), <code>String</code>, <code>VecDeque</code>, <code>LinkedList</code>, <code>BinaryHeap</code>, <code>BTreeSet</code>, <code>BTreeMap</code>, <code>HashSet</code>, <code>HashMap</code>, plus optional <code>ascii::AsciiString</code> (<code>ascii</code>), <code>indexmap::{IndexSet, IndexMap}</code> (<code>indexmap</code>), <code>hashbrown::{HashSet, HashMap}</code> (<code>hashbrown</code>), and heap-free <code>heapless::{Vec, String, Deque, IndexSet, IndexMap}</code> (<code>heapless</code>).
+          Built on <a href="collections.html"><code>collections-traits</code></a>, <code>Confined</code> wraps <code>Vec&lt;T, A&gt;</code> (including custom <code>core::alloc::Allocator</code> instances), <code>String</code>, <code>VecDeque</code>, <code>LinkedList</code>, <code>BinaryHeap</code>, <code>BTreeSet</code>, <code>BTreeMap</code>, <code>HashSet</code>, <code>HashMap</code>, plus optional <code>ascii::AsciiString</code> (<code>ascii</code>), <code class="code-wrap">indexmap::{IndexSet, IndexMap}</code> (<code>indexmap</code>), <code class="code-wrap">hashbrown::{HashSet, HashMap}</code> (<code>hashbrown</code>), and heap-free <code class="code-wrap">heapless::{Vec, String, Deque, IndexSet, IndexMap}</code> (<code>heapless</code>).
         </p>
       </section>
 

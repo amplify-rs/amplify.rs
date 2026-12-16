@@ -114,7 +114,7 @@
                 Crate: <code>confined</code> &middot; Facade: <code>amplify::confined</code>, <code>amplify::array</code> &middot; <code>no_std</code> / <code>alloc</code> / <code>std</code>
               </p>
               <p>
-                Encodes size invariants in <code>Confined&lt;C, MIN_LEN, MAX_LEN&gt;</code> across standard, custom-allocator, and <code>heapless</code> containers. Enforces bounds on construction, short-circuiting iterators (<code>try_from_iter</code>), and mutation while unlocking infallible <code>first()</code> accessors, cast-free <code>u8</code>&ndash;<code>u32</code> lengths, and fixed <code>Array</code> / <code>Bytes*</code> types.
+                Encodes size invariants in <code class="code-wrap">Confined&lt;C, MIN_LEN, MAX_LEN&gt;</code> across standard, custom-allocator, and <code>heapless</code> containers. Enforces bounds on construction, short-circuiting iterators (<code>try_from_iter</code>), and mutation while unlocking infallible <code>first()</code> accessors, cast-free <code>u8</code>&ndash;<code>u32</code> lengths, and fixed <code>Array</code> / <code>Bytes*</code> types.
               </p>
               <p class="capability-cta">
                 <a class="more-link" href="confined.html">Read the <code>confined</code> guide &rarr;</a>
@@ -186,7 +186,7 @@
                 Crate: <code>amplify_derive</code> &middot; Facade: root derives (default <code>derive</code> feature) &middot; Zero-unsafe proc-macros
               </p>
               <p>
-                Eliminates repetitive boilerplate on stable Rust with <code>#[derive(Wrapper, WrapperMut)]</code> (selectively forwarding <code>Deref</code>, <code>DerefMut</code>, formatting, indexing, and arithmetic/bit operators), <code>#[derive(Display)]</code> (from format strings or doc comments), <code>#[derive(Error)]</code>, <code>#[derive(From)]</code>, <code>#[derive(Getters)]</code>, and <code>#[derive(AsAny)]</code>.
+                Eliminates repetitive boilerplate on stable Rust with <code class="code-wrap">#[derive(Wrapper, WrapperMut)]</code> (selectively forwarding <code>Deref</code>, <code>DerefMut</code>, formatting, indexing, and arithmetic/bit operators), <code>#[derive(Display)]</code> (from format strings or doc comments), <code>#[derive(Error)]</code>, <code>#[derive(From)]</code>, <code>#[derive(Getters)]</code>, and <code>#[derive(AsAny)]</code>.
               </p>
               <p class="capability-cta">
                 <a class="more-link" href="amplify-derive.html">Read the <code>amplify_derive</code> guide &rarr;</a>

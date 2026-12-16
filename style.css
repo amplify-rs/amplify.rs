@@ -628,6 +628,13 @@ code {
   color: #172536;
   padding: 0.09em 0.32em;
   border-radius: 3px;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+code.code-wrap {
+  white-space: normal;
   overflow-wrap: break-word;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
@@ -653,7 +660,9 @@ pre code {
   border: none;
   border-radius: 0;
   font-size: inherit;
+  white-space: pre;
   overflow-wrap: normal;
+  word-break: normal;
   -webkit-box-decoration-break: slice;
   box-decoration-break: slice;
 }
@@ -718,13 +727,6 @@ td {
   padding: 0.58rem 0.75rem;
   border-bottom: 1px solid var(--border-subtle);
   vertical-align: top;
-}
-
-th code,
-td code {
-  overflow-wrap: normal;
-  -webkit-box-decoration-break: slice;
-  box-decoration-break: slice;
 }
 
 th {

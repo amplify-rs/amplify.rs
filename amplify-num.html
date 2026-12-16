@@ -148,7 +148,7 @@
 
         <h3>Fixed-Width Signed and Unsigned Big Integers</h3>
         <p>
-          <code>BigInt&lt;const N: usize, const SIGNED: bool&gt;</code> represents fixed-size integers composed of <code>N</code> little-endian 64-bit limbs without heap allocation. Beyond the standard aliases (<code>u256</code>, <code>u512</code>, <code>u1024</code>, <code>i256</code>, <code>i512</code>, <code>i1024</code>), callers can instantiate any 64-bit multiple directly—such as <code>type U384 = BigInt&lt;6, false&gt;</code> for elliptic-curve field arithmetic.
+          <code class="code-wrap">BigInt&lt;const N: usize, const SIGNED: bool&gt;</code> represents fixed-size integers composed of <code>N</code> little-endian 64-bit limbs without heap allocation. Beyond the standard aliases (<code>u256</code>, <code>u512</code>, <code>u1024</code>, <code>i256</code>, <code>i512</code>, <code>i1024</code>), callers can instantiate any 64-bit multiple directly—such as <code class="code-wrap">type U384 = BigInt&lt;6, false&gt;</code> for elliptic-curve field arithmetic.
         </p>
       </section>
 

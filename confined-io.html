@@ -99,7 +99,7 @@
 
         <h3>Confined Stream Readers</h3>
         <p>
-          <code>ConfinedReader&lt;R, const MIN: usize, const MAX: usize&gt;</code> wraps any <code>std::io::Read</code> source and guarantees that total bytes read fall within <code>MIN..=MAX</code>:
+          <code class="code-wrap">ConfinedReader&lt;R, const MIN: usize, const MAX: usize&gt;</code> wraps any <code>std::io::Read</code> source and guarantees that total bytes read fall within <code>MIN..=MAX</code>:
         </p>
         <ul>
           <li>
@@ -115,7 +115,7 @@
 
         <h3>Confined Stream Writers</h3>
         <p>
-          <code>ConfinedWriter&lt;W, const MIN: usize, const MAX: usize&gt;</code> wraps any <code>std::io::Write</code> sink:
+          <code class="code-wrap">ConfinedWriter&lt;W, const MIN: usize, const MAX: usize&gt;</code> wraps any <code>std::io::Write</code> sink:
         </p>
         <ul>
           <li>
@@ -128,7 +128,7 @@
 
         <h3>Bidirectional Confined Streams</h3>
         <p>
-          <code>ConfinedIo&lt;S, const READ_MIN: usize, const READ_MAX: usize, const WRITE_MIN: usize, const WRITE_MAX: usize&gt;</code> enforces independent read and write bounds on full-duplex transports (such as TCP or Unix streams) and splits cleanly into <code>(ConfinedReader, ConfinedWriter)</code> halves via <a href="amplify-io.html"><code>amplify_io::SplitIo</code></a>, reuniting via <code>ConfinedIo::join</code> with full byte counts preserved.
+          <code class="code-wrap">ConfinedIo&lt;S, const READ_MIN: usize, const READ_MAX: usize, const WRITE_MIN: usize, const WRITE_MAX: usize&gt;</code> enforces independent read and write bounds on full-duplex transports (such as TCP or Unix streams) and splits cleanly into <code class="code-wrap">(ConfinedReader, ConfinedWriter)</code> halves via <a href="amplify-io.html"><code>amplify_io::SplitIo</code></a>, reuniting via <code>ConfinedIo::join</code> with full byte counts preserved.
         </p>
       </section>
 

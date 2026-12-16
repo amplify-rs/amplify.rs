@@ -87,7 +87,7 @@
       <section id="overview">
         <h2>Declarative Attribute Grammars for Procedural Macros</h2>
         <p>
-          Writing a custom <code>#[derive(...)]</code> macro in Rust is straightforward until helper attributes enter the picture: supporting bare flags (<code>#[getter(skip)]</code>), defaulted options (<code>#[getter(as_mut)]</code> vs <code>#[getter(as_mut = "_mut_ref")]</code>), required typed parameters (<code>#[getter(base_name = "id")]</code>), unnamed type lists, and mutually exclusive combinations quickly turns procedural macro crates into hundreds of lines of imperative parsing logic.
+          Writing a custom <code>#[derive(...)]</code> macro in Rust is straightforward until helper attributes enter the picture: supporting bare flags (<code>#[getter(skip)]</code>), defaulted options (<code>#[getter(as_mut)]</code> vs <code class="code-wrap">#[getter(as_mut = "_mut_ref")]</code>), required typed parameters (<code>#[getter(base_name = "id")]</code>), unnamed type lists, and mutually exclusive combinations quickly turns procedural macro crates into hundreds of lines of imperative parsing logic.
         </p>
         <p>
           <code>amplify_syn</code> separates <em>declaring</em> an attribute’s legal syntax from <em>consuming</em> its values, powering <a href="amplify-derive.html"><code>amplify_derive</code></a> as well as downstream procedural macro crates such as <code>strict_encoding_derive</code> and <code>commit_encoding_derive</code>.
