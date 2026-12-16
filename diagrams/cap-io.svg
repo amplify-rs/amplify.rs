@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 136" role="img" aria-label="IoCounter, SplitIo duplex splitting, and CursorDeque seekable buffer in amplify_io">
+  <defs>
+    <marker id="arr-io" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2c5270"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #f7f9fc; }
+    .box { fill: #ffffff; stroke: #1e293b; stroke-width: 1.3; }
+    .shade { fill: #fff1e6; stroke: #c24600; stroke-width: 1.3; }
+    .sep { stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 3 3; }
+    .flow { fill: none; stroke: #2c5270; stroke-width: 1.2; marker-end: url(#arr-io); }
+    .seek { fill: none; stroke: #2c5270; stroke-width: 1.2; marker-start: url(#arr-io); marker-end: url(#arr-io); }
+    .mono { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 10px; font-weight: 600; fill: #0f172a; }
+    .mono-sm { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 9px; fill: #334155; }
+    .label { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10px; fill: #334155; }
+  </style>
+
+  <rect class="bg" width="420" height="136"/>
+
+  <!-- Left half: IoCounter + SplitIo duplex splitting -->
+  <text class="mono" x="16" y="22">IoCounter &amp; SplitIo</text>
+
+  <rect class="box" x="16" y="46" width="84" height="44"/>
+  <text class="mono" x="58" y="64" text-anchor="middle">Duplex Io</text>
+  <text class="mono-sm" x="58" y="80" text-anchor="middle">R:n · W:m</text>
+
+  <path class="flow" d="M 100 60 L 118 60 L 118 44 L 132 44"/>
+  <path class="flow" d="M 100 76 L 118 76 L 118 92 L 132 92"/>
+
+  <rect class="shade" x="134" y="30" width="64" height="28"/>
+  <text class="mono" x="166" y="48" text-anchor="middle">Read</text>
+
+  <rect class="box" x="134" y="78" width="64" height="28"/>
+  <text class="mono" x="166" y="96" text-anchor="middle">Write</text>
+
+  <text class="label" x="107" y="122" text-anchor="middle">Counted &amp; split halves</text>
+
+  <!-- Center divider -->
+  <line class="sep" x1="212" y1="14" x2="212" y2="124"/>
+
+  <!-- Right half: CursorDeque seekable deque buffer -->
+  <text class="mono" x="226" y="22">CursorDeque</text>
+
+  <!-- Deque cells -->
+  <rect class="box" x="236" y="44" width="24" height="28"/>
+  <rect class="shade" x="260" y="44" width="24" height="28"/>
+  <rect class="shade" x="284" y="44" width="24" height="28"/>
+  <rect class="shade" x="308" y="44" width="24" height="28"/>
+  <rect class="shade" x="332" y="44" width="24" height="28"/>
+  <rect class="box" x="356" y="44" width="24" height="28"/>
+
+  <!-- Front / Back growth arrows -->
+  <line class="flow" x1="236" y1="36" x2="222" y2="36"/>
+  <line class="flow" x1="380" y1="36" x2="394" y2="36"/>
+  <text class="mono-sm" x="250" y="38">front</text>
+  <text class="mono-sm" x="348" y="38">back</text>
+
+  <!-- Seek cursor pointer -->
+  <polygon points="308,80 303,73 313,73" fill="#c24600"/>
+  <line class="seek" x1="262" y1="88" x2="354" y2="88"/>
+  <text class="mono-sm" x="308" y="102" text-anchor="middle">Seek · max_pos</text>
+  <text class="label" x="314" y="122" text-anchor="middle">Cloneable IoError</text>
+</svg>

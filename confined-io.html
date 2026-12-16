@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compile-Time Bounded Streams and I/O — confined_io — Rust Amplify</title>
+  <meta name="description" content="Developer guide to confined_io: stateful MIN..=MAX byte-bounded std::io adapters ConfinedReader, ConfinedWriter, and ConfinedIo with direct Confined buffer integration.">
+  <meta name="author" content="UBIDECO Labs, Institute for Distributed and Cognitive Computing, Switzerland">
+  <link rel="canonical" href="https://amplify.rs/confined-io.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Rust Amplify">
+  <meta property="og:title" content="Compile-Time Bounded Streams and I/O — confined_io">
+  <meta property="og:description" content="Stateful MIN..=MAX byte-counting std::io readers, writers, and bidirectional streams integrated with Confined collections.">
+  <meta property="og:url" content="https://amplify.rs/confined-io.html">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <div class="brand-bar">
+        <a class="brand" href="index.html">
+          <img class="brand-logo" src="logo.svg" width="38" height="38" alt="Rust Amplify emblem">
+          <span class="brand-name">Rust Amplify</span>
+        </a>
+        <p class="brand-links">
+          <a href="https://github.com/rust-amplify">GitHub</a>
+          <span class="sep">&middot;</span>
+          <a href="https://crates.io/crates/amplify">crates.io</a>
+          <span class="sep">&middot;</span>
+          <a href="https://docs.rs/amplify">docs.rs</a>
+          <span class="sep">&middot;</span>
+          <a href="https://ubideco.org">UBIDECO Labs</a>
+        </p>
+      </div>
+
+      <nav class="site-nav" aria-label="Site navigation">
+        <div class="nav-primary">
+          <a href="index.html">Overview</a>
+          <a href="architecture.html">Architecture &amp; Usage</a>
+          <a href="adoption.html">Users &amp; Popularity</a>
+        </div>
+        <div class="nav-crates">
+          <span class="nav-label">Crates:</span>
+          <a href="amplify-num.html">amplify_num</a>
+          <a href="confined.html">confined</a>
+          <a href="confined-io.html" aria-current="page">confined_io</a>
+          <a href="amplify-io.html">amplify_io</a>
+          <a href="amplify-syn.html">amplify_syn</a>
+          <a href="amplify-derive.html">amplify_derive</a>
+          <a href="amplify.html">amplify</a>
+          <a href="collections.html">collections-traits</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <div class="page-intro">
+        <h1>Compile-Time Bounded Streams and I/O</h1>
+        <p class="crate-meta">
+          Crate: <code>confined_io</code> &middot; Facade: <code>amplify::confined_io</code>, <code>amplify::io</code> &middot; Repository: <a href="https://github.com/rust-amplify/confined"><code>rust-amplify/confined</code></a> (<code>io/</code>) &middot; License: Apache-2.0
+        </p>
+        <p class="lead">
+          <code>confined_io</code> brings the compile-time <code>MIN..=MAX</code> guarantees of <a href="confined.html"><code>confined</code></a> directly to stateful <code>std::io</code> readers, writers, and full-duplex streams—stopping oversized transfers before memory is exhausted or downstream frames are corrupted.
+        </p>
+      </div>
+
+      <section id="rationale">
+        <h2>Enforcing Wire Bounds During Streaming</h2>
+        <p>
+          When decoding or encoding framed binary protocols over sockets, pipes, or files, validating a buffer’s size <em>after</em> calling <code>read_to_end</code> is too late: an attacker can exhaust heap memory with an unbounded payload, or an unconstrained reader can consume bytes belonging to the next message on the wire. Conversely, writing fewer bytes than a header promised leaves a stream half-written.
+        </p>
+        <p>
+          <code>confined_io</code> wraps streams in const-generic byte-counting state machines built on <a href="amplify-io.html"><code>amplify_io</code></a>, enforcing minimum and maximum byte transfer limits while the I/O is in progress.
+        </p>
+      </section>
+
+      <section id="adapters">
+        <h2>Bounded Readers, Writers, and Duplex Streams</h2>
+
+        <h3>Confined Stream Readers</h3>
+        <p>
+          <code>ConfinedReader&lt;R, const MIN: usize, const MAX: usize&gt;</code> wraps any <code>std::io::Read</code> source and guarantees that total bytes read fall within <code>MIN..=MAX</code>:
+        </p>
+        <ul>
+          <li>
+            <strong>Zero over-read past <code>MAX</code></strong>: read requests are clamped to remaining allowance so bytes belonging to subsequent frames stay untouched in the underlying reader.
+          </li>
+          <li>
+            <strong>Minimum-length verification</strong>: premature EOF before <code>MIN</code> bytes are transferred surfaces as a typed bound violation rather than silently returning a truncated buffer.
+          </li>
+          <li>
+            <strong>Direct confined collection decoding</strong>: with the default <code>confined</code> feature active, <code>ConfinedReader::read_confined</code> and <code>read_confined_string</code> stream directly into a <code>Confined&lt;Vec&lt;u8&gt;, MIN, MAX&gt;</code> or <code>Confined&lt;String, MIN, MAX&gt;</code>.
+          </li>
+        </ul>
+
+        <h3>Confined Stream Writers</h3>
+        <p>
+          <code>ConfinedWriter&lt;W, const MIN: usize, const MAX: usize&gt;</code> wraps any <code>std::io::Write</code> sink:
+        </p>
+        <ul>
+          <li>
+            <strong>Pre-write upper bound check</strong>: writes that would push the cumulative byte count past <code>MAX</code> are rejected <em>before</em> mutating the underlying writer.
+          </li>
+          <li>
+            <strong>Finalization into confined buffers</strong>: <code>ConfinedWriter::cursor_deque()</code> and <code>into_confined()</code> verify that at least <code>MIN</code> bytes were written before yielding the completed confined buffer or inner sink.
+          </li>
+        </ul>
+
+        <h3>Bidirectional Confined Streams</h3>
+        <p>
+          <code>ConfinedIo&lt;S, const READ_MIN: usize, const READ_MAX: usize, const WRITE_MIN: usize, const WRITE_MAX: usize&gt;</code> enforces independent read and write bounds on full-duplex transports (such as TCP or Unix streams) and splits cleanly into <code>(ConfinedReader, ConfinedWriter)</code> halves via <a href="amplify-io.html"><code>amplify_io::SplitIo</code></a>, reuniting via <code>ConfinedIo::join</code> with full byte counts preserved.
+        </p>
+      </section>
+
+      <section id="aliases-and-errors">
+        <h2>Size Aliases and Typed Error Recovery</h2>
+        <p>
+          Matching <a href="confined.html"><code>confined</code></a>’s naming conventions, <code>confined_io</code> exports ready-made aliases across every width tier:
+        </p>
+        <ul>
+          <li>
+            <strong>Tiered stream aliases</strong>: <code>TinyReader</code> / <code>TinyWriter</code> / <code>TinyIo</code> (<code>0..=U8MAX</code>), <code>SmallReader</code> / <code>SmallWriter</code> / <code>SmallIo</code> (<code>0..=U16MAX</code>), <code>MediumReader</code> / <code>MediumWriter</code> / <code>MediumIo</code> (<code>0..=U24MAX</code>), <code>LargeReader</code> / <code>LargeWriter</code> / <code>LargeIo</code> (<code>0..=U32MAX</code>), and <code>NonEmptyReader</code> / <code>NonEmptyWriter</code> / <code>NonEmptyIo</code> (<code>1..=MAX</code>).
+          </li>
+          <li>
+            <strong>Round-trip error extraction</strong>: bound failures produce <code>ConfinedIoError</code> and <code>UnfinishedIoError&lt;S&gt;</code> (preserving the underlying stream handle on incomplete finalization) and convert cleanly to and from <code>std::io::Error</code>, <code>amplify_io::IoError</code>, and <code>confined::Error</code>.
+          </li>
+        </ul>
+      </section>
+
+      <section id="accounting">
+        <h2>Accounting Model and Cargo Features</h2>
+        <p>
+          <code>confined_io</code> requires <code>std</code> and is enabled automatically by <code>amplify</code>’s default <code>std</code> feature (accessible under both <code>amplify::io</code> and <code>amplify::confined_io</code>). Standalone callers who only need bounded <code>std::io</code> streams without <code>Confined</code> containers can set <code>default-features = false</code> to omit the <code>confined</code> dependency. Note that byte accounting tracks transfers performed through the confined adapter itself; bypassing the wrapper via raw OS descriptors or <code>as_unconfined()</code> performs uncounted I/O.
+        </p>
+      </section>
+
+      <section id="examples">
+        <h2>Code Examples</h2>
+
+        <h3>Reading Framed Payloads Directly into Confined Buffers</h3>
+        <pre><code>use std::io::Cursor;
+use amplify::confined::Confined;
+use amplify::io::{ConfinedReader, ConfinedWriter};
+
+// Reads between 1 and 8 bytes into a Confined&lt;Vec&lt;u8&gt;, 1, 8&gt;:
+let payload: Confined&lt;Vec&lt;u8&gt;, 1, 8&gt; =
+    ConfinedReader::&lt;_, 1, 8&gt;::read_confined(Cursor::new(b"frame"))?;
+assert_eq!(payload.as_slice(), b"frame");
+
+// Accumulates bounded output in a deque cursor and finalizes into Confined:
+let mut writer = ConfinedWriter::&lt;_, 2, 8&gt;::cursor_deque();
+std::io::Write::write_all(&amp;mut writer, b"abcd")?;
+let deque = writer.into_confined()?;
+assert_eq!(deque.len(), 4);
+# Ok::&lt;(), std::io::Error&gt;(())</code></pre>
+
+        <h3>Bounded Writing and Duplex Stream Splitting</h3>
+        <pre><code>use std::io::{Cursor, Read, Write};
+use amplify::io::{ConfinedIo, IoCounter, IoPair};
+
+let duplex = ConfinedIo::&lt;_, 2, 8, 2, 8&gt;::new(IoCounter::from_pair(
+    Cursor::new(b"pong".as_slice()),
+    Vec::&lt;u8&gt;::new(),
+));
+
+let (mut reader, mut writer) = duplex.split()?;
+let mut reply = [0u8; 4];
+reader.read_exact(&amp;mut reply)?;
+writer.write_all(b"ok")?;
+
+let reunited = ConfinedIo::&lt;IoCounter&lt;IoPair&lt;_, _&gt;&gt;, 2, 8, 2, 8&gt;::join(reader, writer);
+assert_eq!(reunited.counts(), (4, 2));
+# Ok::&lt;(), std::io::Error&gt;(())</code></pre>
+      </section>
+
+      <nav class="page-pager" aria-label="Adjacent pages">
+        <a href="confined.html">&larr; Previous: <code>confined</code></a>
+        <a href="amplify-io.html">Next: <code>amplify_io</code> &rarr;</a>
+      </nav>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        &copy; 2019&ndash;2026 <a href="https://ubideco.org">UBIDECO Labs</a>, Institute for Distributed and Cognitive Computing, Switzerland.
+      </p>
+      <p>
+        Open-source software from the <a href="https://github.com/rust-amplify">rust-amplify</a> organization (<a href="https://ubideco.org">ubideco.org</a>), distributed under the MIT and Apache-2.0 licenses. Pure HTML5 &amp; CSS3 &mdash; no JavaScript, animations, cookies, or trackers.
+      </p>
+    </footer>
+  </div>
+</body>
+</html>

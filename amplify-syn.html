@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Advanced Macros for Declarative Derivation Statements — amplify_syn — Rust Amplify</title>
+  <meta name="description" content="Developer guide to amplify_syn: declarative attribute grammar rules (AttrReq, ParametrizedAttr, ArgValueReq, ValueClass) and span-accurate error reporting for Rust procedural derive macros.">
+  <meta name="author" content="UBIDECO Labs, Institute for Distributed and Cognitive Computing, Switzerland">
+  <link rel="canonical" href="https://amplify.rs/amplify-syn.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Rust Amplify">
+  <meta property="og:title" content="Advanced Macros for Declarative Derivation Statements — amplify_syn">
+  <meta property="og:description" content="Declarative attribute grammar rules and checked ParametrizedAttr extraction built on syn for Rust procedural macros.">
+  <meta property="og:url" content="https://amplify.rs/amplify-syn.html">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <div class="brand-bar">
+        <a class="brand" href="index.html">
+          <img class="brand-logo" src="logo.svg" width="38" height="38" alt="Rust Amplify emblem">
+          <span class="brand-name">Rust Amplify</span>
+        </a>
+        <p class="brand-links">
+          <a href="https://github.com/rust-amplify">GitHub</a>
+          <span class="sep">&middot;</span>
+          <a href="https://crates.io/crates/amplify">crates.io</a>
+          <span class="sep">&middot;</span>
+          <a href="https://docs.rs/amplify">docs.rs</a>
+          <span class="sep">&middot;</span>
+          <a href="https://ubideco.org">UBIDECO Labs</a>
+        </p>
+      </div>
+
+      <nav class="site-nav" aria-label="Site navigation">
+        <div class="nav-primary">
+          <a href="index.html">Overview</a>
+          <a href="architecture.html">Architecture &amp; Usage</a>
+          <a href="adoption.html">Users &amp; Popularity</a>
+        </div>
+        <div class="nav-crates">
+          <span class="nav-label">Crates:</span>
+          <a href="amplify-num.html">amplify_num</a>
+          <a href="confined.html">confined</a>
+          <a href="confined-io.html">confined_io</a>
+          <a href="amplify-io.html">amplify_io</a>
+          <a href="amplify-syn.html" aria-current="page">amplify_syn</a>
+          <a href="amplify-derive.html">amplify_derive</a>
+          <a href="amplify.html">amplify</a>
+          <a href="collections.html">collections-traits</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <div class="page-intro">
+        <h1>Advanced Macros for Declarative Derivation Statements</h1>
+        <p class="crate-meta">
+          Crate: <code>amplify_syn</code> &middot; Facade: <code>amplify::proc_attr</code> (<code>proc_attr</code> feature) &middot; Repository: <a href="https://github.com/rust-amplify/amplify-derive"><code>rust-amplify/amplify-derive</code></a> (<code>syn/</code>) &middot; <a href="https://crates.io/crates/amplify_syn">crates.io</a> &middot; <a href="https://docs.rs/amplify_syn">docs.rs</a> &middot; License: Apache-2.0
+        </p>
+        <p class="lead">
+          <code>amplify_syn</code> replaces fragile procedural-macro token loops with a declarative attribute grammar engine built on <code>syn</code>—letting derive authors state what custom <code>#[attr(...)]</code> derivation statements may contain and reading validated, default-populated structures with span-accurate compiler diagnostics.
+        </p>
+      </div>
+
+      <section id="overview">
+        <h2>Declarative Attribute Grammars for Procedural Macros</h2>
+        <p>
+          Writing a custom <code>#[derive(...)]</code> macro in Rust is straightforward until helper attributes enter the picture: supporting bare flags (<code>#[getter(skip)]</code>), defaulted options (<code>#[getter(as_mut)]</code> vs <code>#[getter(as_mut = "_mut_ref")]</code>), required typed parameters (<code>#[getter(base_name = "id")]</code>), unnamed type lists, and mutually exclusive combinations quickly turns procedural macro crates into hundreds of lines of imperative parsing logic.
+        </p>
+        <p>
+          <code>amplify_syn</code> separates <em>declaring</em> an attribute’s legal syntax from <em>consuming</em> its values, powering <a href="amplify-derive.html"><code>amplify_derive</code></a> as well as downstream procedural macro crates such as <code>strict_encoding_derive</code> and <code>commit_encoding_derive</code>.
+        </p>
+      </section>
+
+      <section id="architecture">
+        <h2>Core Rule and Extraction Architecture</h2>
+
+        <h3>Stating Attribute Rules Up Front</h3>
+        <p>
+          An <code>AttrReq</code> builder describes the complete schema of a helper attribute before inspecting a single token:
+        </p>
+        <ul>
+          <li>
+            <strong>Named argument rules (<code>ArgValueReq</code> &amp; <code>ValueClass</code>)</strong>: declares each permitted named argument as <code>Prohibited</code> (pure boolean flag), <code>Optional</code>, <code>Required</code> with a specific <code>ValueClass</code> (string literal, integer, boolean, path, type, or expression), or <code>with_default</code> (so writing <code>#[attr(flag)]</code> automatically supplies a default value when omitted).
+          </li>
+          <li>
+            <strong>Unnamed positional lists (<code>ListReq</code>)</strong>: constrains unnamed arguments such as trait names in <code>#[wrapper(Deref, Hex)]</code> or conversion source types in <code>#[from(io::Error)]</code>.
+          </li>
+          <li>
+            <strong>Mutual exclusion rules (<code>conflict</code>)</strong>: declares incompatible flag groups—for example, forbidding <code>skip</code> alongside <code>prefix</code>, <code>as_mut</code>, or <code>base_name</code>—so invalid combinations are rejected automatically.
+          </li>
+        </ul>
+
+        <h3>Reading Checked Attributes</h3>
+        <p>
+          Applying an <code>AttrReq</code> to a slice of <code>syn::Attribute</code> items yields a checked <code>ParametrizedAttr</code> containing only permitted arguments with defaults already materialized. Macro authors choose the cardinality that matches their semantics:
+        </p>
+        <ul>
+          <li>
+            <strong><code>rules.single(&amp;attrs)</code></strong>: requires at most one occurrence of the attribute on the target item.
+          </li>
+          <li>
+            <strong><code>rules.merged(&amp;attrs)</code></strong>: merges arguments across repeated occurrences (such as multiple <code>#[getter(...)]</code> lines on a single field) while detecting duplicate or conflicting keys.
+          </li>
+          <li>
+            <strong><code>rules.each(&amp;attrs)</code></strong>: validates each attribute occurrence independently (ideal for repeatable attributes like multiple <code>#[from(Type)]</code> declarations on an enum variant).
+          </li>
+        </ul>
+
+        <h3>Span-Accurate User Errors vs Macro Self-Checks</h3>
+        <p>
+          <code>amplify_syn</code> distinguishes user syntax mistakes from bugs inside the derive macro itself:
+        </p>
+        <ul>
+          <li>
+            <strong>Never panics on user input</strong>: unknown keys, wrong literal types, missing required values, and conflicting flags become <code>syn::Error</code> values anchored to the exact offending token span. All errors within an attribute—and across all fields or variants via <code>collect_all</code>—are reported together in a single compiler pass.
+          </li>
+          <li>
+            <strong>Immediate failure on macro typos</strong>: querying a <code>ParametrizedAttr</code> for an argument name that was never declared in its <code>AttrReq</code> panics immediately, catching misspelled argument names in the macro author’s very first unit test.
+          </li>
+        </ul>
+      </section>
+
+      <section id="grammar">
+        <h2>Supported Attribute Forms and Value Classes</h2>
+        <p>
+          Underneath the rule engine, low-level AST types (<code>Attr</code>, <code>Form</code>, <code>Arg</code>, <code>NamedArg</code>, and <code>Value</code>) uniformly parse all three standard Rust attribute shapes—bare <code>#[name]</code>, key-value <code>#[name = value]</code>, and parenthesized <code>#[name(...)]</code>—supporting literals, paths, Rust types, and nested <code>key = value</code> pairs, alongside the <code>ident!</code> formatting macro when re-exported through <code>amplify::proc_attr</code>.
+        </p>
+      </section>
+
+      <section id="usage">
+        <h2>Cargo Setup and Usage in Derive Crates</h2>
+        <pre><code># Direct dependency inside a proc-macro crate (built on syn 3)
+[dependencies]
+amplify_syn = "3.0.0-beta.1"
+syn = "3"
+quote = "1"
+
+# Or via the amplify umbrella crate
+[dependencies]
+amplify = { version = "5.0.0-beta.2", default-features = false, features = ["proc_attr"] }</code></pre>
+
+        <pre><code>use amplify_syn::{ArgValueReq, AttrReq, ValueClass};
+
+// Declarative schema for `#[getter(prefix = "get_", as_mut, skip, base_name = "id")]`:
+let rules = AttrReq::new("getter")
+    .arg("prefix", ArgValueReq::with_default(""))      // bare `prefix` -&gt; `prefix = ""`
+    .arg("as_mut", ArgValueReq::with_default("_mut"))  // bare `as_mut` -&gt; `as_mut = "_mut"`
+    .arg("skip", ArgValueReq::Prohibited)              // boolean flag only
+    .arg("base_name", ArgValueReq::required(ValueClass::Str))
+    .conflict("skip", &amp;["prefix", "as_mut", "base_name"]);
+
+// Validate and merge all `#[getter(...)]` attributes on a struct field:
+let getter = rules.merged(&amp;field.attrs)?;
+let skip: bool = getter.has("skip");
+let prefix = getter.str("prefix").map(|lit| lit.value());</code></pre>
+      </section>
+
+      <nav class="page-pager" aria-label="Adjacent pages">
+        <a href="amplify-io.html">&larr; Previous: <code>amplify_io</code></a>
+        <a href="amplify-derive.html">Next: <code>amplify_derive</code> &rarr;</a>
+      </nav>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        &copy; 2019&ndash;2026 <a href="https://ubideco.org">UBIDECO Labs</a>, Institute for Distributed and Cognitive Computing, Switzerland.
+      </p>
+      <p>
+        Open-source software from the <a href="https://github.com/rust-amplify">rust-amplify</a> organization (<a href="https://ubideco.org">ubideco.org</a>), distributed under the MIT and Apache-2.0 licenses. Pure HTML5 &amp; CSS3 &mdash; no JavaScript, animations, cookies, or trackers.
+      </p>
+    </footer>
+  </div>
+</body>
+</html>

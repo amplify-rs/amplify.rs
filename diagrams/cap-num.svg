@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 136" role="img" aria-label="Bit-sized integers, custom wire widths, and fixed-width big integers in amplify_num">
+  <style>
+    .bg { fill: #f7f9fc; }
+    .box { fill: #ffffff; stroke: #1e293b; stroke-width: 1.35; }
+    .shade { fill: #fff1e6; stroke: #c24600; stroke-width: 1.4; }
+    .pill { fill: #eef3f8; stroke: #2c5270; stroke-width: 1.15; }
+    .div { stroke: #1e293b; stroke-width: 1.1; }
+    .byte-div { stroke: #64748b; stroke-width: 1; stroke-dasharray: 2.5 2; }
+    .tick { stroke: #64748b; stroke-width: 0.9; }
+    .mono { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 11px; font-weight: 600; fill: #0f172a; }
+    .mono-sm { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 9.5px; fill: #334155; }
+    .label { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10.5px; fill: #334155; }
+  </style>
+
+  <rect class="bg" width="420" height="136"/>
+
+  <!-- Row 1: Sub-byte bit-sized registers (u1..u7) -->
+  <g transform="translate(18, 16)">
+    <rect class="shade" x="0" y="4" width="28" height="24"/>
+    <rect class="box" x="28" y="4" width="54" height="24"/>
+    <rect class="box" x="82" y="4" width="110" height="24"/>
+    <!-- Bit ruler ticks across 8-bit container -->
+    <line class="tick" x1="28" y1="0" x2="28" y2="4"/>
+    <line class="tick" x1="55" y1="1" x2="55" y2="4"/>
+    <line class="tick" x1="82" y1="0" x2="82" y2="4"/>
+    <line class="tick" x1="104" y1="1" x2="104" y2="4"/>
+    <line class="tick" x1="126" y1="1" x2="126" y2="4"/>
+    <line class="tick" x1="148" y1="1" x2="148" y2="4"/>
+    <line class="tick" x1="170" y1="1" x2="170" y2="4"/>
+    <text class="mono" x="14" y="20" text-anchor="middle">u1</text>
+    <text class="mono" x="55" y="20" text-anchor="middle">u2</text>
+    <text class="mono" x="137" y="20" text-anchor="middle">u5</text>
+    <text class="mono" x="204" y="16">u1 .. u7</text>
+    <text class="label" x="204" y="28">Sub-byte checked widths</text>
+  </g>
+
+  <!-- Row 2: Custom multi-byte wire widths (u10..u56, e.g. u24) -->
+  <g transform="translate(18, 54)">
+    <rect class="box" x="0" y="2" width="222" height="24"/>
+    <line class="byte-div" x1="74" y1="2" x2="74" y2="26"/>
+    <line class="byte-div" x1="148" y1="2" x2="148" y2="26"/>
+    <text class="mono-sm" x="37" y="18" text-anchor="middle">octet</text>
+    <text class="mono" x="111" y="18" text-anchor="middle">u24</text>
+    <text class="mono-sm" x="185" y="18" text-anchor="middle">octet</text>
+    <text class="mono" x="234" y="14">u10 .. u56</text>
+    <text class="label" x="234" y="26">Exact framing &amp; protocol ints</text>
+  </g>
+
+  <!-- Row 3: Fixed-width multi-limb BigInt (u256..i1024) + Overflow traits -->
+  <g transform="translate(18, 92)">
+    <rect class="box" x="0" y="2" width="248" height="26"/>
+    <rect class="shade" x="0" y="2" width="54" height="26"/>
+    <line class="div" x1="54" y1="2" x2="54" y2="28"/>
+    <line class="div" x1="108" y1="2" x2="108" y2="28"/>
+    <line class="div" x1="194" y1="2" x2="194" y2="28"/>
+    <text class="mono-sm" x="27" y="19" text-anchor="middle">u64</text>
+    <text class="mono-sm" x="81" y="19" text-anchor="middle">u64</text>
+    <text class="mono" x="151" y="18" text-anchor="middle">u256..i1024</text>
+    <text class="mono-sm" x="221" y="19" text-anchor="middle">u64</text>
+
+    <rect class="pill" x="260" y="0" width="126" height="30"/>
+    <text class="mono-sm" x="323" y="12" text-anchor="middle">Checked · Saturate</text>
+    <text class="mono-sm" x="323" y="24" text-anchor="middle">Wrapping · Overflow</text>
+  </g>
+</svg>

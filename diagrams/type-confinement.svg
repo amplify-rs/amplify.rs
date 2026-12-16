@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 295" role="img" aria-label="Compile-time collection confinement and deterministic wire encoding flow">
+  <defs>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2c5270"/>
+    </marker>
+    <style>
+      .bg { fill: #ffffff; }
+      .stage { fill: #f7f9fc; stroke: #2c5270; stroke-width: 1.3; }
+      .stage-core { fill: #fff4ec; stroke: #d9580a; stroke-width: 2; }
+      .reject { fill: #f8fafc; stroke: #64748b; stroke-width: 1.1; stroke-dasharray: 3 3; }
+      .title { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 600; fill: #0f172a; }
+      .code { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #0f172a; }
+      .body { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11.5px; fill: #1e293b; }
+      .small { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10.5px; fill: #475569; }
+      .flow { fill: none; stroke: #2c5270; stroke-width: 1.3; marker-end: url(#arr2); }
+      .err-flow { fill: none; stroke: #9a3412; stroke-width: 1.15; stroke-dasharray: 3 2.5; marker-end: url(#arr2); }
+  </style>
+  </defs>
+
+  <rect class="bg" width="900" height="295"/>
+
+  <!-- Stage 1: Unbounded Input -->
+  <rect class="stage" x="20" y="34" width="172" height="148"/>
+  <text class="title" x="32" y="56">Unbounded Input</text>
+  <line x1="20" y1="66" x2="192" y2="66" stroke="#d0d0d0" stroke-width="1"/>
+  <text class="code" x="32" y="88">Vec&lt;T&gt;, String, &amp;[u8]</text>
+  <text class="code" x="32" y="106">BTreeMap, HashSet</text>
+  <text class="code" x="32" y="124">heapless::Vec&lt;T, CAP&gt;</text>
+  <text class="code" x="32" y="142">impl std::io::Read</text>
+  <text class="small" x="32" y="166">Arbitrary runtime length</text>
+
+  <!-- Boundary Check Arrow -->
+  <line class="flow" x1="192" y1="108" x2="254" y2="108"/>
+  <text class="code" x="223" y="96" text-anchor="middle">try_from</text>
+  <text class="small" x="223" y="125" text-anchor="middle">or Read</text>
+
+  <!-- Rejection branch -->
+  <path class="err-flow" d="M 223 108 L 223 222"/>
+  <rect class="reject" x="118" y="224" width="210" height="52"/>
+  <text class="code" x="223" y="244" text-anchor="middle">Err(confined::Error)</text>
+  <text class="small" x="223" y="262" text-anchor="middle">Undersize · Oversize · CapacityExceeded</text>
+
+  <!-- Stage 2: Confined Type -->
+  <rect class="stage-core" x="256" y="24" width="238" height="168"/>
+  <text class="code" x="268" y="47" font-weight="600">Confined&lt;C, MIN_LEN, MAX_LEN&gt;</text>
+  <line x1="256" y1="58" x2="494" y2="58" stroke="#000000" stroke-width="1"/>
+  <text class="body" x="268" y="78">• Zero-overhead newtype over C</text>
+  <text class="body" x="268" y="97">• Deref&lt;Target = C&gt; for all reads</text>
+  <text class="body" x="268" y="116">• No DerefMut (unchecked mutators</text>
+  <text class="body" x="278" y="132">on C are unreachable)</text>
+  <text class="body" x="268" y="151">• Checked push / insert / remove</text>
+  <text class="body" x="268" y="170">• widen() without runtime re-check</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line class="flow" x1="494" y1="108" x2="544" y2="108"/>
+  <text class="small" x="519" y="98" text-anchor="middle">const</text>
+  <text class="small" x="519" y="124" text-anchor="middle">bounds</text>
+
+  <!-- Stage 3: Width-Typed Guarantees -->
+  <rect class="stage" x="546" y="34" width="176" height="148"/>
+  <text class="title" x="558" y="56">Infallible Accessors</text>
+  <line x1="546" y1="66" x2="722" y2="66" stroke="#d0d0d0" stroke-width="1"/>
+  <text class="code" x="558" y="88">Tiny*   → len_u8()</text>
+  <text class="code" x="558" y="108">Small*  → len_u16()</text>
+  <text class="code" x="558" y="128">Medium* → len_u24()</text>
+  <text class="code" x="558" y="148">Large*  → len_u32()</text>
+  <text class="code" x="558" y="168">MIN &gt; 0 → first(): &amp;T</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line class="flow" x1="722" y1="108" x2="762" y2="108"/>
+
+  <!-- Stage 4: Wire / Domain Consumers -->
+  <rect class="stage" x="764" y="34" width="118" height="148"/>
+  <text class="title" x="774" y="56">Wire &amp; State</text>
+  <line x1="764" y1="66" x2="882" y2="66" stroke="#d0d0d0" stroke-width="1"/>
+  <text class="body" x="774" y="88">Deterministic</text>
+  <text class="body" x="774" y="105">length prefixes,</text>
+  <text class="body" x="774" y="122">ConfinedWriter</text>
+  <text class="body" x="774" y="139">frames, &amp; zero</text>
+  <text class="body" x="774" y="156">re-validation</text>
+
+  <!-- Bottom note on streaming I/O integration -->
+  <rect class="stage" x="356" y="224" width="526" height="52"/>
+  <text class="body" x="368" y="245">Streaming companion: ConfinedReader&lt;R, MIN, MAX&gt; &amp; ConfinedWriter&lt;W, MIN, MAX&gt;</text>
+  <text class="small" x="368" y="263">Enforces identical byte transfer bounds on std::io streams without over-reading past MAX.</text>
+</svg>

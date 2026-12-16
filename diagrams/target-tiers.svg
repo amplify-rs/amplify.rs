@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" role="img" aria-label="Execution target tiers from bare-metal no_std to alloc and std">
+  <style>
+    .bg { fill: #ffffff; }
+    .tier { fill: #ffffff; stroke: #2c5270; stroke-width: 1.3; }
+    .tier-head { fill: #eef3f8; stroke: #2c5270; stroke-width: 1.3; }
+    .head-title { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13.5px; font-weight: 600; fill: #0f172a; }
+    .head-sub { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #9a3400; }
+    .item { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #1e293b; }
+    .code { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; fill: #0f172a; }
+    .caption { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; fill: #475569; }
+  </style>
+
+  <rect class="bg" width="900" height="280"/>
+
+  <!-- Column 1: Core no_std (no allocator) -->
+  <rect class="tier" x="20" y="20" width="272" height="222"/>
+  <rect class="tier-head" x="20" y="20" width="272" height="52"/>
+  <text class="head-title" x="32" y="41">Core no_std (No Global Allocator)</text>
+  <text class="head-sub" x="32" y="59">default-features = false</text>
+
+  <text class="item" x="32" y="94">• Sub-byte &amp; custom ints: u1..u56</text>
+  <text class="item" x="32" y="115">• BigInt&lt;N, SIGNED&gt; (u256..i1024)</text>
+  <text class="item" x="32" y="136">• Overflow traits &amp; FromHex / Serde</text>
+  <text class="item" x="32" y="157">• Collection traits &amp; ByteArray</text>
+  <text class="item" x="32" y="178">• Fixed Array&lt;T, N&gt; &amp; Bytes4..Bytes64</text>
+  <text class="item" x="32" y="199">• heapless Confined containers</text>
+  <text class="item" x="32" y="220">• Wrapper, MultiError &amp; derive macros</text>
+
+  <!-- Column 2: + alloc -->
+  <rect class="tier" x="314" y="20" width="272" height="222"/>
+  <rect class="tier-head" x="314" y="20" width="272" height="52"/>
+  <text class="head-title" x="326" y="41">Heap-Enabled no_std</text>
+  <text class="head-sub" x="326" y="59">features = ["alloc"]</text>
+
+  <text class="item" x="326" y="94">• Everything in Core no_std, plus:</text>
+  <text class="item" x="326" y="115">• Confined Vec&lt;T, A&gt;, String, VecDeque,</text>
+  <text class="item" x="336" y="133">BTreeMap, BTreeSet, BinaryHeap</text>
+  <text class="item" x="326" y="154">• Tiny*, Small*, Medium*, Large*,</text>
+  <text class="item" x="336" y="172">&amp; NonEmpty* type aliases</text>
+  <text class="item" x="326" y="193">• Macros: s!, bmap!, tiny_vec!, small_s!</text>
+  <text class="item" x="326" y="214">• hashbrown, indexmap, ascii &amp; ToHex</text>
+
+  <!-- Column 3: + std -->
+  <rect class="tier" x="608" y="20" width="272" height="222"/>
+  <rect class="tier-head" x="608" y="20" width="272" height="52"/>
+  <text class="head-title" x="620" y="41">Full Standard Library (Default)</text>
+  <text class="head-sub" x="620" y="59">features = ["std", "derive", "hex"]</text>
+
+  <text class="item" x="620" y="94">• Everything in alloc, plus:</text>
+  <text class="item" x="620" y="115">• HashMap / HashSet &amp; map! / set!</text>
+  <text class="item" x="620" y="136">• amplify_io: ReadCounter, WriteCounter,</text>
+  <text class="item" x="630" y="154">IoCounter, SplitIo, CursorDeque</text>
+  <text class="item" x="620" y="175">• confined_io: ConfinedReader,</text>
+  <text class="item" x="630" y="193">ConfinedWriter, ConfinedIo</text>
+  <text class="item" x="620" y="214">• Confined::try_from_read &amp; io::Write</text>
+
+  <!-- Bottom target bar -->
+  <text class="caption" x="156" y="263" text-anchor="middle">Targets: ARM Cortex-M, RISC-V firmware</text>
+  <text class="caption" x="450" y="263" text-anchor="middle">Targets: WebAssembly, kernels, SGX/enclaves</text>
+  <text class="caption" x="744" y="263" text-anchor="middle">Targets: Linux, macOS, Windows, WASI</text>
+</svg>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Architecture &amp; Usage — Rust Amplify</title>
+  <meta name="description" content="Crate dependency graph, facade re-exports, target capability tiers (no_std, alloc, std), Cargo feature flags, and version migration guide for the Rust Amplify crate family.">
+  <meta name="author" content="UBIDECO Labs, Institute for Distributed and Cognitive Computing, Switzerland">
+  <link rel="canonical" href="https://amplify.rs/architecture.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Rust Amplify">
+  <meta property="og:title" content="Architecture &amp; Usage — Rust Amplify">
+  <meta property="og:description" content="Dependency DAG, no_std/alloc/std target tiers, Cargo feature flags, and upgrade paths for the Rust Amplify crate family.">
+  <meta property="og:url" content="https://amplify.rs/architecture.html">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <div class="brand-bar">
+        <a class="brand" href="index.html">
+          <img class="brand-logo" src="logo.svg" width="38" height="38" alt="Rust Amplify emblem">
+          <span class="brand-name">Rust Amplify</span>
+        </a>
+        <p class="brand-links">
+          <a href="https://github.com/rust-amplify">GitHub</a>
+          <span class="sep">&middot;</span>
+          <a href="https://crates.io/crates/amplify">crates.io</a>
+          <span class="sep">&middot;</span>
+          <a href="https://docs.rs/amplify">docs.rs</a>
+          <span class="sep">&middot;</span>
+          <a href="https://ubideco.org">UBIDECO Labs</a>
+        </p>
+      </div>
+
+      <nav class="site-nav" aria-label="Site navigation">
+        <div class="nav-primary">
+          <a href="index.html">Overview</a>
+          <a href="architecture.html" aria-current="page">Architecture &amp; Usage</a>
+          <a href="adoption.html">Users &amp; Popularity</a>
+        </div>
+        <div class="nav-crates">
+          <span class="nav-label">Crates:</span>
+          <a href="amplify-num.html">amplify_num</a>
+          <a href="confined.html">confined</a>
+          <a href="confined-io.html">confined_io</a>
+          <a href="amplify-io.html">amplify_io</a>
+          <a href="amplify-syn.html">amplify_syn</a>
+          <a href="amplify-derive.html">amplify_derive</a>
+          <a href="amplify.html">amplify</a>
+          <a href="collections.html">collections-traits</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <div class="page-intro">
+        <h1>Crate Family Architecture and Configuration</h1>
+        <p class="lead">
+          How the eight crates in the <a href="https://github.com/rust-amplify"><code>rust-amplify</code></a> organization fit together, how Cargo features scale from bare-metal <code>no_std</code> firmware to standard-library servers, and how to migrate from earlier monolithic releases.
+        </p>
+      </div>
+
+      <section id="dag">
+        <h2>Dependency Graph and Facade Structure</h2>
+        <p>
+          Starting with the 5.0 release line, the Amplify ecosystem is structured as a modular directed acyclic graph of focused crates re-exported through the top-level <a href="amplify.html"><code>amplify</code></a> facade across six repositories. Depending on <code>amplify</code> gives a workspace stable module paths while guaranteeing that shared numeric, confinement, I/O, and collection traits resolve to compatible versions.
+        </p>
+
+        <figure>
+          <img src="diagrams/crate-architecture.svg" width="940" height="510" alt="Diagram of the amplify facade crate and its dependencies: confined, confined_io, amplify_derive, collections-traits, amplify_num, amplify_io, and amplify_syn">
+          <figcaption>
+            Crate dependency graph and facade re-export structure across the <code>rust-amplify</code> organization. Dashed lines show re-exports exposed by the top-level <code>amplify</code> crate; solid arrows show direct Cargo dependencies between family crates.
+          </figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Crate</th>
+                <th>Facade Path</th>
+                <th>Repository</th>
+                <th>Default Env</th>
+                <th>Primary Role</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="amplify.html"><code>amplify</code></a></td>
+                <td>Crate root</td>
+                <td><a href="https://github.com/rust-amplify/amplify"><code>rust-amplify/amplify</code></a></td>
+                <td><code>std</code> (opt <code>no_std</code>)</td>
+                <td>Umbrella re-exports, <code>Wrapper</code> / <code>WrapperMut</code>, <code>Holder</code>, <code>MultiError</code>, <code>zero!</code> / <code>zeros!</code> / <code>empty!</code></td>
+              </tr>
+              <tr>
+                <td><a href="amplify-num.html"><code>amplify_num</code></a></td>
+                <td><code>amplify::num</code>, <code>amplify::hex</code></td>
+                <td><a href="https://github.com/rust-amplify/amplify-num"><code>rust-amplify/amplify-num</code></a></td>
+                <td><code>no_std</code> (0 deps)</td>
+                <td><code>u1..=u56</code>, <code>BigInt</code> (<code>u256..=i1024</code>), overflow traits, zero-alloc hex</td>
+              </tr>
+              <tr>
+                <td><a href="confined.html"><code>confined</code></a></td>
+                <td><code>amplify::confined</code>, <code>amplify::array</code></td>
+                <td><a href="https://github.com/rust-amplify/confined"><code>rust-amplify/confined</code></a></td>
+                <td><code>no_std</code> ready</td>
+                <td><code>Confined&lt;C, MIN, MAX&gt;</code> bounded collections &amp; iterators, fixed <code>Array</code> &amp; <code>Bytes*</code></td>
+              </tr>
+              <tr>
+                <td><a href="confined-io.html"><code>confined_io</code></a></td>
+                <td><code>amplify::confined_io</code>, <code>amplify::io</code></td>
+                <td><a href="https://github.com/rust-amplify/confined"><code>rust-amplify/confined</code></a> (<code>io/</code>)</td>
+                <td>Requires <code>std</code></td>
+                <td>Stateful <code>MIN..=MAX</code> byte-bounded <code>ConfinedReader</code>, <code>ConfinedWriter</code>, and <code>ConfinedIo</code></td>
+              </tr>
+              <tr>
+                <td><a href="amplify-io.html"><code>amplify_io</code></a></td>
+                <td><code>amplify::io</code></td>
+                <td><a href="https://github.com/rust-amplify/amplify-io"><code>rust-amplify/amplify-io</code></a></td>
+                <td><code>alloc</code> / <code>std</code> (0 deps)</td>
+                <td><code>ReadCounter</code>, <code>WriteCounter</code>, <code>IoCounter</code>, <code>SplitIo</code>, <code>CursorDeque</code>, <code>IoError</code></td>
+              </tr>
+              <tr>
+                <td><a href="amplify-syn.html"><code>amplify_syn</code></a></td>
+                <td><code>amplify::proc_attr</code> (<code>proc_attr</code>)</td>
+                <td><a href="https://github.com/rust-amplify/amplify-derive"><code>rust-amplify/amplify-derive</code></a> (<code>syn/</code>)</td>
+                <td>Proc-macro helper</td>
+                <td>Declarative attribute rules (<code>AttrReq</code>, <code>ParametrizedAttr</code>) built on <code>syn</code> 3</td>
+              </tr>
+              <tr>
+                <td><a href="amplify-derive.html"><code>amplify_derive</code></a></td>
+                <td>Root derives (<code>derive</code> feature)</td>
+                <td><a href="https://github.com/rust-amplify/amplify-derive"><code>rust-amplify/amplify-derive</code></a></td>
+                <td>Proc-macro</td>
+                <td>Procedural derives: <code>Wrapper</code>, <code>WrapperMut</code>, <code>Display</code>, <code>Error</code>, <code>From</code>, <code>Getters</code>, <code>AsAny</code></td>
+              </tr>
+              <tr>
+                <td><a href="collections.html"><code>collections-traits</code></a></td>
+                <td><code>amplify::collections</code></td>
+                <td><a href="https://github.com/rust-amplify/collections"><code>rust-amplify/collections</code></a></td>
+                <td><code>no_std</code> ready</td>
+                <td>Generic collection, set, map, entry, and byte-buffer traits; <code>ByteArray</code>; literal macros</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tiers">
+        <h2>Target Capability Tiers</h2>
+        <p>
+          The default <code>amplify</code> configuration enables <code>std</code>, <code>derive</code>, and <code>hex</code>. Projects targeting bare-metal microcontrollers, secure enclaves, or WebAssembly disable default features and opt into only the capability tier their target supports.
+        </p>
+
+        <figure>
+          <img src="diagrams/target-tiers.svg" width="900" height="280" alt="Three-column diagram comparing capabilities in Core no_std, Heap-Enabled no_std with alloc, and Full Standard Library std">
+          <figcaption>
+            Incremental capability tiers controlled by Cargo features, from heap-free firmware builds to full standard-library streaming I/O.
+          </figcaption>
+        </figure>
+
+        <pre><code># Standard application or network service (enables std, derive, and hex)
+[dependencies]
+amplify = "5.0.0-beta.2"
+
+# Heap-enabled no_std environment (WebAssembly, kernel modules, enclaves)
+[dependencies]
+amplify = { version = "5.0.0-beta.2", default-features = false, features = ["alloc", "derive", "hex", "serde"] }
+
+# Bare-metal firmware without a global allocator (Cortex-M / RISC-V with heapless)
+[dependencies]
+amplify = { version = "5.0.0-beta.2", default-features = false, features = ["derive", "hex", "heapless"] }</code></pre>
+      </section>
+
+      <section id="features">
+        <h2>Umbrella Cargo Feature Flags</h2>
+        <p>
+          Enabling an ecosystem feature on <code>amplify</code> forwards it consistently across every member crate that supports it:
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Default</th>
+                <th>Capabilities Enabled</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>std</code></td>
+                <td>Yes</td>
+                <td>Enables <code>alloc</code>, <code>HashMap</code> / <code>HashSet</code> traits and macros, <code>amplify_io/std</code>, and <code>confined_io</code></td>
+              </tr>
+              <tr>
+                <td><code>derive</code></td>
+                <td>Yes</td>
+                <td>Re-exports <code>Display</code>, <code>Error</code>, <code>From</code>, <code>Getters</code>, <code>Wrapper</code>, and <code>WrapperMut</code> from <code>amplify_derive</code></td>
+              </tr>
+              <tr>
+                <td><code>hex</code></td>
+                <td>Yes</td>
+                <td>Hexadecimal encoding/decoding in <code>amplify::hex</code>, <code>amplify::num</code>, and <code>amplify::confined</code></td>
+              </tr>
+              <tr>
+                <td><code>alloc</code></td>
+                <td>Via <code>std</code></td>
+                <td>Allocation-backed confined collections, <code>amplify_io</code> deque traits, and collection constructor macros</td>
+              </tr>
+              <tr>
+                <td><code>serde</code></td>
+                <td>No</td>
+                <td>Forwards Serde serialization and range-checked deserialization to <code>amplify_num</code> and <code>confined</code></td>
+              </tr>
+              <tr>
+                <td><code>heapless</code></td>
+                <td>No</td>
+                <td>Collection traits and <code>Confined</code> support for stack-allocated <code>heapless</code> containers without an allocator</td>
+              </tr>
+              <tr>
+                <td><code>indexmap</code>, <code>hashbrown</code></td>
+                <td>No</td>
+                <td>Order-preserving <code>IndexMap</code> / <code>IndexSet</code> and custom-allocator <code>hashbrown</code> backends</td>
+              </tr>
+              <tr>
+                <td><code>ascii</code>, <code>ascii-serde</code></td>
+                <td>No</td>
+                <td>Confined <code>AsciiString</code> types and optional Serde integration</td>
+              </tr>
+              <tr>
+                <td><code>rand</code></td>
+                <td>No</td>
+                <td>Random generation constructors on fixed-size byte arrays (<code>Bytes32</code>, <code>Array</code>)</td>
+              </tr>
+              <tr>
+                <td><code>proc_attr</code></td>
+                <td>No</td>
+                <td>Re-exports <code>amplify_syn</code> as <code>amplify::proc_attr</code> plus <code>ident!</code> helper for proc-macro crates</td>
+              </tr>
+              <tr>
+                <td><code>stringly_conversions</code></td>
+                <td>No</td>
+                <td>Re-exports optional string-conversion helpers from <code>stringly_conversions</code></td>
+              </tr>
+              <tr>
+                <td><code>all</code></td>
+                <td>No</td>
+                <td>Enables all optional features above</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="migration">
+        <h2>Upgrading from Earlier Releases</h2>
+        <p>
+          The 5.0 release line splits previously internal modules into standalone family crates while removing legacy <code>unsafe</code> helpers in favor of checked and zero-unsafe APIs:
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Earlier Path / Item (4.x)</th>
+                <th>Current Path / Replacement (5.x)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>amplify::confinement</code></td>
+                <td><code>amplify::confined</code> (backed by the standalone <a href="confined.html"><code>confined</code></a> crate)</td>
+              </tr>
+              <tr>
+                <td><code>amplify::{IoError, WriteCounter, ConfinedIo, CursorDeque}</code></td>
+                <td><code>amplify::io::{IoError, WriteCounter, ConfinedIo, CursorDeque}</code> (<a href="amplify-io.html"><code>amplify_io</code></a> &amp; <a href="confined-io.html"><code>confined_io</code></a>)</td>
+              </tr>
+              <tr>
+                <td><code>amplify::JoinSplit</code></td>
+                <td><code>amplify::io::SplitIo</code> (with <code>std</code> enabled)</td>
+              </tr>
+              <tr>
+                <td><code>amplify::{MultiError, IntoMultiError}</code></td>
+                <td><code>amplify::error::MultiError</code>, <code>amplify::traits::IntoMultiError</code></td>
+              </tr>
+              <tr>
+                <td><code>RawArray</code>, <code>from_slice_unsafe</code>, <code>ffi</code> / <code>c_raw</code></td>
+                <td>Removed; use safe <code>ByteArray</code> or checked <code>Array::from_slice</code> / <code>copy_from_slice</code></td>
+              </tr>
+              <tr>
+                <td><code>smallvec</code> feature</td>
+                <td>Removed; use <code>heapless</code>, <code>indexmap</code>, or <code>hashbrown</code> collection backends</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <nav class="page-pager" aria-label="Adjacent pages">
+        <a href="index.html">&larr; Overview</a>
+        <a href="adoption.html">Users &amp; Popularity &rarr;</a>
+      </nav>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        &copy; 2019&ndash;2026 <a href="https://ubideco.org">UBIDECO Labs</a>, Institute for Distributed and Cognitive Computing, Switzerland.
+      </p>
+      <p>
+        Open-source software from the <a href="https://github.com/rust-amplify">rust-amplify</a> organization (<a href="https://ubideco.org">ubideco.org</a>), distributed under the MIT and Apache-2.0 licenses. Pure HTML5 &amp; CSS3 &mdash; no JavaScript, animations, cookies, or trackers.
+      </p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 136" role="img" aria-label="Byte-bounded streaming I/O gate in confined_io">
+  <defs>
+    <marker id="arr-cio" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2c5270"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #f7f9fc; }
+    .gate { fill: #ffffff; stroke: #1e293b; stroke-width: 1.55; }
+    .gate-head { fill: #fff1e6; stroke: #c24600; stroke-width: 1.35; }
+    .pipe { fill: #ffffff; stroke: #2c5270; stroke-width: 1.25; }
+    .pkt { fill: #e8f0f7; stroke: #2c5270; stroke-width: 1; }
+    .track { fill: #eef2f6; stroke: #475569; stroke-width: 1.1; }
+    .valid { fill: #eef3f8; stroke: #2c5270; stroke-width: 1.3; }
+    .wall { stroke: #c24600; stroke-width: 2.2; }
+    .flow { fill: none; stroke: #2c5270; stroke-width: 1.25; marker-end: url(#arr-cio); }
+    .mono { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 10.5px; font-weight: 600; fill: #0f172a; }
+    .mono-sm { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 9.5px; fill: #334155; }
+    .label { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10px; fill: #334155; }
+  </style>
+
+  <rect class="bg" width="420" height="136"/>
+
+  <!-- Left: Incoming / Outgoing byte stream -->
+  <text class="label" x="50" y="34" text-anchor="middle">Live Stream</text>
+  <rect class="pipe" x="14" y="42" width="72" height="32"/>
+  <rect class="pkt" x="20" y="49" width="14" height="18"/>
+  <rect class="pkt" x="39" y="49" width="14" height="18"/>
+  <rect class="pkt" x="58" y="49" width="14" height="18"/>
+  <text class="mono-sm" x="50" y="90" text-anchor="middle">Read / Write</text>
+
+  <line class="flow" x1="86" y1="58" x2="110" y2="58"/>
+
+  <!-- Center: ConfinedReader / ConfinedWriter stateful window gate -->
+  <rect class="gate" x="112" y="16" width="188" height="104"/>
+  <rect class="gate-head" x="112" y="16" width="188" height="24"/>
+  <text class="mono" x="206" y="32" text-anchor="middle">ConfinedIo&lt;S, MIN, MAX&gt;</text>
+
+  <!-- Meter bar inside gate -->
+  <rect class="track" x="128" y="60" width="156" height="18"/>
+  <rect class="valid" x="172" y="58" width="88" height="22"/>
+  <line class="wall" x1="260" y1="53" x2="260" y2="85"/>
+
+  <!-- Cursor triangle inside valid window -->
+  <polygon points="222,51 217,58 227,58" fill="#2c5270"/>
+  <line x1="222" y1="58" x2="222" y2="80" stroke="#000000" stroke-width="1.4"/>
+
+  <text class="mono-sm" x="128" y="49">0</text>
+  <text class="mono-sm" x="172" y="49" text-anchor="middle">MIN</text>
+  <text class="mono-sm" x="260" y="49" text-anchor="middle">MAX</text>
+
+  <text class="label" x="206" y="96" text-anchor="middle">Stops at frame limit;</text>
+  <text class="label" x="206" y="109" text-anchor="middle">guards under- &amp; over-transfer</text>
+
+  <line class="flow" x1="300" y1="58" x2="324" y2="58"/>
+
+  <!-- Right: Finalized bounded payload -->
+  <rect class="pipe" x="326" y="34" width="80" height="50"/>
+  <text class="mono" x="366" y="55" text-anchor="middle">Confined</text>
+  <text class="mono-sm" x="366" y="71" text-anchor="middle">finalize()</text>
+  <text class="label" x="366" y="100" text-anchor="middle">Exact frame</text>
+</svg>

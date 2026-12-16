@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 510" role="img" aria-label="Rust Amplify crate family dependency and re-export architecture">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#c24600"/>
+    </marker>
+    <style>
+      .bg { fill: #ffffff; }
+      .ws { fill: #f7f9fc; stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 4 3; }
+      .ws-label { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10.5px; fill: #475569; }
+      .box { fill: #ffffff; stroke: #2c5270; stroke-width: 1.3; }
+      .box-top { fill: #fff4ec; stroke: #d9580a; stroke-width: 2; }
+      .crate { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 13.5px; font-weight: 600; fill: #0f172a; }
+      .crate-lg { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 16px; font-weight: 600; fill: #9a3400; }
+      .reexp { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 10.5px; fill: #334155; }
+      .desc { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11.5px; fill: #1e293b; }
+      .note { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; fill: #475569; }
+      .edge { fill: none; stroke: #1e293b; stroke-width: 1.25; marker-end: url(#arrow); }
+      .bus { fill: none; stroke: #c24600; stroke-width: 1.15; stroke-dasharray: 3 2.5; }
+      .facade-edge { fill: none; stroke: #c24600; stroke-width: 1.15; stroke-dasharray: 3 2.5; marker-end: url(#arrow-muted); }
+  </style>
+  </defs>
+
+  <rect class="bg" width="940" height="510"/>
+
+  <!-- Workspace containers -->
+  <rect class="ws" x="28" y="160" width="584" height="128" rx="2"/>
+  <text class="ws-label" x="40" y="176">Workspace: github.com/rust-amplify/confined</text>
+
+  <rect class="ws" x="636" y="160" width="276" height="296" rx="2"/>
+  <text class="ws-label" x="648" y="176">Workspace: github.com/rust-amplify/amplify-derive</text>
+
+  <!-- Top-level Facade Crate -->
+  <rect class="box-top" x="155" y="20" width="630" height="86"/>
+  <line x1="155" y1="25" x2="785" y2="25" stroke="#000000" stroke-width="1"/>
+  <text class="crate-lg" x="470" y="48" text-anchor="middle">amplify</text>
+  <text class="desc" x="470" y="68" text-anchor="middle">Unified facade &amp; shared core (github.com/rust-amplify/amplify)</text>
+  <text class="reexp" x="470" y="88" text-anchor="middle">Wrapper · WrapperMut · strategy::Holder · error::MultiError · #![forbid(unsafe_code)]</text>
+
+  <!-- Facade distribution bus (clean corridor routing with zero box crossings) -->
+  <line class="bus" x1="470" y1="106" x2="470" y2="132"/>
+  <line class="bus" x1="14" y1="132" x2="926" y2="132"/>
+  <!-- Drops to mid-tier crates -->
+  <line class="facade-edge" x1="172" y1="132" x2="172" y2="188"/>
+  <line class="facade-edge" x1="466" y1="132" x2="466" y2="188"/>
+  <line class="facade-edge" x1="774" y1="132" x2="774" y2="188"/>
+  <!-- Corridor drops to foundation crates (zero overlap with mid-tier boxes) -->
+  <path class="facade-edge" d="M 14 132 L 14 396 L 26 396"/>
+  <path class="facade-edge" d="M 318 132 L 318 348"/>
+  <path class="facade-edge" d="M 624 132 L 624 326 L 540 326 L 540 348"/>
+  <path class="facade-edge" d="M 926 132 L 926 396 L 898 396"/>
+
+  <!-- Mid-tier Crates -->
+  <!-- confined -->
+  <rect class="box" x="42" y="190" width="260" height="84"/>
+  <text class="crate" x="54" y="212">confined</text>
+  <text class="reexp" x="54" y="229">as amplify::confined, amplify::array</text>
+  <text class="desc" x="54" y="248">Confined&lt;C, MIN, MAX&gt;, Tiny*..Large*,</text>
+  <text class="desc" x="54" y="264">fixed Array&lt;T, LEN&gt; &amp; Bytes4..Bytes64</text>
+
+  <!-- confined_io -->
+  <rect class="box" x="334" y="190" width="264" height="84"/>
+  <text class="crate" x="346" y="212">confined_io</text>
+  <text class="reexp" x="346" y="229">as amplify::confined_io, amplify::io</text>
+  <text class="desc" x="346" y="248">ConfinedReader, ConfinedWriter,</text>
+  <text class="desc" x="346" y="264">ConfinedIo (std streaming bounds)</text>
+
+  <!-- amplify_derive -->
+  <rect class="box" x="650" y="190" width="246" height="84"/>
+  <text class="crate" x="662" y="212">amplify_derive</text>
+  <text class="reexp" x="662" y="229">feature = "derive" (default)</text>
+  <text class="desc" x="662" y="248">#[derive(Display, Error, From,</text>
+  <text class="desc" x="662" y="264">Wrapper, WrapperMut, Getters)]</text>
+
+  <!-- Foundation Crates -->
+  <!-- collections-traits -->
+  <rect class="box" x="28" y="350" width="204" height="92"/>
+  <text class="crate" x="40" y="372">collections-traits</text>
+  <text class="reexp" x="40" y="389">as amplify::collections</text>
+  <text class="desc" x="40" y="408">Collection*, CollectionMap,</text>
+  <text class="desc" x="40" y="424">MapEntry, ByteArray, s!/bmap!</text>
+
+  <!-- amplify_num -->
+  <rect class="box" x="246" y="350" width="208" height="92"/>
+  <text class="crate" x="258" y="372">amplify_num</text>
+  <text class="reexp" x="258" y="389">as amplify::num, amplify::hex</text>
+  <text class="desc" x="258" y="408">u1..u56, BigInt (u256..i1024),</text>
+  <text class="desc" x="258" y="424">Number &amp; overflow traits, hex</text>
+
+  <!-- amplify_io -->
+  <rect class="box" x="468" y="350" width="144" height="92"/>
+  <text class="crate" x="480" y="372">amplify_io</text>
+  <text class="reexp" x="480" y="389">in amplify::io</text>
+  <text class="desc" x="480" y="408">Read/WriteCounter,</text>
+  <text class="desc" x="480" y="424">SplitIo, CursorDeque</text>
+
+  <!-- amplify_syn -->
+  <rect class="box" x="650" y="350" width="246" height="92"/>
+  <text class="crate" x="662" y="372">amplify_syn</text>
+  <text class="reexp" x="662" y="389">as amplify::proc_attr</text>
+  <text class="desc" x="662" y="408">Declarative attribute rules (AttrReq,</text>
+  <text class="desc" x="662" y="424">ParametrizedAttr) built on syn 3</text>
+
+  <!-- Internal Crate Dependency Edges (Solid Black) -->
+  <!-- confined -> collections-traits & amplify_num -->
+  <line class="edge" x1="145" y1="274" x2="145" y2="348"/>
+  <line class="edge" x1="274" y1="274" x2="274" y2="348"/>
+
+  <!-- confined_io -> confined, amplify_num, amplify_io -->
+  <line class="edge" x1="334" y1="232" x2="304" y2="232"/>
+  <line class="edge" x1="395" y1="274" x2="395" y2="348"/>
+  <line class="edge" x1="510" y1="274" x2="510" y2="348"/>
+
+  <!-- amplify_derive -> amplify_syn -->
+  <line class="edge" x1="774" y1="274" x2="774" y2="348"/>
+
+  <!-- Legend -->
+  <line x1="28" y1="472" x2="912" y2="472" stroke="#d0d0d0" stroke-width="1"/>
+  <line class="facade-edge" x1="36" y1="490" x2="78" y2="490"/>
+  <text class="note" x="86" y="494">Facade dependency &amp; module re-export</text>
+
+  <line class="edge" x1="338" y1="490" x2="380" y2="490"/>
+  <text class="note" x="388" y="494">Direct inter-crate Cargo dependency</text>
+
+  <rect class="ws" x="632" y="483" width="28" height="14"/>
+  <text class="note" x="668" y="494">Multi-crate GitHub repository workspace</text>
+</svg>
