@@ -87,8 +87,10 @@
           Starting with the 5.0 release line, the Amplify ecosystem is structured as a modular directed acyclic graph of focused crates re-exported through the top-level <a href="amplify.html"><code>amplify</code></a> facade across six repositories. Depending on <code>amplify</code> gives a workspace stable module paths while guaranteeing that shared numeric, confinement, I/O, and collection traits resolve to compatible versions.
         </p>
 
-        <figure>
-          <img src="diagrams/crate-architecture.svg" width="940" height="510" alt="Diagram of the amplify facade crate and its dependencies: confined, confined_io, amplify_derive, collections-traits, amplify_num, amplify_io, and amplify_syn">
+        <figure class="diagram-figure">
+          <div class="diagram-scroll" role="region" aria-label="Crate dependency graph diagram" tabindex="0">
+            <img src="diagrams/crate-architecture.svg" width="940" height="510" alt="Diagram of the amplify facade crate and its dependencies: confined, confined_io, amplify_derive, collections-traits, amplify_num, amplify_io, and amplify_syn">
+          </div>
           <figcaption>
             Crate dependency graph and facade re-export structure across the <code>rust-amplify</code> organization. Dashed lines show re-exports exposed by the top-level <code>amplify</code> crate; solid arrows show direct Cargo dependencies between family crates.
           </figcaption>
@@ -173,8 +175,10 @@
           The default <code>amplify</code> configuration enables <code>std</code>, <code>derive</code>, and <code>hex</code>. Projects targeting bare-metal microcontrollers, secure enclaves, or WebAssembly disable default features and opt into only the capability tier their target supports.
         </p>
 
-        <figure>
-          <img src="diagrams/target-tiers.svg" width="900" height="280" alt="Three-column diagram comparing capabilities in Core no_std, Heap-Enabled no_std with alloc, and Full Standard Library std">
+        <figure class="diagram-figure">
+          <div class="diagram-scroll" role="region" aria-label="Target capability tiers diagram" tabindex="0">
+            <img src="diagrams/target-tiers.svg" width="900" height="280" alt="Three-column diagram comparing capabilities in Core no_std, Heap-Enabled no_std with alloc, and Full Standard Library std">
+          </div>
           <figcaption>
             Incremental capability tiers controlled by Cargo features, from heap-free firmware builds to full standard-library streaming I/O.
           </figcaption>

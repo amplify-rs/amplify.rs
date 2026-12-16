@@ -93,8 +93,10 @@
           <code>Confined&lt;C, MIN_LEN, MAX_LEN&gt;</code> has the exact memory layout of <code>C</code>. Input is validated once at the boundary, and every function receiving the confined value can rely on those bounds without runtime re-validation.
         </p>
 
-        <figure>
-          <img src="diagrams/type-confinement.svg" width="900" height="295" alt="Flow diagram showing unbounded input validated into Confined&lt;C, MIN_LEN, MAX_LEN&gt;, unlocking infallible len_u8, len_u16, len_u24, len_u32, and first() accessors">
+        <figure class="diagram-figure">
+          <div class="diagram-scroll" role="region" aria-label="Type confinement validation diagram" tabindex="0">
+            <img src="diagrams/type-confinement.svg" width="900" height="295" alt="Flow diagram showing unbounded input validated into Confined&lt;C, MIN_LEN, MAX_LEN&gt;, unlocking infallible len_u8, len_u16, len_u24, len_u32, and first() accessors">
+          </div>
           <figcaption>
             Boundary validation and invariant preservation in <code>confined</code>. Implementing <code>Deref</code> without <code>DerefMut</code> exposes all read-only container methods while blocking unchecked mutators.
           </figcaption>
