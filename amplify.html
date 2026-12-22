@@ -3,30 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Core Traits, Macros &amp; Facade — amplify — Amplify Rust</title>
-  <meta name="description" content="amplify: unified crate facade, Wrapper/WrapperMut and ByteArray traits, Holder blanket-impl strategy, MultiError, and zero!/zeros!/empty!/default! macros.">
+  <title>One crate for all of Amplify — amplify — Amplify Rust</title>
+  <meta name="description" content="Choose features in one place and keep shared traits in sync across your workspace.">
   <meta name="author" content="UBIDECO Labs, Institute for Distributed and Cognitive Computing, Switzerland">
   <meta name="theme-color" content="#f5680f">
   <link rel="canonical" href="https://amplify.rs/amplify.html">
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Amplify Rust">
-  <meta property="og:title" content="Core Traits, Macros &amp; Facade — amplify">
-  <meta property="og:description" content="Core Rust traits, coherence-safe blanket strategies, unboxed sum errors, type-checked initialization macros, and unified crate facade.">
+  <meta property="og:title" content="One crate for all of Amplify — amplify">
+  <meta property="og:description" content="Choose features in one place and keep shared traits in sync across your workspace.">
   <meta property="og:url" content="https://amplify.rs/amplify.html">
   <meta property="og:image" content="https://amplify.rs/og/amplify.png">
   <meta property="og:image:secure_url" content="https://amplify.rs/og/amplify.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="amplify — Core Rust traits, Holder blanket strategies, MultiError sums, type-checked macros, and unified crate facade">
+  <meta property="og:image:alt" content="One crate for all of Amplify — amplify. Choose features in one place and keep shared traits in sync across your workspace.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:domain" content="amplify.rs">
   <meta name="twitter:url" content="https://amplify.rs/amplify.html">
-  <meta name="twitter:title" content="Core Traits, Macros &amp; Facade — amplify">
-  <meta name="twitter:description" content="Core Rust traits, coherence-safe blanket strategies, unboxed sum errors, type-checked initialization macros, and unified crate facade.">
+  <meta name="twitter:title" content="One crate for all of Amplify — amplify">
+  <meta name="twitter:description" content="Choose features in one place and keep shared traits in sync across your workspace.">
   <meta name="twitter:image" content="https://amplify.rs/og/amplify.png">
-  <meta name="twitter:image:alt" content="amplify — Core Rust traits, Holder blanket strategies, MultiError sums, type-checked macros, and unified crate facade">
+  <meta name="twitter:image:alt" content="One crate for all of Amplify — amplify. Choose features in one place and keep shared traits in sync across your workspace.">
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -43,7 +43,7 @@
           <span class="brand-name">Amplify Rust</span>
         </a>
         <p class="brand-links">
-          <a href="https://github.com/rust-amplify">GitHub</a>
+          <a href="https://github.com/amplify-rs">GitHub</a>
           <span class="sep">&middot;</span>
           <a href="https://crates.io/crates/amplify">crates.io</a>
           <span class="sep">&middot;</span>
@@ -56,8 +56,8 @@
       <nav class="site-nav" aria-label="Site navigation">
         <div class="nav-primary">
           <a href="index.html">Overview</a>
-          <a href="architecture.html">Architecture &amp; Usage</a>
-          <a href="adoption.html">Users &amp; Popularity</a>
+          <a href="architecture.html">Setup guide</a>
+          <a href="adoption.html">Projects</a>
         </div>
         <div class="nav-crates">
           <span class="nav-label">Crates:</span>
@@ -75,45 +75,45 @@
 
     <main>
       <div class="page-intro">
-        <h1>Core Traits, Macros &amp; Facade</h1>
+        <h1>One crate for all of Amplify</h1>
         <p class="crate-meta">
-          Crate: <code>amplify</code> &middot; <a href="https://github.com/rust-amplify/amplify"><code>rust-amplify/amplify</code></a> &middot; <a href="https://crates.io/crates/amplify">crates.io</a> &middot; <a href="https://docs.rs/amplify">docs.rs</a> &middot; MIT
+          <code>amplify</code> &middot; <a href="https://github.com/amplify-rs/amplify"><code>amplify-rs/amplify</code></a> &middot; <a href="https://crates.io/crates/amplify">crates.io</a> &middot; <a href="https://docs.rs/amplify">docs.rs</a> &middot; MIT
         </p>
         <p class="lead">
-          Version-locked umbrella facade re-exporting all Amplify Rust crates while providing shared newtype traits, coherence strategies, unboxed sum errors, and checked initialization macros.
+          Choose features in one place and keep shared traits in sync across your workspace.
         </p>
       </div>
 
       <section id="extensions">
-        <h2>Core Traits &amp; Macros</h2>
+        <h2>Shared traits and macros</h2>
         <ul>
           <li>
-            <strong><code>Wrapper</code>, <code>WrapperMut</code> &amp; <code>ByteArray</code></strong> — canonical newtype accessors (<code>from_inner</code>, <code>as_inner</code>, <code>to_inner</code>, <code>into_inner</code>, <code>as_inner_mut</code>) paired with <a href="amplify-derive.html"><code>#[derive(Wrapper)]</code></a> and fixed-size cryptographic byte-array conversions.
+            <strong>Wrap a value.</strong> <a href="amplify-derive.html"><code>#[derive(Wrapper)]</code></a> adds <code>as_inner</code> and <code>into_inner</code>. Add <code>WrapperMut</code> for edits or use <code>ByteArray</code> for fixed arrays.
           </li>
           <li>
-            <strong><code class="code-wrap">strategy::Holder&lt;T, S&gt;</code></strong> — enables multiple non-overlapping blanket implementations on stable Rust with zero runtime overhead by routing trait dispatch through a marker <code>Strategy</code>.
+            <strong>Avoid conflicts.</strong> <code>strategy::Holder&lt;T, S&gt;</code> uses a marker type to select a trait implementation at compile time.
           </li>
           <li>
-            <strong><code class="code-wrap">MultiError&lt;A, B, C&gt;</code> &amp; <code>IntoMultiError</code></strong> — stack-allocated sum errors combining two or three concrete <code>Error</code> types without <code>Box&lt;dyn Error&gt;</code> or one-off boilerplate enums.
+            <strong>Combine errors.</strong> Use <code>MultiError&lt;A, B, C&gt;</code> and <code>IntoMultiError</code> to return two or three error types without a custom enum.
           </li>
           <li>
-            <strong>Checked initializers</strong> — sealed, <code class="code-wrap">#[diagnostic::on_unimplemented]</code> macros: <code>zero!()</code> (<code>T::ZERO</code> for integers only), <code>zeros!()</code> (<code>const</code>-ready <code>[T; N]</code> and <code>Bytes*</code> arrays of any length), <code>empty!()</code> (empty collections and <code>Confined&lt;C, 0, MAX&gt;</code>), and <code>default!()</code>.
+            <strong>Set initial values.</strong> Use <code>zero!()</code> for integers, <code>zeros!()</code> for arrays, <code>empty!()</code> for collections and <code>default!()</code> for defaults.
           </li>
           <li>
-            <strong>Collection literals</strong> — <code>s!</code>, <code>bmap!</code>, <code>bset!</code>, <code>map!</code>, <code>set!</code>, <code>deque!</code>, <code>list!</code>, <code>heap!</code>, and bounded counterparts (<code>tiny_vec!</code>, <code>small_s!</code>, <code>tiny_bmap!</code>, <code>medium_blob!</code>).
+            <strong>Create collections.</strong> Use <code>s!</code>, <code>map!</code> or <code>set!</code> for strings, maps or sets. Try <code>tiny_vec!</code> or <code>small_s!</code> for size limits.
           </li>
         </ul>
       </section>
 
       <section id="reexports">
-        <h2>Facade Re-Exports</h2>
+        <h2>Where to find each feature</h2>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Path in <code>amplify</code></th>
-                <th>Feature Gate</th>
-                <th>Backing Crate</th>
+                <th>Import path</th>
+                <th>Required feature</th>
+                <th>Source crate</th>
               </tr>
             </thead>
             <tbody>
@@ -160,7 +160,7 @@
       <section id="examples">
         <h2>Examples</h2>
 
-        <h3>Coherence-Safe Blanket Impls via <code>Holder</code></h3>
+        <h3>Select a trait implementation with <code>Holder</code></h3>
         <pre><code>use amplify::Holder;
 
 pub trait CanonicalDigest {
@@ -196,7 +196,7 @@ impl&lt;T: amplify::Wrapper&gt; CanonicalDigest for Holder&lt;&amp;T, AsWrapper&
     }
 }</code></pre>
 
-        <h3>Checked Initialization</h3>
+        <h3>Set initial values</h3>
         <pre><code>use amplify::confined::TinyVec;
 use amplify::num::{u24, u256};
 use amplify::{Bytes32, default, empty, zero, zeros};
@@ -235,7 +235,7 @@ assert!(state.seq.is_zero() &amp;&amp; state.tags.is_empty() &amp;&amp; state.fl
         &copy; 2019&ndash;2026 <a href="https://ubideco.org">UBIDECO Labs</a>, Institute for Distributed and Cognitive Computing, Switzerland.
       </p>
       <p>
-        MIT / Apache-2.0 &middot; <a href="https://github.com/rust-amplify">github.com/rust-amplify</a> &middot; Pure HTML5 &amp; CSS3 &mdash; no JavaScript, cookies, or trackers.
+        MIT / Apache-2.0 &middot; <a href="https://github.com/amplify-rs">github.com/amplify-rs</a> &middot; No JavaScript, cookies or trackers.
       </p>
     </footer>
   </div>

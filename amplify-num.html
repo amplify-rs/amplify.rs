@@ -3,30 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bit-Sized &amp; Big Numerals — amplify_num — Amplify Rust</title>
-  <meta name="description" content="amplify_num: zero-dependency no_std sub-byte integers (u1..=u7), custom bit-width integers (u10..=u56), fixed-width big integers (u256..=i1024), and overflow traits.">
+  <title>Integers that fit your data — amplify_num — Amplify Rust</title>
+  <meta name="description" content="Read a 24-bit field or work with 1,024-bit integers. Overflow checks stay on in release builds.">
   <meta name="author" content="UBIDECO Labs, Institute for Distributed and Cognitive Computing, Switzerland">
   <meta name="theme-color" content="#f5680f">
   <link rel="canonical" href="https://amplify.rs/amplify-num.html">
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Amplify Rust">
-  <meta property="og:title" content="Bit-Sized &amp; Big Numerals — amplify_num">
-  <meta property="og:description" content="Zero-dependency no_std sub-byte, custom bit-width, and fixed-width big integers with release-checked overflow and numeric traits.">
+  <meta property="og:title" content="Integers that fit your data — amplify_num">
+  <meta property="og:description" content="Read a 24-bit field or work with 1,024-bit integers. Overflow checks stay on in release builds.">
   <meta property="og:url" content="https://amplify.rs/amplify-num.html">
   <meta property="og:image" content="https://amplify.rs/og/amplify-num.png">
   <meta property="og:image:secure_url" content="https://amplify.rs/og/amplify-num.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="amplify_num — Bit-sized sub-byte integers (u1..=u7), custom wire widths (u10..=u56), and fixed-width big integers (u256..=i1024) for Rust">
+  <meta property="og:image:alt" content="Integers that fit your data — amplify_num. Read a 24-bit field or work with 1,024-bit integers. Overflow checks stay on in release builds.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:domain" content="amplify.rs">
   <meta name="twitter:url" content="https://amplify.rs/amplify-num.html">
-  <meta name="twitter:title" content="Bit-Sized &amp; Big Numerals — amplify_num">
-  <meta name="twitter:description" content="Zero-dependency no_std sub-byte, custom bit-width, and fixed-width big integers with release-checked overflow and numeric traits.">
+  <meta name="twitter:title" content="Integers that fit your data — amplify_num">
+  <meta name="twitter:description" content="Read a 24-bit field or work with 1,024-bit integers. Overflow checks stay on in release builds.">
   <meta name="twitter:image" content="https://amplify.rs/og/amplify-num.png">
-  <meta name="twitter:image:alt" content="amplify_num — Bit-sized sub-byte integers (u1..=u7), custom wire widths (u10..=u56), and fixed-width big integers (u256..=i1024) for Rust">
+  <meta name="twitter:image:alt" content="Integers that fit your data — amplify_num. Read a 24-bit field or work with 1,024-bit integers. Overflow checks stay on in release builds.">
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -43,7 +43,7 @@
           <span class="brand-name">Amplify Rust</span>
         </a>
         <p class="brand-links">
-          <a href="https://github.com/rust-amplify">GitHub</a>
+          <a href="https://github.com/amplify-rs">GitHub</a>
           <span class="sep">&middot;</span>
           <a href="https://crates.io/crates/amplify">crates.io</a>
           <span class="sep">&middot;</span>
@@ -56,8 +56,8 @@
       <nav class="site-nav" aria-label="Site navigation">
         <div class="nav-primary">
           <a href="index.html">Overview</a>
-          <a href="architecture.html">Architecture &amp; Usage</a>
-          <a href="adoption.html">Users &amp; Popularity</a>
+          <a href="architecture.html">Setup guide</a>
+          <a href="adoption.html">Projects</a>
         </div>
         <div class="nav-crates">
           <span class="nav-label">Crates:</span>
@@ -75,52 +75,52 @@
 
     <main>
       <div class="page-intro">
-        <h1>Bit-Sized &amp; Big Numerals</h1>
+        <h1>Integers that fit your data</h1>
         <p class="crate-meta">
-          Crate: <code>amplify_num</code> &middot; Facade: <code>amplify::num</code>, <code>amplify::hex</code> &middot; <a href="https://github.com/rust-amplify/amplify-num"><code>rust-amplify/amplify-num</code></a> &middot; <a href="https://crates.io/crates/amplify_num">crates.io</a> &middot; <a href="https://docs.rs/amplify_num">docs.rs</a> &middot; Apache-2.0
+          <code>amplify_num</code> &middot; <code>no_std</code> &middot; No dependencies &middot; <code>amplify::num</code>, <code>amplify::hex</code> &middot; <a href="https://github.com/amplify-rs/amplify-num"><code>amplify-rs/amplify-num</code></a> &middot; <a href="https://crates.io/crates/amplify_num">crates.io</a> &middot; <a href="https://docs.rs/amplify_num">docs.rs</a> &middot; Apache-2.0
         </p>
         <p class="lead">
-          Zero-dependency, <code>#![no_std]</code> sub-byte integers, custom wire-width integers, and stack-allocated big integers—encoding exact bit widths in types with <code>#![forbid(unsafe_code)]</code>.
+          Read a 24-bit field or work with 1,024-bit integers. Overflow checks stay on in release builds.
         </p>
       </div>
 
       <section id="types">
-        <h2>Integer Families</h2>
+        <h2>Choose an integer size</h2>
 
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Family</th>
+                <th>Group</th>
                 <th>Types</th>
-                <th>Backing Layout</th>
-                <th>Key Guarantees</th>
+                <th>Storage</th>
+                <th>How it works</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>Sub-byte unsigned</td>
+                <td>Under 8 bits</td>
                 <td><code>u1</code>..=<code>u7</code></td>
                 <td>Single <code>u8</code></td>
-                <td>Enforces <code>0..2^BITS</code> across construction, bitwise ops, arithmetic, and Serde</td>
+                <td>Keeps values in <code>0..2^BITS</code> during arithmetic and Serde conversions</td>
               </tr>
               <tr>
-                <td>Custom bit-width</td>
+                <td>Custom widths</td>
                 <td><code>u10</code>, <code>u12</code>, <code>u14</code>, <code>u20</code>, <code>u24</code>, <code>u40</code>, <code>u48</code>, <code>u56</code></td>
                 <td><code>u16</code> / <code>u32</code> / <code>u64</code></td>
-                <td>Lossless widening <code>From</code>; <code>const</code> endian byte arrays on whole-byte widths (<code>[u8; 3/5/6/7]</code>)</td>
+                <td>Widen with <code>From</code>. Whole-byte sizes support either byte order.</td>
               </tr>
               <tr>
-                <td>Big unsigned</td>
+                <td>Large unsigned</td>
                 <td><code>u256</code>, <code>u512</code>, <code>u1024</code>, <code>BigInt&lt;N, false&gt;</code></td>
-                <td><code>[u64; N]</code> LE limbs</td>
-                <td>Any 64-bit multiple; <code>div_rem</code>, radix parsing (<code>2..=36</code>), endian byte arrays</td>
+                <td><code>[u64; N]</code>, least significant word first</td>
+                <td>Any multiple of 64 bits. Supports <code>div_rem</code> and bases 2 to 36.</td>
               </tr>
               <tr>
-                <td>Big signed</td>
+                <td>Large signed</td>
                 <td><code>i256</code>, <code>i512</code>, <code>i1024</code>, <code>BigInt&lt;N, true&gt;</code></td>
                 <td><code>[u64; N]</code> two’s complement</td>
-                <td>Signed arithmetic, Euclidean division/remainder, sign inspection</td>
+                <td>Check the sign or use Euclidean division and remainder.</td>
               </tr>
             </tbody>
           </table>
@@ -128,43 +128,43 @@
 
         <ul>
           <li>
-            <strong>Sub-byte (<code>u1</code>..=<code>u7</code>)</strong> — upper unused bits are statically guaranteed zero; construct via checked <code>with</code>, <code>TryFrom</code>, or <code>FromStr</code>.
+            <strong>Small fields.</strong> Create <code>u1</code> to <code>u7</code> values with <code>TryFrom</code>, <code>FromStr</code> or <code>with</code>. Unused bits stay zero.
           </li>
           <li>
-            <strong>Whole-byte wire widths (<code>u24</code>, <code>u40</code>, <code>u48</code>, <code>u56</code>)</strong> — expose <code>const fn</code> <code>from_be_bytes</code> / <code>to_be_bytes</code> and <code>from_le_bytes</code> / <code>to_le_bytes</code>, pairing with <a href="confined.html"><code>confined</code></a>’s <code>len_u24()</code>.
+            <strong>Byte order.</strong> For a three-byte length, call <code>len_u24()</code> from <a href="confined.html"><code>confined</code></a>, then <code>to_be_bytes()</code> or <code>to_le_bytes()</code>.
           </li>
           <li>
-            <strong>Arbitrary 64-bit limb widths</strong> — instantiate <code class="code-wrap">BigInt&lt;const N: usize, const SIGNED: bool&gt;</code> directly (e.g., <code class="code-wrap">type U384 = BigInt&lt;6, false&gt;</code>) without heap allocation.
+            <strong>Large integers.</strong> Each <code>BigInt</code> word adds 64 bits on the stack. For 384 bits, use <code class="code-wrap">type U384 = BigInt&lt;6, false&gt;</code>.
           </li>
         </ul>
       </section>
 
       <section id="traits">
-        <h2>Overflow, Mixed-Width Ops &amp; Hex</h2>
+        <h2>Overflow, conversions and hex</h2>
         <p>
-          Standard operators (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code>, <code>&lt;&lt;</code>, <code>&gt;&gt;</code>, unary <code>-</code>) <strong>panic on overflow in both debug and release builds</strong>. Explicit overflow is handled through unified traits implemented for primitives, <code>amplify_num</code> integers, and <code>NonZero*</code>:
+          Arithmetic and shift operators <strong>panic on overflow in debug and release builds</strong>. Choose a trait to handle overflow yourself.
         </p>
         <ul>
           <li>
-            <strong>Categories</strong> — <code>Number</code> (<code>BITS</code>, <code>MIN</code>, <code>MAX</code>, <code>ZERO</code>, <code>ONE</code>), <code>Integer</code> (<code>NEG_ONE</code>, <code>is_negative</code>), <code>Unsigned</code>, and <code>NonZero</code>.
+            <strong>Shared constants.</strong> <code>Number</code> provides <code>BITS</code>, <code>MIN</code> and <code>MAX</code>. Use <code>Integer</code>, <code>Unsigned</code> or <code>NonZero</code> to narrow the input type.
           </li>
           <li>
-            <strong>Checked</strong> (<code>Option&lt;Output&gt;</code>) — <code>AddChecked</code>..<code>ShrChecked</code> (including <code>NonZero*</code>, returning <code>None</code> on zero or overflow).
+            <strong>Checked math.</strong> <code>AddChecked</code> returns <code>None</code> on overflow or a zero result for <code>NonZero</code> types.
           </li>
           <li>
-            <strong>Overflowing, saturating &amp; wrapping</strong> — <code>AddOverflowing</code>..<code>ShrOverflowing</code>, <code>AddSaturate</code>..<code>NegSaturate</code>, and <code>AddWrapping</code>..<code>ShrWrapping</code>.
+            <strong>Other options.</strong> <code>AddOverflowing</code> flags overflow, <code>AddSaturate</code> stops at the limit and <code>AddWrapping</code> wraps around.
           </li>
           <li>
-            <strong>Lossless mixed-width arithmetic</strong> — operands widen automatically when one type fits the other (<code>u8 + u24 -&gt; u24</code>, <code>u24 + u256 -&gt; u256</code>); lossy or mixed-sign pairs fail compilation.
+            <strong>Mixed widths.</strong> <code>u8 + u24</code> gives a <code>u24</code>. Mixed signs and lossy conversions fail to compile.
           </li>
           <li>
-            <strong>Zero-alloc hex codec</strong> — default <code>hex</code> feature exposes <code>FromHex</code> and <code>HexIterator</code> (plus <code>ToHex</code> with <code>alloc</code>) in <code>amplify::hex</code>.
+            <strong>Hex.</strong> <code>FromHex</code> and <code>HexIterator</code> need no heap. Enable <code>alloc</code> for <code>ToHex</code>.
           </li>
         </ul>
       </section>
 
       <section id="cargo">
-        <h2>Cargo &amp; Features</h2>
+        <h2>Cargo setup and features</h2>
         <pre><code># Via the umbrella crate (exposes amplify::num and amplify::hex)
 [dependencies]
 amplify = "5.0.0-beta.2"
@@ -186,7 +186,7 @@ amplify_num = { version = "0.6.0-beta.1", default-features = false, features = [
               <tr>
                 <td><code>hex</code></td>
                 <td>Yes</td>
-                <td>Allocation-free <code>FromHex</code> and <code>HexIterator</code> in <code>amplify_num::hex</code></td>
+                <td><code>FromHex</code> and <code>HexIterator</code> in <code>amplify_num::hex</code></td>
               </tr>
               <tr>
                 <td><code>alloc</code></td>
@@ -201,7 +201,7 @@ amplify_num = { version = "0.6.0-beta.1", default-features = false, features = [
               <tr>
                 <td><code>serde</code></td>
                 <td>No</td>
-                <td>Range-checked hex (human-readable) and big-endian byte (binary) Serde, <code>no_std</code> compatible</td>
+                <td>Range checks for hex text and big-endian bytes, even in <code>no_std</code></td>
               </tr>
             </tbody>
           </table>
@@ -211,7 +211,7 @@ amplify_num = { version = "0.6.0-beta.1", default-features = false, features = [
       <section id="examples">
         <h2>Examples</h2>
 
-        <h3>Sub-Byte Nibbles &amp; Framing Integers</h3>
+        <h3>Read 4-bit values and 3-byte headers</h3>
         <pre><code>use amplify::num::{AddSaturate, AddWrapping, u4, u24};
 
 let nibble = u4::with(0b1010);
@@ -226,7 +226,7 @@ let frame_len = u24::from_be_bytes([0x00, 0x12, 0x34]);
 let total: u24 = frame_len + nibble;
 assert_eq!(u32::from(total), 0x0000_123e);</code></pre>
 
-        <h3>Fixed-Width Big Integers</h3>
+        <h3>Calculate with large integers</h3>
         <pre><code>use amplify::num::{AddChecked, BigInt, SubSaturate, i256, u256};
 
 type U384 = BigInt&lt;6, false&gt;;
@@ -240,7 +240,7 @@ assert_eq!(i256::from(-7).rem_euclid(4), i256::from(1));
 assert_eq!(u256::MAX.checked_add(1u8), None);
 assert_eq!(i256::MIN.saturating_sub(1), i256::MIN);</code></pre>
 
-        <h3>Generic Numeric Functions</h3>
+        <h3>Reuse a function across integer types</h3>
         <pre><code>use core::num::NonZeroU32;
 use amplify::num::{AddChecked, NonZero, Number, SubChecked, u12, u256};
 
@@ -267,7 +267,7 @@ assert_eq!(five.checked_sub(five), None);</code></pre>
         &copy; 2019&ndash;2026 <a href="https://ubideco.org">UBIDECO Labs</a>, Institute for Distributed and Cognitive Computing, Switzerland.
       </p>
       <p>
-        MIT / Apache-2.0 &middot; <a href="https://github.com/rust-amplify">github.com/rust-amplify</a> &middot; Pure HTML5 &amp; CSS3 &mdash; no JavaScript, cookies, or trackers.
+        MIT / Apache-2.0 &middot; <a href="https://github.com/amplify-rs">github.com/amplify-rs</a> &middot; No JavaScript, cookies or trackers.
       </p>
     </footer>
   </div>

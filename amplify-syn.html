@@ -3,30 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Declarative Proc-Macro Attributes — amplify_syn — Amplify Rust</title>
-  <meta name="description" content="amplify_syn: declarative attribute grammar rules (AttrReq, ParametrizedAttr, ArgValueReq, ValueClass) and span-accurate diagnostics for Rust procedural macros.">
+  <title>Clear errors for macro attributes — amplify_syn — Amplify Rust</title>
+  <meta name="description" content="Define which arguments your macro accepts. The compiler pinpoints missing values and conflicting options.">
   <meta name="author" content="UBIDECO Labs, Institute for Distributed and Cognitive Computing, Switzerland">
   <meta name="theme-color" content="#f5680f">
   <link rel="canonical" href="https://amplify.rs/amplify-syn.html">
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Amplify Rust">
-  <meta property="og:title" content="Declarative Proc-Macro Attributes — amplify_syn">
-  <meta property="og:description" content="Declarative attribute grammar rules and checked ParametrizedAttr extraction built on syn for Rust procedural macros.">
+  <meta property="og:title" content="Clear errors for macro attributes — amplify_syn">
+  <meta property="og:description" content="Define which arguments your macro accepts. The compiler pinpoints missing values and conflicting options.">
   <meta property="og:url" content="https://amplify.rs/amplify-syn.html">
   <meta property="og:image" content="https://amplify.rs/og/amplify-syn.png">
   <meta property="og:image:secure_url" content="https://amplify.rs/og/amplify-syn.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="amplify_syn — Declarative attribute grammar engine (AttrReq and ParametrizedAttr) for Rust procedural derive macros">
+  <meta property="og:image:alt" content="Clear errors for macro attributes — amplify_syn. Define which arguments your macro accepts. The compiler pinpoints missing values and conflicting options.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:domain" content="amplify.rs">
   <meta name="twitter:url" content="https://amplify.rs/amplify-syn.html">
-  <meta name="twitter:title" content="Declarative Proc-Macro Attributes — amplify_syn">
-  <meta name="twitter:description" content="Declarative attribute grammar rules and checked ParametrizedAttr extraction built on syn for Rust procedural macros.">
+  <meta name="twitter:title" content="Clear errors for macro attributes — amplify_syn">
+  <meta name="twitter:description" content="Define which arguments your macro accepts. The compiler pinpoints missing values and conflicting options.">
   <meta name="twitter:image" content="https://amplify.rs/og/amplify-syn.png">
-  <meta name="twitter:image:alt" content="amplify_syn — Declarative attribute grammar engine (AttrReq and ParametrizedAttr) for Rust procedural derive macros">
+  <meta name="twitter:image:alt" content="Clear errors for macro attributes — amplify_syn. Define which arguments your macro accepts. The compiler pinpoints missing values and conflicting options.">
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -43,7 +43,7 @@
           <span class="brand-name">Amplify Rust</span>
         </a>
         <p class="brand-links">
-          <a href="https://github.com/rust-amplify">GitHub</a>
+          <a href="https://github.com/amplify-rs">GitHub</a>
           <span class="sep">&middot;</span>
           <a href="https://crates.io/crates/amplify">crates.io</a>
           <span class="sep">&middot;</span>
@@ -56,8 +56,8 @@
       <nav class="site-nav" aria-label="Site navigation">
         <div class="nav-primary">
           <a href="index.html">Overview</a>
-          <a href="architecture.html">Architecture &amp; Usage</a>
-          <a href="adoption.html">Users &amp; Popularity</a>
+          <a href="architecture.html">Setup guide</a>
+          <a href="adoption.html">Projects</a>
         </div>
         <div class="nav-crates">
           <span class="nav-label">Crates:</span>
@@ -75,53 +75,53 @@
 
     <main>
       <div class="page-intro">
-        <h1>Declarative Proc-Macro Attributes</h1>
+        <h1>Clear errors for macro attributes</h1>
         <p class="crate-meta">
-          Crate: <code>amplify_syn</code> &middot; Facade: <code>amplify::proc_attr</code> (<code>proc_attr</code> feature) &middot; <a href="https://github.com/rust-amplify/amplify-derive"><code>rust-amplify/amplify-derive</code></a> (<code>syn/</code>) &middot; <a href="https://crates.io/crates/amplify_syn">crates.io</a> &middot; <a href="https://docs.rs/amplify_syn">docs.rs</a> &middot; Apache-2.0
+          <code>amplify_syn</code> &middot; <code>amplify::proc_attr</code> (enable <code>proc_attr</code>) &middot; <a href="https://github.com/amplify-rs/amplify-derive"><code>amplify-rs/amplify-derive</code></a> (<code>syn/</code>) &middot; <a href="https://crates.io/crates/amplify_syn">crates.io</a> &middot; <a href="https://docs.rs/amplify_syn">docs.rs</a> &middot; Apache-2.0
         </p>
         <p class="lead">
-          Declarative <code>#[attr(...)]</code> grammar engine built on <code>syn</code>—separating attribute schema declarations from token extraction in <a href="amplify-derive.html"><code>amplify_derive</code></a>, <code>strict_encoding_derive</code>, and custom proc-macro crates.
+          Define which arguments your macro accepts. The compiler pinpoints missing values and conflicting options.
         </p>
       </div>
 
       <section id="architecture">
-        <h2>Rule Schema &amp; Extraction</h2>
+        <h2>How to check attributes</h2>
 
-        <h3><code>AttrReq</code> Schema Rules</h3>
+        <h3>Set the rules with <code>AttrReq</code></h3>
         <ul>
           <li>
-            <strong>Named arguments (<code>ArgValueReq</code> &amp; <code>ValueClass</code>)</strong> — declare keys as <code>Prohibited</code> (boolean flag), <code>Optional</code>, <code>Required</code> (string, integer, bool, path, type, or expr), or <code>with_default</code> (materializes a default when written as a bare flag).
+            <strong>Named arguments.</strong> <code>ArgValueReq</code> makes values optional, required or prohibited. Set a type with <code>ValueClass</code> or a default with <code>with_default</code>.
           </li>
           <li>
-            <strong>Positional lists (<code>ListReq</code>)</strong> — constrain unnamed arguments such as <code>#[wrapper(Deref, Hex)]</code> or <code>#[from(io::Error)]</code>.
+            <strong>Lists.</strong> Use <code>ListReq</code> for unnamed arguments like <code>#[wrapper(Deref, Hex)]</code>.
           </li>
           <li>
-            <strong>Mutual exclusion (<code>conflict</code>)</strong> — reject incompatible flag groups automatically (e.g., <code>skip</code> alongside <code>prefix</code> or <code>as_mut</code>).
+            <strong>Conflicts.</strong> Use <code>conflict</code> to reject combinations like <code>skip</code> and <code>prefix</code>.
           </li>
         </ul>
 
-        <h3><code>ParametrizedAttr</code> Cardinality &amp; Diagnostics</h3>
+        <h3>Handle repeated attributes and errors</h3>
         <ul>
           <li>
-            <strong><code>rules.single(&amp;attrs)</code></strong> — allows at most one occurrence on an item.
+            <strong><code>rules.single(&amp;attrs)</code></strong> allows the attribute at most once per item.
           </li>
           <li>
-            <strong><code>rules.merged(&amp;attrs)</code></strong> — merges repeated attributes (e.g., multiple <code>#[getter(...)]</code> lines) while rejecting duplicate or conflicting keys.
+            <strong><code>rules.merged(&amp;attrs)</code></strong> combines attributes and rejects duplicate or conflicting keys.
           </li>
           <li>
-            <strong><code>rules.each(&amp;attrs)</code></strong> — validates repeatable attributes independently (e.g., multiple <code>#[from(Type)]</code> declarations).
+            <strong><code>rules.each(&amp;attrs)</code></strong> checks each declaration, such as <code>#[from(Type)]</code>, separately.
           </li>
           <li>
-            <strong>Span-accurate user diagnostics</strong> — never panics on user input; reports all offending spans together via <code>syn::Error</code> and <code>collect_all</code>, while panicking immediately in unit tests if the macro queries an undeclared argument name.
+            <strong>Show all errors.</strong> <code>collect_all</code> and <code>syn::Error</code> highlight each problem. In tests, asking for an unknown argument triggers a panic.
           </li>
           <li>
-            <strong>Uniform AST</strong> — low-level <code>Attr</code>, <code>Form</code>, <code>Arg</code>, <code>NamedArg</code>, and <code>Value</code> parse <code>#[name]</code>, <code>#[name = value]</code>, and <code>#[name(...)]</code> uniformly, paired with <code>amplify::ident!</code>.
+            <strong>Read the result.</strong> <code>ParametrizedAttr</code> holds the checked arguments. See how <a href="amplify-derive.html"><code>amplify_derive</code></a> uses these rules.
           </li>
         </ul>
       </section>
 
       <section id="usage">
-        <h2>Cargo &amp; Usage</h2>
+        <h2>Cargo setup and example</h2>
         <pre><code># Direct dependency inside a proc-macro crate (built on syn 3)
 [dependencies]
 amplify_syn = "3.0.0-beta.1"
@@ -158,7 +158,7 @@ let prefix = getter.str("prefix").map(|lit| lit.value());</code></pre>
         &copy; 2019&ndash;2026 <a href="https://ubideco.org">UBIDECO Labs</a>, Institute for Distributed and Cognitive Computing, Switzerland.
       </p>
       <p>
-        MIT / Apache-2.0 &middot; <a href="https://github.com/rust-amplify">github.com/rust-amplify</a> &middot; Pure HTML5 &amp; CSS3 &mdash; no JavaScript, cookies, or trackers.
+        MIT / Apache-2.0 &middot; <a href="https://github.com/amplify-rs">github.com/amplify-rs</a> &middot; No JavaScript, cookies or trackers.
       </p>
     </footer>
   </div>

@@ -3,30 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Users &amp; Popularity — Amplify Rust</title>
-  <meta name="description" content="Crates.io download statistics and production adoption of Amplify Rust across The Tor Project (Arti), RGB, Zcash (librustzcash), AluVM, Farcaster, BitMask, and MyCitadel.">
+  <title>Who uses Amplify? — Amplify Rust</title>
+  <meta name="description" content="Tor, RGB and Zcash use Amplify in privacy tools, smart contracts and wallets.">
   <meta name="author" content="UBIDECO Labs, Institute for Distributed and Cognitive Computing, Switzerland">
   <meta name="theme-color" content="#f5680f">
   <link rel="canonical" href="https://amplify.rs/adoption.html">
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Amplify Rust">
-  <meta property="og:title" content="Users &amp; Popularity — Amplify Rust">
-  <meta property="og:description" content="Crates.io download metrics and production users of Amplify Rust, including Tor (Arti), RGB, AluVM, and Zcash.">
+  <meta property="og:title" content="Who uses Amplify?">
+  <meta property="og:description" content="Tor, RGB and Zcash use Amplify in privacy tools, smart contracts and wallets.">
   <meta property="og:url" content="https://amplify.rs/adoption.html">
   <meta property="og:image" content="https://amplify.rs/og/adoption.png">
   <meta property="og:image:secure_url" content="https://amplify.rs/og/adoption.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Amplify Rust Ecosystem Adoption — Over 2.67M downloads per core crate, 153 reverse-dependent crates, and production users including Tor, RGB, Zcash, and AluVM">
+  <meta property="og:image:alt" content="Who uses Amplify? Tor, RGB and Zcash use Amplify in privacy tools, smart contracts and wallets.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:domain" content="amplify.rs">
   <meta name="twitter:url" content="https://amplify.rs/adoption.html">
-  <meta name="twitter:title" content="Users &amp; Popularity — Amplify Rust">
-  <meta name="twitter:description" content="Crates.io download metrics and production users of Amplify Rust, including Tor (Arti), RGB, AluVM, and Zcash.">
+  <meta name="twitter:title" content="Who uses Amplify?">
+  <meta name="twitter:description" content="Tor, RGB and Zcash use Amplify in privacy tools, smart contracts and wallets.">
   <meta name="twitter:image" content="https://amplify.rs/og/adoption.png">
-  <meta name="twitter:image:alt" content="Amplify Rust Ecosystem Adoption — Over 2.67M downloads per core crate, 153 reverse-dependent crates, and production users including Tor, RGB, Zcash, and AluVM">
+  <meta name="twitter:image:alt" content="Who uses Amplify? Tor, RGB and Zcash use Amplify in privacy tools, smart contracts and wallets.">
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -43,7 +43,7 @@
           <span class="brand-name">Amplify Rust</span>
         </a>
         <p class="brand-links">
-          <a href="https://github.com/rust-amplify">GitHub</a>
+          <a href="https://github.com/amplify-rs">GitHub</a>
           <span class="sep">&middot;</span>
           <a href="https://crates.io/crates/amplify">crates.io</a>
           <span class="sep">&middot;</span>
@@ -56,8 +56,8 @@
       <nav class="site-nav" aria-label="Site navigation">
         <div class="nav-primary">
           <a href="index.html">Overview</a>
-          <a href="architecture.html">Architecture &amp; Usage</a>
-          <a href="adoption.html" aria-current="page">Users &amp; Popularity</a>
+          <a href="architecture.html">Setup guide</a>
+          <a href="adoption.html" aria-current="page">Projects</a>
         </div>
         <div class="nav-crates">
           <span class="nav-label">Crates:</span>
@@ -75,16 +75,16 @@
 
     <main>
       <div class="page-intro">
-        <h1>Adoption &amp; Production Users</h1>
+        <h1>Who uses Amplify?</h1>
         <p class="lead">
-          Created in 2019 at <a href="https://ubideco.org">UBIDECO Labs</a> by Dr. Maxim Orlovsky, Amplify Rust powers privacy networks, smart-contract VMs, and cryptocurrency clients.
+          Tor, RGB and Zcash use Amplify in privacy tools, smart contracts and wallets. Dr. Maxim Orlovsky created Amplify at <a href="https://ubideco.org">UBIDECO Labs</a> in 2019.
         </p>
       </div>
 
       <section id="downloads">
-        <h2>Downloads &amp; Reverse Dependencies</h2>
+        <h2>Downloads on crates.io</h2>
         <p>
-          Core crates exceed <strong>2.67M downloads</strong> (~575k per 90 days) with <strong>153 direct reverse dependencies</strong> on <a href="https://crates.io/crates/amplify">crates.io</a>; 5.0 splits confinement, collections, and I/O into standalone packages.
+          <a href="https://crates.io/crates/amplify"><code>amplify</code></a> has <strong>over 2.67 million downloads</strong>. <strong>153 crates</strong> depend on it directly.
         </p>
 
         <div class="table-wrap">
@@ -92,9 +92,9 @@
             <thead>
               <tr>
                 <th>Crate</th>
-                <th>Latest Release</th>
-                <th class="num">All-Time Downloads</th>
-                <th class="num">Recent Window (90d)</th>
+                <th>Version</th>
+                <th class="num">Total downloads</th>
+                <th class="num">Last 90 days</th>
                 <th>Notes</th>
               </tr>
             </thead>
@@ -104,42 +104,42 @@
                 <td><code>5.0.0-beta.2</code> (stable <code>4.9.0</code>)</td>
                 <td class="num">2,678,634</td>
                 <td class="num">576,857</td>
-                <td>153 direct reverse dependencies on crates.io</td>
+                <td>153 crates depend on it directly</td>
               </tr>
               <tr>
                 <td><a href="amplify-derive.html"><code>amplify_derive</code></a></td>
                 <td><code>5.0.0-beta.1</code> (stable <code>4.0.1</code>)</td>
                 <td class="num">2,616,099</td>
                 <td class="num">575,727</td>
-                <td>Derives for wrappers, formatting, errors, and getters</td>
+                <td>Getters, conversions and error messages</td>
               </tr>
               <tr>
                 <td><a href="amplify-num.html"><code>amplify_num</code></a></td>
                 <td><code>0.6.0-beta.1</code> (stable <code>0.5.x</code>)</td>
                 <td class="num">2,491,931</td>
                 <td class="num">577,365</td>
-                <td>Zero-dep bit-sized &amp; fixed-width big integers</td>
+                <td>Custom integer sizes</td>
               </tr>
               <tr>
                 <td><a href="amplify-syn.html"><code>amplify_syn</code></a></td>
                 <td><code>3.0.0-beta.1</code> (stable <code>2.0.1</code>)</td>
                 <td class="num">2,456,942</td>
                 <td class="num">565,767</td>
-                <td>Declarative attribute grammar engine</td>
+                <td>Macro argument checks</td>
               </tr>
               <tr>
                 <td><a href="collections.html"><code>collections-traits</code></a></td>
                 <td><code>0.2.0</code></td>
                 <td class="num">1,239</td>
                 <td class="num">1,239</td>
-                <td>Extracted in 5.0</td>
+                <td>Separate crate since 5.0</td>
               </tr>
               <tr>
                 <td><a href="confined.html"><code>confined</code></a> / <a href="confined-io.html"><code>confined_io</code></a> / <a href="amplify-io.html"><code>amplify_io</code></a></td>
                 <td><code>0.5.0-beta.2</code> / <code>0.1.0</code></td>
                 <td class="num">715</td>
                 <td class="num">715</td>
-                <td>Extracted in 5.0</td>
+                <td>Separate crates since 5.0</td>
               </tr>
             </tbody>
           </table>
@@ -147,17 +147,17 @@
       </section>
 
       <section id="projects">
-        <h2>Notable Projects</h2>
+        <h2>Amplify in action</h2>
 
         <article class="project-entry" id="tor">
           <img class="project-logo" src="logos/tor.svg" width="56" height="56" alt="The Tor Project logo">
           <div class="project-body">
             <h3>The Tor Project &amp; Arti</h3>
             <p class="crate-meta">
-              <a href="https://gitlab.torproject.org/tpo/core/arti"><code>tpo/core/arti</code></a> &middot; Official pure-Rust Tor implementation
+              <a href="https://gitlab.torproject.org/tpo/core/arti"><code>tpo/core/arti</code></a> &middot; Tor in Rust
             </p>
             <p>
-              <strong>Arti</strong> depends on <code>amplify</code> across 14 core workspace crates (<code>tor-proto</code>, <code>tor-cell</code>, <code>tor-circmgr</code>, <code>tor-hsservice</code>, <code>tor-keymgr</code>, and others) for derive macros (<code>Getters</code>, <code>From</code>, <code>Display</code>) and type-safe wrappers.
+              <strong>Arti</strong> uses Amplify in 14 core crates to generate wrappers, getters and conversions.
             </p>
           </div>
         </article>
@@ -165,12 +165,12 @@
         <article class="project-entry" id="rgb">
           <img class="project-logo" src="logos/rgb.svg" width="56" height="56" alt="RGB Smart Contracts logo">
           <div class="project-body">
-            <h3>RGB Smart Contracts &amp; Bitcoin Protocols</h3>
+            <h3>RGB and Bitcoin</h3>
             <p class="crate-meta">
               <a href="https://rgb.tech">RGB</a> &middot; <a href="https://github.com/RGB-WG"><code>RGB-WG</code></a> &middot; <a href="https://github.com/LNP-BP"><code>LNP-BP</code></a>
             </p>
             <p>
-              Core type layer across 75+ crates—including <code>commit_verify</code>, <code>bp-core</code>, <code>bp-seals</code>, <code>bp-wallet</code>, <code>ultrasonic</code>, and <code>rgb-std</code>—powering cryptographic commitments, Taproot descriptors, and contract state transitions.
+              At least 75 Bitcoin and RGB crates use Amplify for wallets, commitments and smart contracts.
             </p>
           </div>
         </article>
@@ -180,10 +180,10 @@
           <div class="project-body">
             <h3>Strict Types &amp; Strict Encoding</h3>
             <p class="crate-meta">
-              <a href="https://github.com/strict-types"><code>strict-types</code></a> &middot; <a href="https://ubideco.org">UBIDECO Labs</a> &middot; Deterministic binary serialization
+              <a href="https://github.com/strict-types"><code>strict-types</code></a> &middot; <a href="https://ubideco.org">UBIDECO Labs</a> &middot; Binary encoding
             </p>
             <p>
-              Algebraic type system and canonical binary encoding built on <a href="confined.html"><code>confined</code></a> bounds and <a href="amplify-num.html"><code>amplify_num</code></a> exact-width integers (<code>u24</code>, <code>u256</code>), guaranteeing bounded wire layouts.
+              Strict Types keeps encoded sizes predictable with <a href="confined.html"><code>confined</code></a> collections and fixed-width integers from <a href="amplify-num.html"><code>amplify_num</code></a>.
             </p>
           </div>
         </article>
@@ -193,10 +193,10 @@
           <div class="project-body">
             <h3>AluVM</h3>
             <p class="crate-meta">
-              <a href="https://www.aluvm.org">aluvm.org</a> &middot; <a href="https://github.com/AluVM"><code>AluVM</code></a> &middot; Deterministic RISC &amp; ZK VM
+              <a href="https://www.aluvm.org">aluvm.org</a> &middot; <a href="https://github.com/AluVM"><code>AluVM</code></a> &middot; Virtual machine
             </p>
             <p>
-              Exception-free register-based VM (<code>aluvm</code>, <code>zk-aluvm</code>) for smart contracts and zero-knowledge proofs, built on <code>amplify_num</code> sub-byte/wide integers and confined register/instruction sets.
+              AluVM uses custom integers and bounded collections to run smart contracts and support zero-knowledge proofs.
             </p>
           </div>
         </article>
@@ -204,12 +204,12 @@
         <article class="project-entry" id="zcash">
           <img class="project-logo" src="logos/zcash.svg" width="56" height="56" alt="Zcash logo">
           <div class="project-body">
-            <h3>Zcash Client Infrastructure</h3>
+            <h3>Zcash wallets</h3>
             <p class="crate-meta">
-              <a href="https://github.com/zcash/librustzcash"><code>zcash/librustzcash</code></a> &middot; Shielded wallet networking
+              <a href="https://github.com/zcash/librustzcash"><code>zcash/librustzcash</code></a> &middot; Private wallet connections
             </p>
             <p>
-              Integrates <code>arti-client</code> and <code>tor-rtcompat</code> inside <code>librustzcash</code> (<code>zcash_client_backend</code>), shipping <code>amplify</code> in the official Zcash client stack for private routing in wallets such as Zashi.
+              Zcash uses Amplify through Arti, which lets wallets like Zashi route traffic through Tor.
             </p>
           </div>
         </article>
@@ -224,7 +224,7 @@
               </div>
             </div>
             <p>
-              Bitcoin&ndash;Monero atomic swap protocol and node stack using Amplify wrappers, derives, and fixed byte arrays.
+              Farcaster uses Amplify wrappers, macros and byte arrays for Bitcoin&ndash;Monero atomic swaps.
             </p>
           </article>
 
@@ -237,7 +237,7 @@
               </div>
             </div>
             <p>
-              Browser and mobile wallet for Bitcoin, Lightning, and RGB assets built on confined collections and strict encoding.
+              BitMask uses bounded collections and strict encoding for Bitcoin, Lightning and RGB assets.
             </p>
           </article>
 
@@ -250,18 +250,18 @@
               </div>
             </div>
             <p>
-              Taproot, time-lock, and multisig hardware-key wallet powered by <code>libcitadel</code> and Amplify traits and derives.
+              MyCitadel uses Amplify traits and macros in a wallet with hardware keys, time locks and multisig.
             </p>
           </article>
         </div>
 
         <p>
-          Also used across Bitcoin descriptor/PSBT libraries (<code>descriptors</code>, <code>psbt</code>, <code>slip132</code>) and encrypted P2P transports (<code>cyphergraphy</code>, <code>internet2</code>, <code>lightning_encoding</code>).
+          Bitcoin libraries such as <code>psbt</code> and encrypted networking tools such as <code>internet2</code> also use Amplify.
         </p>
       </section>
 
       <nav class="page-pager" aria-label="Adjacent pages">
-        <a href="architecture.html">&larr; Architecture &amp; Usage</a>
+        <a href="architecture.html">&larr; Setup guide</a>
         <a href="amplify-num.html">Next: <code>amplify_num</code> &rarr;</a>
       </nav>
     </main>
@@ -271,7 +271,7 @@
         &copy; 2019&ndash;2026 <a href="https://ubideco.org">UBIDECO Labs</a>, Institute for Distributed and Cognitive Computing, Switzerland.
       </p>
       <p>
-        MIT / Apache-2.0 &middot; <a href="https://github.com/rust-amplify">github.com/rust-amplify</a> &middot; Pure HTML5 &amp; CSS3 &mdash; no JavaScript, cookies, or trackers.
+        MIT / Apache-2.0 &middot; <a href="https://github.com/amplify-rs">github.com/amplify-rs</a> &middot; No JavaScript, cookies or trackers.
       </p>
     </footer>
   </div>

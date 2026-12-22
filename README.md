@@ -1,6 +1,6 @@
 # amplify.rs
 
-Static website and developer guide for [Amplify Rust](https://github.com/rust-amplify) (`amplify`, `collections-traits`, `confined`, `confined_io`, `amplify_num`, `amplify_io`, `amplify_derive`, `amplify_syn`), published at [amplify.rs](https://amplify.rs).
+Static website and developer guide for [Amplify Rust](https://github.com/amplify-rs) (`amplify`, `collections-traits`, `confined`, `confined_io`, `amplify_num`, `amplify_io`, `amplify_derive`, `amplify_syn`), published at [amplify.rs](https://amplify.rs).
 
 Pure HTML5, CSS3, and standalone SVG—no build step, JavaScript, animations, cookies, trackers, or external requests.
 
@@ -94,11 +94,11 @@ At the DNS provider for `amplify.rs`, configure the apex (`@`) records pointing 
 | `@` | `AAAA` | `2606:50c0:8001::153` |
 | `@` | `AAAA` | `2606:50c0:8002::153` |
 | `@` | `AAAA` | `2606:50c0:8003::153` |
-| `www` | `CNAME` | `rust-amplify.github.io.` |
+| `www` | `CNAME` | `amplify-rs.github.io.` |
 
 ### Enabling GitHub Pages in Repository Settings
 
-1. Push this repository to GitHub (for example, `github.com/rust-amplify/amplify.rs` on `master` or `main`).
+1. Push this repository to GitHub (for example, `github.com/amplify-rs/amplify.rs` on `master` or `main`).
 2. Open **Settings → Pages** in the GitHub repository:
    - **Via GitHub Actions (recommended):** Under **Build and deployment → Source**, select **GitHub Actions**. Trigger `.github/workflows/deploy.yml` by pushing to `master`/`main` or running it manually from the **Actions** tab.
    - **Via Branch Deployment (alternative):** Under **Build and deployment → Source**, select **Deploy from a branch**, choose `master` (or `main`) and `/ (root)`, and save. (If using branch deployment instead of Actions, disable or remove `.github/workflows/deploy.yml`.)

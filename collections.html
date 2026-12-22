@@ -3,30 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Generic Collection Traits — collections-traits — Amplify Rust</title>
-  <meta name="description" content="collections-traits: generic Rust traits for sequences, byte buffers, sets, maps, and entries across std, alloc, indexmap, hashbrown, ascii, and heapless.">
+  <title>One interface for many collections — collections-traits — Amplify Rust</title>
+  <meta name="description" content="Write one function that works with both hash maps and ordered maps, from firmware to servers.">
   <meta name="author" content="UBIDECO Labs, Institute for Distributed and Cognitive Computing, Switzerland">
   <meta name="theme-color" content="#f5680f">
   <link rel="canonical" href="https://amplify.rs/collections.html">
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Amplify Rust">
-  <meta property="og:title" content="Generic Collection Traits — collections-traits">
-  <meta property="og:description" content="Container-agnostic Rust collection, set, map, entry, and byte-array traits from heap-free no_std to std.">
+  <meta property="og:title" content="One interface for many collections — collections-traits">
+  <meta property="og:description" content="Write one function that works with both hash maps and ordered maps, from firmware to servers.">
   <meta property="og:url" content="https://amplify.rs/collections.html">
   <meta property="og:image" content="https://amplify.rs/og/collections.png">
   <meta property="og:image:secure_url" content="https://amplify.rs/og/collections.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="collections-traits — Container-agnostic Rust collection, set, map, entry, and byte-array traits across no_std, alloc, and std">
+  <meta property="og:image:alt" content="One interface for many collections — collections-traits. Write one function that works with both hash maps and ordered maps, from firmware to servers.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:domain" content="amplify.rs">
   <meta name="twitter:url" content="https://amplify.rs/collections.html">
-  <meta name="twitter:title" content="Generic Collection Traits — collections-traits">
-  <meta name="twitter:description" content="Container-agnostic Rust collection, set, map, entry, and byte-array traits from heap-free no_std to std.">
+  <meta name="twitter:title" content="One interface for many collections — collections-traits">
+  <meta name="twitter:description" content="Write one function that works with both hash maps and ordered maps, from firmware to servers.">
   <meta name="twitter:image" content="https://amplify.rs/og/collections.png">
-  <meta name="twitter:image:alt" content="collections-traits — Container-agnostic Rust collection, set, map, entry, and byte-array traits across no_std, alloc, and std">
+  <meta name="twitter:image:alt" content="One interface for many collections — collections-traits. Write one function that works with both hash maps and ordered maps, from firmware to servers.">
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -43,7 +43,7 @@
           <span class="brand-name">Amplify Rust</span>
         </a>
         <p class="brand-links">
-          <a href="https://github.com/rust-amplify">GitHub</a>
+          <a href="https://github.com/amplify-rs">GitHub</a>
           <span class="sep">&middot;</span>
           <a href="https://crates.io/crates/amplify">crates.io</a>
           <span class="sep">&middot;</span>
@@ -56,8 +56,8 @@
       <nav class="site-nav" aria-label="Site navigation">
         <div class="nav-primary">
           <a href="index.html">Overview</a>
-          <a href="architecture.html">Architecture &amp; Usage</a>
-          <a href="adoption.html">Users &amp; Popularity</a>
+          <a href="architecture.html">Setup guide</a>
+          <a href="adoption.html">Projects</a>
         </div>
         <div class="nav-crates">
           <span class="nav-label">Crates:</span>
@@ -75,19 +75,19 @@
 
     <main>
       <div class="page-intro">
-        <h1>Generic Collection Traits</h1>
+        <h1>One interface for many collections</h1>
         <p class="crate-meta">
-          Package: <code>collections-traits</code> (imported as <code>collections</code>) &middot; Facade: <code>amplify::collections</code> &middot; <a href="https://github.com/rust-amplify/collections"><code>rust-amplify/collections</code></a> &middot; <a href="https://crates.io/crates/collections-traits">crates.io</a> &middot; <a href="https://docs.rs/collections-traits">docs.rs</a> &middot; Apache-2.0
+          <code>collections-traits</code> (import as <code>collections</code>) &middot; <code>amplify::collections</code> &middot; <a href="https://github.com/amplify-rs/collections"><code>amplify-rs/collections</code></a> &middot; <a href="https://crates.io/crates/collections-traits">crates.io</a> &middot; <a href="https://docs.rs/collections-traits">docs.rs</a> &middot; Apache-2.0
         </p>
         <p class="lead">
-          Container-agnostic trait hierarchy for sequences, byte buffers, sets, maps, and entries—portable from allocator-free <code>#![no_std]</code> firmware to <code>std</code> and powering <a href="confined.html"><code>confined</code></a>.
+          Write one function that works with both hash maps and ordered maps, from firmware to servers.
         </p>
       </div>
 
       <section id="hierarchy">
-        <h2>Trait Hierarchy</h2>
+        <h2>Choose a collection trait</h2>
         <p>
-          Omits an ambiguous <code>len()</code> (since <code>String::len()</code> counts bytes while <code>Item</code> is <code>char</code>), separating explicit <code>item_count()</code> from <code>byte_len()</code>:
+          In UTF-8, <code>é</code> counts as one character with <code>item_count()</code> and two bytes with <code>byte_len()</code>. <a href="confined.html"><code>confined</code></a> uses both to check sizes.
         </p>
 
         <div class="table-wrap">
@@ -95,50 +95,50 @@
             <thead>
               <tr>
                 <th>Trait</th>
-                <th>Core Operations</th>
-                <th>Purpose</th>
+                <th>Methods and types</th>
+                <th>When to use it</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><code>CollectionBase</code></td>
                 <td><code>type Item</code>, <code>item_count()</code>, <code>is_empty()</code>, <code>push()</code>, <code>clear()</code></td>
-                <td>Constructor-free base across all containers</td>
+                <td>Work with an existing collection</td>
               </tr>
               <tr>
                 <td><code>CollectionBytes</code></td>
                 <td><code>byte_len()</code>, <code>item_byte_len(&amp;item)</code></td>
-                <td>Contiguous byte length for <code>Vec&lt;u8&gt;</code>, <code>String</code>, <code>AsciiString</code>, and fixed byte buffers</td>
+                <td>Measure strings and buffers in bytes</td>
               </tr>
               <tr>
                 <td><code>Collection</code></td>
                 <td><code>Default</code>, <code>Extend</code>, <code>FromIterator</code>, <code>with_capacity()</code></td>
-                <td>Growable heap-backed containers</td>
+                <td>Create and grow a collection on the heap</td>
               </tr>
               <tr>
                 <td><code>CollectionAlloc</code></td>
                 <td><code>new_in(alloc)</code>, <code class="code-wrap">with_capacity_in(cap, alloc)</code></td>
-                <td>Custom <code>core::alloc::Allocator</code> construction (<code>Vec&lt;T, A&gt;</code>, <code>hashbrown</code>)</td>
+                <td>Use a custom allocator with <code>Vec</code> or <code>hashbrown</code></td>
               </tr>
               <tr>
                 <td><code>CollectionCapacity</code></td>
                 <td><code>capacity()</code>, <code class="code-wrap">try_push(item) -&gt; Result&lt;(), Item&gt;</code></td>
-                <td>Fallible insertion returning the rejected element when full</td>
+                <td>Get the item back if insertion fails</td>
               </tr>
               <tr>
                 <td><code>CollectionSet</code></td>
                 <td><code>contains()</code>, <code>insert()</code>, <code>remove()</code></td>
-                <td>Unified ordered, hashed, indexed, and stack sets</td>
+                <td>Work with ordered, hashed, indexed or stack-based sets</td>
               </tr>
               <tr>
                 <td><code>CollectionMap</code> &amp; <code>CollectionEntry</code></td>
                 <td><code>get()</code>, <code>get_mut()</code>, <code>insert()</code>, <code>remove()</code>, <code>entry() -&gt; MapEntry</code></td>
-                <td>Single-lookup map updates (<code>or_insert</code>, <code>and_modify</code>) across all map backends</td>
+                <td>Update a map in one lookup</td>
               </tr>
               <tr>
                 <td><code>ByteArray</code></td>
                 <td><code>from_slice()</code>, <code>from_byte_array()</code>, <code>to_byte_array()</code></td>
-                <td>Safe fixed-length byte-array conversions with typed <code>FromSliceError</code></td>
+                <td>Check a slice’s length before converting it to an array</td>
               </tr>
             </tbody>
           </table>
@@ -146,16 +146,16 @@
       </section>
 
       <section id="backends">
-        <h2>Backends &amp; Cargo</h2>
+        <h2>Supported collections and Cargo setup</h2>
         <ul>
           <li>
-            <strong><code>alloc</code> &amp; <code>std</code> (default)</strong> — <code>Vec</code>, <code>String</code>, <code>VecDeque</code>, <code>LinkedList</code>, <code>BinaryHeap</code>, <code>BTreeSet</code>, <code>BTreeMap</code>, <code>HashSet</code>, <code>HashMap</code>.
+            <strong>Defaults.</strong> <code>alloc</code> and <code>std</code> cover vectors, strings, queues, lists, heaps, sets and maps.
           </li>
           <li>
-            <strong>Optional crates</strong> — <code>ascii::AsciiString</code> (<code>ascii</code>), <code class="code-wrap">indexmap::{IndexSet, IndexMap}</code> (<code>indexmap</code>), <code class="code-wrap">hashbrown::{HashSet, HashMap}</code> (<code>hashbrown</code>), and heap-free <code class="code-wrap">heapless::{Vec, String, Deque, IndexSet, IndexMap}</code> (<code>heapless</code>).
+            <strong>Optional features.</strong> Choose <code>ascii</code> for ASCII strings, <code>indexmap</code> for insertion order, <code>hashbrown</code> for hash tables or <code>heapless</code> for devices without a heap.
           </li>
           <li>
-            <strong>Literal macros</strong> — <code>s!</code>, <code>bmap!</code>, <code>bset!</code>, <code>map!</code>, <code>set!</code>, <code>deque!</code>, <code>list!</code>, and <code>heap!</code>.
+            <strong>Shortcuts.</strong> Create collections with <code>s!</code>, <code>bmap!</code>, <code>bset!</code>, <code>map!</code>, <code>set!</code>, <code>deque!</code>, <code>list!</code> or <code>heap!</code>.
           </li>
         </ul>
 
@@ -171,7 +171,7 @@ collections = { package = "collections-traits", version = "0.2.0", default-featu
       <section id="examples">
         <h2>Examples</h2>
 
-        <h3>Generic Ordered, Hashed &amp; Stack Maps</h3>
+        <h3>Use one function with three kinds of maps</h3>
         <pre><code>use std::collections::{BTreeMap, HashMap};
 use amplify::collections::{Collection, CollectionEntry, CollectionMap, MapEntry};
 
@@ -190,7 +190,7 @@ let ordered: BTreeMap&lt;&amp;str, usize&gt; = frequency_table(["op", "push", "o
 let hashed: HashMap&lt;&amp;str, usize&gt; = frequency_table(["op", "push", "op"]);
 assert_eq!(ordered["op"], hashed["op"]);</code></pre>
 
-        <h3>Item Counts vs Byte Lengths</h3>
+        <h3>Count characters and bytes</h3>
         <pre><code>use amplify::collections::{CollectionBase, CollectionBytes};
 
 fn push_within_bytes&lt;C: CollectionBytes&gt;(buf: &amp;mut C, item: C::Item, max_bytes: usize) -&gt; bool {
@@ -209,7 +209,7 @@ assert_eq!((text.item_count(), text.byte_len()), (1, 1));</code></pre>
 
       <nav class="page-pager" aria-label="Adjacent pages">
         <a href="amplify.html">&larr; Previous: <code>amplify</code></a>
-        <a href="architecture.html">Architecture &amp; Usage &rarr;</a>
+        <a href="architecture.html">Setup guide &rarr;</a>
       </nav>
     </main>
 
@@ -218,7 +218,7 @@ assert_eq!((text.item_count(), text.byte_len()), (1, 1));</code></pre>
         &copy; 2019&ndash;2026 <a href="https://ubideco.org">UBIDECO Labs</a>, Institute for Distributed and Cognitive Computing, Switzerland.
       </p>
       <p>
-        MIT / Apache-2.0 &middot; <a href="https://github.com/rust-amplify">github.com/rust-amplify</a> &middot; Pure HTML5 &amp; CSS3 &mdash; no JavaScript, cookies, or trackers.
+        MIT / Apache-2.0 &middot; <a href="https://github.com/amplify-rs">github.com/amplify-rs</a> &middot; No JavaScript, cookies or trackers.
       </p>
     </footer>
   </div>
