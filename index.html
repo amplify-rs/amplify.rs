@@ -109,12 +109,12 @@
               <img src="diagrams/cap-confined.svg" width="420" height="136" alt="">
             </a>
             <div class="capability-body">
-              <h3><a href="confined.html">Size limits for collections</a></h3>
+              <h3><a href="confined.html">Compile-time collections & iter bounds</a></h3>
               <p class="capability-meta">
                 <code>confined</code> &middot; <code>no_std</code>, <code>alloc</code> or <code>std</code>
               </p>
               <p>
-                Keep a list nonempty or limit a string to 255 bytes. The collection checks each change.
+                Keep a list nonempty or limit a string to 255 bytes. The compiler guarantees the bound.
               </p>
               <p class="capability-cta">
                 <a class="more-link" href="confined.html"><code>confined</code> guide &rarr;</a>
@@ -252,11 +252,11 @@
 
         <pre><code># Standard-library setup (std, derive, hex enabled by default)
 [dependencies]
-amplify = "5.0.0-beta.2"
+amplify = "5.0.0-beta.7"
 
 # Heap-free bare-metal no_std setup
 [dependencies]
-amplify = { version = "5.0.0-beta.2", default-features = false, features = ["derive", "hex", "heapless"] }</code></pre>
+amplify = { version = "5.0.0-beta.7", default-features = false, features = ["derive", "hex", "heapless"] }</code></pre>
 
         <p>
           Follow the <a href="architecture.html">setup guide</a> to choose features or upgrade to 5.0.
