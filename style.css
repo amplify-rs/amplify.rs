@@ -1,4 +1,4 @@
-/* Rust Amplify — Stylesheet */
+/* Amplify Rust — Stylesheet */
 
 :root {
   --bg: #ffffff;
@@ -246,15 +246,15 @@ h1 {
 /* Sections & Prose */
 
 main section {
-  margin-bottom: 3.25rem;
+  margin-bottom: 2.75rem;
 }
 
 h2 {
-  font-size: 1.5rem;
-  padding-bottom: 0.42rem;
+  font-size: 1.45rem;
+  padding-bottom: 0.4rem;
   border-bottom: 1.5px solid var(--border);
-  margin-top: 3rem;
-  margin-bottom: 1.15rem;
+  margin-top: 2.5rem;
+  margin-bottom: 0.95rem;
 }
 
 main > section:first-child > h2 {
@@ -262,32 +262,32 @@ main > section:first-child > h2 {
 }
 
 h3 {
-  font-size: 1.18rem;
-  margin-top: 2.1rem;
-  margin-bottom: 0.45rem;
+  font-size: 1.15rem;
+  margin-top: 1.75rem;
+  margin-bottom: 0.4rem;
 }
 
 h4 {
-  font-size: 1.02rem;
-  margin-top: 1.4rem;
-  margin-bottom: 0.35rem;
+  font-size: 1rem;
+  margin-top: 1.25rem;
+  margin-bottom: 0.3rem;
 }
 
 p {
-  margin: 0 0 1rem;
-  max-width: 48rem;
+  margin: 0 0 0.85rem;
+  max-width: 44rem;
   overflow-wrap: break-word;
 }
 
 ul,
 ol {
-  margin: 0 0 1.15rem;
-  padding-left: 1.35rem;
-  max-width: 48rem;
+  margin: 0 0 1.05rem;
+  padding-left: 1.3rem;
+  max-width: 44rem;
 }
 
 li {
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.45rem;
   overflow-wrap: break-word;
 }
 

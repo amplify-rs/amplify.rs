@@ -3,30 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Useful Traits and Language Extensions — amplify — Rust Amplify</title>
-  <meta name="description" content="Developer guide to the top-level amplify crate: unified facade re-exports, Wrapper/WrapperMut and ByteArray traits, Holder blanket-impl strategy, MultiError, and zero!/zeros!/empty!/default! macros.">
+  <title>Core Traits, Macros &amp; Facade — amplify — Amplify Rust</title>
+  <meta name="description" content="amplify: unified crate facade, Wrapper/WrapperMut and ByteArray traits, Holder blanket-impl strategy, MultiError, and zero!/zeros!/empty!/default! macros.">
   <meta name="author" content="UBIDECO Labs, Institute for Distributed and Cognitive Computing, Switzerland">
   <meta name="theme-color" content="#f5680f">
   <link rel="canonical" href="https://amplify.rs/amplify.html">
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Rust Amplify">
-  <meta property="og:title" content="Useful Traits and Language Extensions — amplify">
-  <meta property="og:description" content="Foundational Rust traits, coherence-safe blanket implementation strategies, composable errors, type-checked initialization macros, and family facade.">
+  <meta property="og:site_name" content="Amplify Rust">
+  <meta property="og:title" content="Core Traits, Macros &amp; Facade — amplify">
+  <meta property="og:description" content="Core Rust traits, coherence-safe blanket strategies, unboxed sum errors, type-checked initialization macros, and unified crate facade.">
   <meta property="og:url" content="https://amplify.rs/amplify.html">
   <meta property="og:image" content="https://amplify.rs/og/amplify.png">
   <meta property="og:image:secure_url" content="https://amplify.rs/og/amplify.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="amplify — Foundational Rust traits, Holder blanket strategies, MultiError sums, type-checked macros, and unified crate facade">
+  <meta property="og:image:alt" content="amplify — Core Rust traits, Holder blanket strategies, MultiError sums, type-checked macros, and unified crate facade">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:domain" content="amplify.rs">
   <meta name="twitter:url" content="https://amplify.rs/amplify.html">
-  <meta name="twitter:title" content="Useful Traits and Language Extensions — amplify">
-  <meta name="twitter:description" content="Foundational Rust traits, coherence-safe blanket implementation strategies, composable errors, type-checked initialization macros, and family facade.">
+  <meta name="twitter:title" content="Core Traits, Macros &amp; Facade — amplify">
+  <meta name="twitter:description" content="Core Rust traits, coherence-safe blanket strategies, unboxed sum errors, type-checked initialization macros, and unified crate facade.">
   <meta name="twitter:image" content="https://amplify.rs/og/amplify.png">
-  <meta name="twitter:image:alt" content="amplify — Foundational Rust traits, Holder blanket strategies, MultiError sums, type-checked macros, and unified crate facade">
+  <meta name="twitter:image:alt" content="amplify — Core Rust traits, Holder blanket strategies, MultiError sums, type-checked macros, and unified crate facade">
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -39,8 +39,8 @@
     <header class="site-header">
       <div class="brand-bar">
         <a class="brand" href="index.html">
-          <img class="brand-logo" src="logo.svg" width="38" height="38" alt="Rust Amplify emblem">
-          <span class="brand-name">Rust Amplify</span>
+          <img class="brand-logo" src="logo.svg" width="38" height="38" alt="Amplify Rust emblem">
+          <span class="brand-name">Amplify Rust</span>
         </a>
         <p class="brand-links">
           <a href="https://github.com/rust-amplify">GitHub</a>
@@ -75,93 +75,45 @@
 
     <main>
       <div class="page-intro">
-        <h1>Useful Traits and Language Extensions</h1>
+        <h1>Core Traits, Macros &amp; Facade</h1>
         <p class="crate-meta">
-          Crate: <code>amplify</code> &middot; Repository: <a href="https://github.com/rust-amplify/amplify"><code>rust-amplify/amplify</code></a> &middot; <a href="https://crates.io/crates/amplify">crates.io</a> &middot; <a href="https://docs.rs/amplify">docs.rs</a> &middot; License: MIT
+          Crate: <code>amplify</code> &middot; <a href="https://github.com/rust-amplify/amplify"><code>rust-amplify/amplify</code></a> &middot; <a href="https://crates.io/crates/amplify">crates.io</a> &middot; <a href="https://docs.rs/amplify">docs.rs</a> &middot; MIT
         </p>
         <p class="lead">
-          The top-level <code>amplify</code> crate serves two roles: it provides the shared core traits, coherence patterns, unboxed sum errors, and type-checked initialization macros used across the ecosystem, and it re-exports all family crates under coherent Cargo feature flags.
+          Version-locked umbrella facade re-exporting all Amplify Rust crates while providing shared newtype traits, coherence strategies, unboxed sum errors, and checked initialization macros.
         </p>
       </div>
 
-      <section id="dual-role">
-        <h2>Dual Role of the Top-Level Crate</h2>
-        <p>
-          In multi-crate workspaces, pulling in numeric types, bounded containers, I/O wrappers, and procedural derives separately can lead to subtle version skew or repetitive feature wiring in every <code>Cargo.toml</code>. Depending on <code>amplify</code> gives downstream projects a single version-locked entry point while supplying the small foundational abstractions that procedural macros and generic libraries target.
-        </p>
-      </section>
-
       <section id="extensions">
-        <h2>Core Traits, Patterns, and Macros</h2>
-
-        <h3>Canonical Newtype and Fixed Byte-Array Traits</h3>
-        <p>
-          <code>amplify::Wrapper</code> and <code>amplify::WrapperMut</code> (in <code>amplify::traits::wrapper</code>, re-exported at the crate root) standardize how Rust newtypes expose their wrapped inner representation:
-        </p>
+        <h2>Core Traits &amp; Macros</h2>
         <ul>
           <li>
-            <strong><code>Wrapper</code></strong>: defines <code>type Inner</code> along with <code>from_inner</code>, <code>as_inner</code>, <code>to_inner</code> (cloning when <code>Inner: Clone</code>), <code>into_inner</code>, and <code>copy</code> (when <code>Inner: Copy</code>)—implemented automatically by <a href="amplify-derive.html"><code>#[derive(Wrapper)]</code></a> and implemented out of the box for <code>confined::Array</code> and <code>Bytes*</code>.
+            <strong><code>Wrapper</code>, <code>WrapperMut</code> &amp; <code>ByteArray</code></strong> — canonical newtype accessors (<code>from_inner</code>, <code>as_inner</code>, <code>to_inner</code>, <code>into_inner</code>, <code>as_inner_mut</code>) paired with <a href="amplify-derive.html"><code>#[derive(Wrapper)]</code></a> and fixed-size cryptographic byte-array conversions.
           </li>
           <li>
-            <strong><code>WrapperMut</code></strong>: adds <code class="code-wrap">as_inner_mut(&amp;mut self) -&gt; &amp;mut Self::Inner</code> for mutable newtypes.
+            <strong><code class="code-wrap">strategy::Holder&lt;T, S&gt;</code></strong> — enables multiple non-overlapping blanket implementations on stable Rust with zero runtime overhead by routing trait dispatch through a marker <code>Strategy</code>.
           </li>
           <li>
-            <strong><code>ByteArray</code></strong> (re-exported from <a href="collections.html"><code>collections-traits</code></a>): uniform interface for cryptographic-grade fixed-size byte arrays (<code>from_slice</code>, <code>from_byte_array</code>, <code>to_byte_array</code>, <code>as_slice</code>).
+            <strong><code class="code-wrap">MultiError&lt;A, B, C&gt;</code> &amp; <code>IntoMultiError</code></strong> — stack-allocated sum errors combining two or three concrete <code>Error</code> types without <code>Box&lt;dyn Error&gt;</code> or one-off boilerplate enums.
+          </li>
+          <li>
+            <strong>Checked initializers</strong> — sealed, <code class="code-wrap">#[diagnostic::on_unimplemented]</code> macros: <code>zero!()</code> (<code>T::ZERO</code> for integers only), <code>zeros!()</code> (<code>const</code>-ready <code>[T; N]</code> and <code>Bytes*</code> arrays of any length), <code>empty!()</code> (empty collections and <code>Confined&lt;C, 0, MAX&gt;</code>), and <code>default!()</code>.
+          </li>
+          <li>
+            <strong>Collection literals</strong> — <code>s!</code>, <code>bmap!</code>, <code>bset!</code>, <code>map!</code>, <code>set!</code>, <code>deque!</code>, <code>list!</code>, <code>heap!</code>, and bounded counterparts (<code>tiny_vec!</code>, <code>small_s!</code>, <code>tiny_bmap!</code>, <code>medium_blob!</code>).
           </li>
         </ul>
-
-        <h3>Multiple Blanket Implementations via Strategy Holders</h3>
-        <p>
-          Rust’s trait coherence rules forbid writing two blanket implementations <code class="code-wrap">impl&lt;T: BoundA&gt; MyTrait for T</code> and <code class="code-wrap">impl&lt;T: BoundB&gt; MyTrait for T</code> because a future type might satisfy both bounds. <code class="code-wrap">amplify::strategy::Holder&lt;T, S&gt;</code> (pioneered by Martin Habov&scaron;tiak) resolves this cleanly on stable Rust without runtime cost:
-        </p>
-        <ul>
-          <li>
-            Library authors define a marker <code class="code-wrap">trait Strategy { type Strategy; }</code> and write a single blanket implementation of <code>MyTrait for T</code> delegating through <code>Holder&lt;&amp;T, T::Strategy&gt;</code>.
-          </li>
-          <li>
-            Each distinct blanket strategy implements <code class="code-wrap">MyTrait for Holder&lt;&amp;T, StrategyMarker&gt;</code>—completely non-overlapping in the eyes of the compiler—while concrete or generic types select a strategy with a three-line <code>impl Strategy</code> block.
-          </li>
-        </ul>
-
-        <h3>Unboxed Composable Sum Errors</h3>
-        <p>
-          When a small helper can fail in two or three distinct ways that do not merit defining a dedicated error enum or heap-allocating <code>Box&lt;dyn Error&gt;</code>, <code class="code-wrap">amplify::error::MultiError&lt;A, B, C = Infallible&gt;</code> and <code>amplify::traits::IntoMultiError</code> combine two or three concrete <code>core::error::Error</code> types on the stack with zero-cost widening helpers (<code>from_a</code>, <code>from_b</code>, <code>from_c</code>, <code>with_second</code>, <code>with_third</code>).
-        </p>
-
-        <h3>Type-Checked Zero, Empty, and Default Macros</h3>
-        <p>
-          Initializing structs filled with numeric fields, nested byte arrays, and bounded collections often obscures intent behind noisy <code>Default::default()</code> calls—or worse, fails to express whether a field means "numerically zero" versus "an empty container". <code>amplify</code> provides four sealed, <code>#[diagnostic::on_unimplemented]</code>-annotated macros:
-        </p>
-        <ul>
-          <li>
-            <strong><code>zero!()</code></strong>: evaluates to <code>T::ZERO</code> (usable in <code>const</code> contexts) exclusively for integer types implementing <a href="amplify-num.html"><code>Number</code></a>, plus <code>Wrapping&lt;T&gt;</code> and <code>Saturating&lt;T&gt;</code>—rejecting non-numbers, arrays, and <code>Option</code> at compile time.
-          </li>
-          <li>
-            <strong><code>zeros!()</code></strong>: <code>const</code>-ready zero initializer for single- and multi-dimensional <code>[T; N]</code> integer arrays of arbitrary length (including <code>[u8; 64]</code> where <code>Default</code> is absent in <code>core</code>) and <code>Array</code> / <code>Bytes4</code>..<code>Bytes64</code> / <code>Bytes32StrRev</code> wrappers, while rejecting float or boolean arrays.
-          </li>
-          <li>
-            <strong><code>empty!()</code></strong>: constructs empty collections implementing <code>CollectionBase + Default</code> and <code>Confined&lt;C, 0, MAX_LEN&gt;</code>, rejecting non-empty confined types (<code>MIN_LEN &gt; 0</code>) and non-collection structs at compile time.
-          </li>
-          <li>
-            <strong><code>default!()</code></strong>: concise shorthand for <code>core::default::Default::default()</code>.
-          </li>
-        </ul>
-
-        <h3>Generic Collection Abstractions and Shorthand Literals</h3>
-        <p>
-          <code>amplify</code> re-exports <a href="collections.html"><code>collections-traits</code></a> as <code>amplify::collections</code> alongside container literal macros at the crate root: <code>s!</code> (<code>String</code>), <code>bmap!</code> / <code>bset!</code> (<code>BTreeMap</code> / <code>BTreeSet</code>), <code>map!</code> / <code>set!</code> (<code>HashMap</code> / <code>HashSet</code>), <code>deque!</code>, <code>list!</code>, and <code>heap!</code>, plus bounded counterparts (<code>tiny_vec!</code>, <code>small_s!</code>, <code>tiny_bmap!</code>, <code>medium_blob!</code>).
-        </p>
       </section>
 
       <section id="reexports">
-        <h2>Facade Re-Export Map</h2>
+        <h2>Facade Re-Exports</h2>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>Path in <code>amplify</code></th>
                 <th>Feature Gate</th>
-                <th>Backing Crate &amp; Guide</th>
+                <th>Backing Crate</th>
               </tr>
             </thead>
             <tbody>
@@ -206,9 +158,9 @@
       </section>
 
       <section id="examples">
-        <h2>Code Examples</h2>
+        <h2>Examples</h2>
 
-        <h3>Coherence-Safe Blanket Implementations with Strategy Holders</h3>
+        <h3>Coherence-Safe Blanket Impls via <code>Holder</code></h3>
         <pre><code>use amplify::Holder;
 
 pub trait CanonicalDigest {
@@ -244,7 +196,7 @@ impl&lt;T: amplify::Wrapper&gt; CanonicalDigest for Holder&lt;&amp;T, AsWrapper&
     }
 }</code></pre>
 
-        <h3>Compile-Time Checked Array and Collection Initialization</h3>
+        <h3>Checked Initialization</h3>
         <pre><code>use amplify::confined::TinyVec;
 use amplify::num::{u24, u256};
 use amplify::{Bytes32, default, empty, zero, zeros};
@@ -283,7 +235,7 @@ assert!(state.seq.is_zero() &amp;&amp; state.tags.is_empty() &amp;&amp; state.fl
         &copy; 2019&ndash;2026 <a href="https://ubideco.org">UBIDECO Labs</a>, Institute for Distributed and Cognitive Computing, Switzerland.
       </p>
       <p>
-        Open-source software from the <a href="https://github.com/rust-amplify">rust-amplify</a> organization (<a href="https://ubideco.org">ubideco.org</a>), distributed under the MIT and Apache-2.0 licenses. Pure HTML5 &amp; CSS3 &mdash; no JavaScript, animations, cookies, or trackers.
+        MIT / Apache-2.0 &middot; <a href="https://github.com/rust-amplify">github.com/rust-amplify</a> &middot; Pure HTML5 &amp; CSS3 &mdash; no JavaScript, cookies, or trackers.
       </p>
     </footer>
   </div>

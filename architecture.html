@@ -3,30 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Architecture &amp; Usage — Rust Amplify</title>
-  <meta name="description" content="Crate dependency graph, facade re-exports, target capability tiers (no_std, alloc, std), Cargo feature flags, and version migration guide for the Rust Amplify crate family.">
+  <title>Architecture &amp; Usage — Amplify Rust</title>
+  <meta name="description" content="Crate dependency graph, facade re-exports, no_std/alloc/std target tiers, Cargo features, and 5.0 migration guide for Amplify Rust.">
   <meta name="author" content="UBIDECO Labs, Institute for Distributed and Cognitive Computing, Switzerland">
   <meta name="theme-color" content="#f5680f">
   <link rel="canonical" href="https://amplify.rs/architecture.html">
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Rust Amplify">
-  <meta property="og:title" content="Architecture &amp; Usage — Rust Amplify">
-  <meta property="og:description" content="Dependency DAG, no_std/alloc/std target tiers, Cargo feature flags, and upgrade paths for the Rust Amplify crate family.">
+  <meta property="og:site_name" content="Amplify Rust">
+  <meta property="og:title" content="Architecture &amp; Usage — Amplify Rust">
+  <meta property="og:description" content="Dependency DAG, no_std/alloc/std target tiers, Cargo feature flags, and 5.0 upgrade paths for Amplify Rust.">
   <meta property="og:url" content="https://amplify.rs/architecture.html">
   <meta property="og:image" content="https://amplify.rs/og/architecture.png">
   <meta property="og:image:secure_url" content="https://amplify.rs/og/architecture.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Rust Amplify Architecture and Usage — Modular dependency graph across eight crates and no_std, alloc, and std target tiers">
+  <meta property="og:image:alt" content="Amplify Rust Architecture and Usage — Modular dependency graph across eight crates and no_std, alloc, and std target tiers">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:domain" content="amplify.rs">
   <meta name="twitter:url" content="https://amplify.rs/architecture.html">
-  <meta name="twitter:title" content="Architecture &amp; Usage — Rust Amplify">
-  <meta name="twitter:description" content="Dependency DAG, no_std/alloc/std target tiers, Cargo feature flags, and upgrade paths for the Rust Amplify crate family.">
+  <meta name="twitter:title" content="Architecture &amp; Usage — Amplify Rust">
+  <meta name="twitter:description" content="Dependency DAG, no_std/alloc/std target tiers, Cargo feature flags, and 5.0 upgrade paths for Amplify Rust.">
   <meta name="twitter:image" content="https://amplify.rs/og/architecture.png">
-  <meta name="twitter:image:alt" content="Rust Amplify Architecture and Usage — Modular dependency graph across eight crates and no_std, alloc, and std target tiers">
+  <meta name="twitter:image:alt" content="Amplify Rust Architecture and Usage — Modular dependency graph across eight crates and no_std, alloc, and std target tiers">
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -39,8 +39,8 @@
     <header class="site-header">
       <div class="brand-bar">
         <a class="brand" href="index.html">
-          <img class="brand-logo" src="logo.svg" width="38" height="38" alt="Rust Amplify emblem">
-          <span class="brand-name">Rust Amplify</span>
+          <img class="brand-logo" src="logo.svg" width="38" height="38" alt="Amplify Rust emblem">
+          <span class="brand-name">Amplify Rust</span>
         </a>
         <p class="brand-links">
           <a href="https://github.com/rust-amplify">GitHub</a>
@@ -75,16 +75,16 @@
 
     <main>
       <div class="page-intro">
-        <h1>Crate Family Architecture and Configuration</h1>
+        <h1>Architecture &amp; Configuration</h1>
         <p class="lead">
-          How the eight crates in the <a href="https://github.com/rust-amplify"><code>rust-amplify</code></a> organization fit together, how Cargo features scale from bare-metal <code>no_std</code> firmware to standard-library servers, and how to migrate from earlier monolithic releases.
+          Crate dependency graph, <code>no_std</code> / <code>alloc</code> / <code>std</code> target tiers, Cargo features, and 4.x &rarr; 5.x migration.
         </p>
       </div>
 
       <section id="dag">
-        <h2>Dependency Graph and Facade Structure</h2>
+        <h2>Dependency Graph &amp; Facade</h2>
         <p>
-          Starting with the 5.0 release line, the Amplify ecosystem is structured as a modular directed acyclic graph of focused crates re-exported through the top-level <a href="amplify.html"><code>amplify</code></a> facade across six repositories. Depending on <code>amplify</code> gives a workspace stable module paths while guaranteeing that shared numeric, confinement, I/O, and collection traits resolve to compatible versions.
+          Eight focused crates re-export through the top-level <a href="amplify.html"><code>amplify</code></a> facade, locking shared trait versions across workspaces.
         </p>
 
         <figure class="diagram-figure">
@@ -92,7 +92,7 @@
             <img src="diagrams/crate-architecture.svg" width="940" height="510" alt="Diagram of the amplify facade crate and its dependencies: confined, confined_io, amplify_derive, collections-traits, amplify_num, amplify_io, and amplify_syn">
           </div>
           <figcaption>
-            Crate dependency graph and facade re-export structure across the <code>rust-amplify</code> organization. Dashed lines show re-exports exposed by the top-level <code>amplify</code> crate; solid arrows show direct Cargo dependencies between family crates.
+            Dashed lines: <code>amplify</code> facade re-exports. Solid arrows: direct Cargo dependencies.
           </figcaption>
         </figure>
 
@@ -170,9 +170,9 @@
       </section>
 
       <section id="tiers">
-        <h2>Target Capability Tiers</h2>
+        <h2>Target Tiers</h2>
         <p>
-          The default <code>amplify</code> configuration enables <code>std</code>, <code>derive</code>, and <code>hex</code>. Projects targeting bare-metal microcontrollers, secure enclaves, or WebAssembly disable default features and opt into only the capability tier their target supports.
+          Default features enable <code>std</code>, <code>derive</code>, and <code>hex</code>. Firmware, enclaves, and WebAssembly builds disable defaults and opt into a target tier:
         </p>
 
         <figure class="diagram-figure">
@@ -180,7 +180,7 @@
             <img src="diagrams/target-tiers.svg" width="900" height="280" alt="Three-column diagram comparing capabilities in Core no_std, Heap-Enabled no_std with alloc, and Full Standard Library std">
           </div>
           <figcaption>
-            Incremental capability tiers controlled by Cargo features, from heap-free firmware builds to full standard-library streaming I/O.
+            Capability tiers from heap-free <code>no_std</code> firmware to <code>std</code> streaming I/O.
           </figcaption>
         </figure>
 
@@ -198,9 +198,9 @@ amplify = { version = "5.0.0-beta.2", default-features = false, features = ["der
       </section>
 
       <section id="features">
-        <h2>Umbrella Cargo Feature Flags</h2>
+        <h2>Cargo Feature Flags</h2>
         <p>
-          Enabling an ecosystem feature on <code>amplify</code> forwards it consistently across every member crate that supports it:
+          Features on <code>amplify</code> forward across all member crates:
         </p>
 
         <div class="table-wrap">
@@ -279,9 +279,9 @@ amplify = { version = "5.0.0-beta.2", default-features = false, features = ["der
       </section>
 
       <section id="migration">
-        <h2>Upgrading from Earlier Releases</h2>
+        <h2>4.x &rarr; 5.x Migration</h2>
         <p>
-          The 5.0 release line splits previously internal modules into standalone family crates while removing legacy <code>unsafe</code> helpers in favor of checked and zero-unsafe APIs:
+          Version 5.0 extracts standalone crates and removes legacy <code>unsafe</code> helpers:
         </p>
 
         <div class="table-wrap">
@@ -307,7 +307,7 @@ amplify = { version = "5.0.0-beta.2", default-features = false, features = ["der
               </tr>
               <tr>
                 <td><code class="code-wrap">amplify::{MultiError, IntoMultiError}</code></td>
-                <td><code>amplify::error::MultiError</code>, <code>amplify::traits::IntoMultiError</code></td>
+                <td><code>amplify::error::MultiError</code>, <code class="code-wrap">amplify::traits::IntoMultiError</code></td>
               </tr>
               <tr>
                 <td><code>RawArray</code>, <code>from_slice_unsafe</code>, <code>ffi</code> / <code>c_raw</code></td>
@@ -333,7 +333,7 @@ amplify = { version = "5.0.0-beta.2", default-features = false, features = ["der
         &copy; 2019&ndash;2026 <a href="https://ubideco.org">UBIDECO Labs</a>, Institute for Distributed and Cognitive Computing, Switzerland.
       </p>
       <p>
-        Open-source software from the <a href="https://github.com/rust-amplify">rust-amplify</a> organization (<a href="https://ubideco.org">ubideco.org</a>), distributed under the MIT and Apache-2.0 licenses. Pure HTML5 &amp; CSS3 &mdash; no JavaScript, animations, cookies, or trackers.
+        MIT / Apache-2.0 &middot; <a href="https://github.com/rust-amplify">github.com/rust-amplify</a> &middot; Pure HTML5 &amp; CSS3 &mdash; no JavaScript, cookies, or trackers.
       </p>
     </footer>
   </div>

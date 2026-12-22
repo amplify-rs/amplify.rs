@@ -1,7 +1,7 @@
 {
-  "name": "Rust Amplify",
+  "name": "Amplify Rust",
   "short_name": "Amplify",
-  "description": "Amplifying Rust with custom numerals, bounded collections, traits, and macros.",
+  "description": "Custom numerals, bounded collections, I/O adapters, traits, and derive macros for Rust.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

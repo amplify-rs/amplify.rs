@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Compile-Time Bounded Collections and Iterators — confined — Rust Amplify</title>
-  <meta name="description" content="Developer guide to confined: Confined&lt;C, MIN_LEN, MAX_LEN&gt; bounded collections, lazy short-circuiting iterators, infallible first()/len_u8..len_u32 accessors, and fixed-size Array and Bytes* types.">
+  <title>Bounded Collections &amp; Iterators — confined — Amplify Rust</title>
+  <meta name="description" content="confined: Confined&lt;C, MIN_LEN, MAX_LEN&gt; bounded collections, lazy short-circuiting iterators, infallible first()/len_u8..len_u32 accessors, and fixed Array and Bytes* types.">
   <meta name="author" content="UBIDECO Labs, Institute for Distributed and Cognitive Computing, Switzerland">
   <meta name="theme-color" content="#f5680f">
   <link rel="canonical" href="https://amplify.rs/confined.html">
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Rust Amplify">
-  <meta property="og:title" content="Compile-Time Bounded Collections and Iterators — confined">
+  <meta property="og:site_name" content="Amplify Rust">
+  <meta property="og:title" content="Bounded Collections &amp; Iterators — confined">
   <meta property="og:description" content="Zero-overhead const-generic length bounds for Rust collections, iterators, custom allocators, and fixed-capacity containers.">
   <meta property="og:url" content="https://amplify.rs/confined.html">
   <meta property="og:image" content="https://amplify.rs/og/confined.png">
@@ -23,7 +23,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:domain" content="amplify.rs">
   <meta name="twitter:url" content="https://amplify.rs/confined.html">
-  <meta name="twitter:title" content="Compile-Time Bounded Collections and Iterators — confined">
+  <meta name="twitter:title" content="Bounded Collections &amp; Iterators — confined">
   <meta name="twitter:description" content="Zero-overhead const-generic length bounds for Rust collections, iterators, custom allocators, and fixed-capacity containers.">
   <meta name="twitter:image" content="https://amplify.rs/og/confined.png">
   <meta name="twitter:image:alt" content="confined — Compile-time bounded Rust collections and iterators via Confined&lt;C, MIN_LEN, MAX_LEN&gt;">
@@ -39,8 +39,8 @@
     <header class="site-header">
       <div class="brand-bar">
         <a class="brand" href="index.html">
-          <img class="brand-logo" src="logo.svg" width="38" height="38" alt="Rust Amplify emblem">
-          <span class="brand-name">Rust Amplify</span>
+          <img class="brand-logo" src="logo.svg" width="38" height="38" alt="Amplify Rust emblem">
+          <span class="brand-name">Amplify Rust</span>
         </a>
         <p class="brand-links">
           <a href="https://github.com/rust-amplify">GitHub</a>
@@ -75,22 +75,19 @@
 
     <main>
       <div class="page-intro">
-        <h1>Compile-Time Bounded Collections and Iterators</h1>
+        <h1>Bounded Collections &amp; Iterators</h1>
         <p class="crate-meta">
-          Crate: <code>confined</code> &middot; Facade: <code>amplify::confined</code>, <code>amplify::array</code> &middot; Repository: <a href="https://github.com/rust-amplify/confined"><code>rust-amplify/confined</code></a> &middot; License: Apache-2.0
+          Crate: <code>confined</code> &middot; Facade: <code>amplify::confined</code>, <code>amplify::array</code> &middot; <a href="https://github.com/rust-amplify/confined"><code>rust-amplify/confined</code></a> &middot; Apache-2.0
         </p>
         <p class="lead">
-          <code>confined</code> wraps standard, allocator-aware, and fixed-capacity Rust collections in a zero-overhead newtype—<code class="code-wrap">Confined&lt;C, const MIN_LEN: usize, const MAX_LEN: usize&gt;</code>—making minimum and maximum element counts (or string byte lengths) part of the type signature across construction, iterator collection, and mutation.
+          Zero-overhead <code class="code-wrap">Confined&lt;C, const MIN_LEN: usize, const MAX_LEN: usize&gt;</code> newtype encoding item or byte-length bounds across construction, lazy iterators, and mutation.
         </p>
       </div>
 
-      <section id="overview">
-        <h2>Encoding Length Guarantees in Types</h2>
+      <section id="compile-time">
+        <h2>Type-Level Bounds &amp; Checked Mutation</h2>
         <p>
-          In standard Rust, a <code>Vec&lt;Key&gt;</code> or <code>BTreeMap&lt;Id, Entry&gt;</code> cannot express "non-empty", "between 1 and 15 signers", or "at most 65,535 bytes". Without type-level bounds, either every downstream function repeats defensive length checks, or serialization code risks silent truncation when casting <code>usize</code> lengths into wire prefixes.
-        </p>
-        <p>
-          <code class="code-wrap">Confined&lt;C, MIN_LEN, MAX_LEN&gt;</code> has the exact memory layout of <code>C</code>. Input is validated once at the boundary, and every function receiving the confined value can rely on those bounds without runtime re-validation.
+          <code class="code-wrap">Confined&lt;C, MIN_LEN, MAX_LEN&gt;</code> shares the exact memory layout of <code>C</code>: validate input once at the boundary and rely on invariants everywhere downstream.
         </p>
 
         <figure class="diagram-figure">
@@ -98,54 +95,30 @@
             <img src="diagrams/type-confinement.svg" width="900" height="295" alt="Flow diagram showing unbounded input validated into Confined&lt;C, MIN_LEN, MAX_LEN&gt;, unlocking infallible len_u8, len_u16, len_u24, len_u32, and first() accessors">
           </div>
           <figcaption>
-            Boundary validation and invariant preservation in <code>confined</code>. Implementing <code>Deref</code> without <code>DerefMut</code> exposes all read-only container methods while blocking unchecked mutators.
+            <code>Deref</code> exposes read-only container methods; omitting <code>DerefMut</code> blocks unchecked mutation.
           </figcaption>
         </figure>
-      </section>
 
-      <section id="compile-time">
-        <h2>How Compile-Time and Runtime Checks Cooperate</h2>
-        <p>
-          Because const generic bounds are fixed at compile time while dynamic lengths vary at runtime, the compiler and checked methods divide responsibility cleanly:
-        </p>
         <ul>
           <li>
-            <strong>Unchecked mutators are unreachable</strong>: <code>Confined</code> implements <code>Deref&lt;Target = C&gt;</code> (for slicing, iteration, and lookups) but deliberately omits <code>DerefMut</code>. Every size-changing operation goes through checked methods (<code>push</code>, <code>insert</code>, <code>extend</code>, <code>remove</code>, <code>pop</code>) returning <code>Result&lt;_, confined::Error&gt;</code> (<code>Undersize</code>, <code>Oversize</code>, or <code>CapacityExceeded</code>).
+            <strong>Checked mutators only</strong> — <code>push</code>, <code>insert</code>, <code>extend</code>, <code>remove</code>, and <code>pop</code> return <code>Result&lt;_, confined::Error&gt;</code> (<code>Undersize</code>, <code>Oversize</code>, <code>CapacityExceeded</code>).
           </li>
           <li>
-            <strong>Const assertions gate bound-dependent APIs at build time</strong>: calling <code>first()</code>, <code>last()</code>, <code>first_mut()</code>, or <code>last_mut()</code> requires <code>MIN_LEN &gt; 0</code> and returns <code>&amp;T</code> / <code>&amp;mut T</code> directly (never <code>Option</code>); calling <code>new()</code>, <code>Default</code>, or <code>clear()</code> requires <code>MIN_LEN == 0</code>; calling <code>len_u8()</code>, <code>len_u16()</code>, <code>len_u24()</code> (returning <a href="amplify-num.html"><code>amplify_num::u24</code></a>), or <code>len_u32()</code> fails compilation unless <code>MAX_LEN</code> fits the target integer width.
+            <strong>Const-gated infallible accessors</strong> — <code>MIN_LEN &gt; 0</code> unlocks <code>first()</code> / <code>last()</code> returning <code>&amp;T</code> directly; <code>MIN_LEN == 0</code> gates <code>new()</code>, <code>Default</code>, and <code>clear()</code>; <code>len_u8()</code>, <code>len_u16()</code>, <code>len_u24()</code> (<a href="amplify-num.html"><code>u24</code></a>), and <code>len_u32()</code> require <code>MAX_LEN</code> to fit at compile time.
           </li>
           <li>
-            <strong>Zero-cost widening and constant-array verification</strong>: <code>from_array([T; N])</code> verifies <code>MIN_LEN &lt;= N &lt;= MAX_LEN</code> at build time, and <code>widen::&lt;MIN2, MAX2&gt;()</code> converts to wider bounds with zero runtime checks when <code>MIN2 &lt;= MIN_LEN</code> and <code>MAX_LEN &lt;= MAX2</code>.
-          </li>
-        </ul>
-      </section>
-
-      <section id="iterators">
-        <h2>Bounded Iterators and Reservation</h2>
-        <p>
-          Collecting untrusted iterators through standard <code>Iterator::collect()</code> can exhaust memory if an iterator yields millions of items or reports a misleading <code>size_hint()</code>. <code>confined</code> provides dedicated iterator constructors and reservation guards:
-        </p>
-        <ul>
-          <li>
-            <strong>Lazy short-circuiting <code>try_from_iter</code> and <code>try_from_iter_in</code></strong>: builds the collection item by item without trusting iterator size hints or pre-allocating <code>MIN_LEN</code> upfront, stopping immediately on the first element that would exceed <code>MAX_LEN</code> or fixed container capacity.
+            <strong>Zero-cost widening</strong> — <code>from_array([T; N])</code> checks <code>MIN_LEN &lt;= N &lt;= MAX_LEN</code> at compile time; <code>widen::&lt;MIN2, MAX2&gt;()</code> widens bounds without runtime checks.
           </li>
           <li>
-            <strong>Checked iterator panics for static tests</strong>: <code>from_iter_checked</code> and <code>from_iter_checked_in</code> mirror <code>FromIterator</code> when inputs are known to satisfy bounds.
-          </li>
-          <li>
-            <strong>Fallible reservation</strong>: <code>try_reserve(additional)</code> and <code>try_with_capacity(cap)</code> reject requests exceeding remaining confinement allowance before invoking fallible native allocation.
-          </li>
-          <li>
-            <strong>Iteration &amp; unwrapping</strong>: confined collections borrow as slices/iterators via <code>Deref</code>, implement by-value <code>IntoIterator</code>, and return the inner container via <code>as_unconfined()</code>, <code>to_unconfined()</code>, or <code>release()</code>.
+            <strong>Short-circuiting iterators</strong> — <code>try_from_iter</code> and <code>try_from_iter_in</code> stop immediately on the first item past <code>MAX_LEN</code> without trusting <code>size_hint()</code>; <code>try_reserve</code> checks confinement before allocating.
           </li>
         </ul>
       </section>
 
       <section id="tiers">
-        <h2>Standardized Size Tiers, Aliases, and Macros</h2>
+        <h2>Size Tiers, Arrays &amp; Containers</h2>
         <p>
-          To keep function signatures concise, <code>confined</code> defines size constants (<code>ZERO</code>, <code>ONE</code>, <code>U8MAX</code>, <code>U16MAX</code>, <code>U24MAX</code>, <code>U32MAX</code>, <code>U64MAX</code>), ready-made type aliases, and literal macros:
+          Standardized width constants (<code>ZERO</code>, <code>ONE</code>, <code>U8MAX</code>..<code>U64MAX</code>), aliases, and literal macros:
         </p>
 
         <div class="table-wrap">
@@ -155,7 +128,7 @@
                 <th>Prefix</th>
                 <th>Bounds</th>
                 <th>Infallible Accessor</th>
-                <th>Representative Aliases &amp; Macros</th>
+                <th>Aliases &amp; Macros</th>
               </tr>
             </thead>
             <tbody>
@@ -192,26 +165,21 @@
             </tbody>
           </table>
         </div>
-      </section>
 
-      <section id="arrays">
-        <h2>Fixed-Length Arrays and Cryptographic Byte Wrappers</h2>
-        <p>
-          Alongside dynamically sized collections, <code>confined::array</code> (re-exported at the root of <code>amplify</code>) provides <code class="code-wrap">Array&lt;T, const LEN: usize, const REVERSE_STR: bool&gt;</code> and fixed byte wrappers: <code>Bytes&lt;LEN&gt;</code>, <code>Bytes4</code>, <code>Bytes16</code>, <code>Bytes20</code>, <code>Bytes32</code>, <code>Bytes32StrRev</code> (displaying reversed hex for Bitcoin-style double-SHA identifiers), and <code>Bytes64</code>—complete with <a href="collections.html"><code>ByteArray</code></a> trait support, bitwise operators, hex parsing/formatting, Serde, and optional <code>rand</code> constructors.
-        </p>
-      </section>
-
-      <section id="containers">
-        <h2>Supported Containers and Cargo Features</h2>
-        <p>
-          Built on <a href="collections.html"><code>collections-traits</code></a>, <code>Confined</code> wraps <code>Vec&lt;T, A&gt;</code> (including custom <code>core::alloc::Allocator</code> instances), <code>String</code>, <code>VecDeque</code>, <code>LinkedList</code>, <code>BinaryHeap</code>, <code>BTreeSet</code>, <code>BTreeMap</code>, <code>HashSet</code>, <code>HashMap</code>, plus optional <code>ascii::AsciiString</code> (<code>ascii</code>), <code class="code-wrap">indexmap::{IndexSet, IndexMap}</code> (<code>indexmap</code>), <code class="code-wrap">hashbrown::{HashSet, HashMap}</code> (<code>hashbrown</code>), and heap-free <code class="code-wrap">heapless::{Vec, String, Deque, IndexSet, IndexMap}</code> (<code>heapless</code>).
-        </p>
+        <ul>
+          <li>
+            <strong>Fixed-length arrays (<code>confined::array</code>)</strong> — <code class="code-wrap">Array&lt;T, LEN, REVERSE_STR&gt;</code>, <code>Bytes&lt;LEN&gt;</code>, <code>Bytes4</code>..<code>Bytes64</code>, and <code>Bytes32StrRev</code> with <a href="collections.html"><code>ByteArray</code></a>, bitwise ops, hex, Serde, and optional <code>rand</code>.
+          </li>
+          <li>
+            <strong>Supported containers</strong> — <code>Vec&lt;T, A&gt;</code>, <code>String</code>, <code>VecDeque</code>, <code>LinkedList</code>, <code>BinaryHeap</code>, <code>BTreeSet</code>, <code>BTreeMap</code>, <code>HashSet</code>, <code>HashMap</code>, plus optional <code>AsciiString</code>, <code>IndexSet</code>/<code>IndexMap</code>, <code>hashbrown</code>, and stack-allocated <code>heapless</code>.
+          </li>
+        </ul>
       </section>
 
       <section id="examples">
-        <h2>Code Examples</h2>
+        <h2>Examples</h2>
 
-        <h3>Non-Empty Collections and Cast-Free Wire Lengths</h3>
+        <h3>Non-Empty Bounds &amp; Cast-Free Lengths</h3>
         <pre><code>use amplify::confined::{Confined, Error, TinyBlob};
 
 type Signers = Confined&lt;Vec&lt;&amp;'static str&gt;, 1, 3&gt;;
@@ -228,12 +196,12 @@ let prefix: u8 = frame.len_u8(); // guaranteed &lt;= 255
 assert_eq!(prefix, 14);
 # Ok::&lt;(), Error&gt;(())</code></pre>
 
-        <h3>Lazy Bounded Iterator Construction</h3>
+        <h3>Lazy Bounded Iterators</h3>
         <pre><code>use amplify::confined::{Confined, Error};
 
 type Quartet = Confined&lt;Vec&lt;u16&gt;, 2, 4&gt;;
 
-// Stops immediately on the 5th item without consuming the rest of an unbounded iterator:
+// Stops immediately on the 5th item without consuming an unbounded iterator:
 let err = Quartet::try_from_iter(0u16..);
 assert_eq!(err, Err(Error::Oversize { len: 5, max_len: 4 }));
 
@@ -242,7 +210,7 @@ let widened: Confined&lt;Vec&lt;u16&gt;, 0, 255&gt; = valid.widen();
 assert_eq!(widened.len_u8(), 3);
 # Ok::&lt;(), Error&gt;(())</code></pre>
 
-        <h3>Custom Allocators and Heap-Free Firmware</h3>
+        <h3>Custom Allocators</h3>
         <pre><code>use std::alloc::System;
 use amplify::confined::Confined;
 
@@ -266,7 +234,7 @@ assert_eq!(raw.as_slice(), &amp;[0xCA, 0xFE]);
         &copy; 2019&ndash;2026 <a href="https://ubideco.org">UBIDECO Labs</a>, Institute for Distributed and Cognitive Computing, Switzerland.
       </p>
       <p>
-        Open-source software from the <a href="https://github.com/rust-amplify">rust-amplify</a> organization (<a href="https://ubideco.org">ubideco.org</a>), distributed under the MIT and Apache-2.0 licenses. Pure HTML5 &amp; CSS3 &mdash; no JavaScript, animations, cookies, or trackers.
+        MIT / Apache-2.0 &middot; <a href="https://github.com/rust-amplify">github.com/rust-amplify</a> &middot; Pure HTML5 &amp; CSS3 &mdash; no JavaScript, cookies, or trackers.
       </p>
     </footer>
   </div>

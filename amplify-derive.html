@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Advanced Derivation Macros Missing from Standard Rust — amplify_derive — Rust Amplify</title>
-  <meta name="description" content="Developer guide to amplify_derive: procedural derive macros for Wrapper, WrapperMut (Deref, Hex, MathOps, BitOps), Display (format strings and doc comments), Error, From, Getters, and AsAny.">
+  <title>Derive Macros for Newtypes &amp; Errors — amplify_derive — Amplify Rust</title>
+  <meta name="description" content="amplify_derive: procedural derive macros for Wrapper, WrapperMut (Deref, Hex, MathOps, BitOps), Display (format strings and doc comments), Error, From, Getters, and AsAny.">
   <meta name="author" content="UBIDECO Labs, Institute for Distributed and Cognitive Computing, Switzerland">
   <meta name="theme-color" content="#f5680f">
   <link rel="canonical" href="https://amplify.rs/amplify-derive.html">
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Rust Amplify">
-  <meta property="og:title" content="Advanced Derivation Macros Missing from Standard Rust — amplify_derive">
-  <meta property="og:description" content="Procedural derive macros for Rust newtypes (Wrapper, Deref), Display formatting, no_std Errors, From conversions, Getters, and AsAny.">
+  <meta property="og:site_name" content="Amplify Rust">
+  <meta property="og:title" content="Derive Macros for Newtypes &amp; Errors — amplify_derive">
+  <meta property="og:description" content="Zero-unsafe procedural derives for Rust newtypes (Wrapper, Deref), Display formatting, no_std Errors, From conversions, Getters, and AsAny.">
   <meta property="og:url" content="https://amplify.rs/amplify-derive.html">
   <meta property="og:image" content="https://amplify.rs/og/amplify-derive.png">
   <meta property="og:image:secure_url" content="https://amplify.rs/og/amplify-derive.png">
@@ -23,8 +23,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:domain" content="amplify.rs">
   <meta name="twitter:url" content="https://amplify.rs/amplify-derive.html">
-  <meta name="twitter:title" content="Advanced Derivation Macros Missing from Standard Rust — amplify_derive">
-  <meta name="twitter:description" content="Procedural derive macros for Rust newtypes (Wrapper, Deref), Display formatting, no_std Errors, From conversions, Getters, and AsAny.">
+  <meta name="twitter:title" content="Derive Macros for Newtypes &amp; Errors — amplify_derive">
+  <meta name="twitter:description" content="Zero-unsafe procedural derives for Rust newtypes (Wrapper, Deref), Display formatting, no_std Errors, From conversions, Getters, and AsAny.">
   <meta name="twitter:image" content="https://amplify.rs/og/amplify-derive.png">
   <meta name="twitter:image:alt" content="amplify_derive — Procedural derive macros for Wrapper, Deref, Display, Error, From, Getters, and AsAny in Rust">
   <link rel="icon" type="image/svg+xml" href="logo.svg">
@@ -39,8 +39,8 @@
     <header class="site-header">
       <div class="brand-bar">
         <a class="brand" href="index.html">
-          <img class="brand-logo" src="logo.svg" width="38" height="38" alt="Rust Amplify emblem">
-          <span class="brand-name">Rust Amplify</span>
+          <img class="brand-logo" src="logo.svg" width="38" height="38" alt="Amplify Rust emblem">
+          <span class="brand-name">Amplify Rust</span>
         </a>
         <p class="brand-links">
           <a href="https://github.com/rust-amplify">GitHub</a>
@@ -75,134 +75,95 @@
 
     <main>
       <div class="page-intro">
-        <h1>Advanced Derivation Macros Missing from Standard Rust</h1>
+        <h1>Derive Macros for Newtypes &amp; Errors</h1>
         <p class="crate-meta">
-          Crate: <code>amplify_derive</code> &middot; Facade: root derives (default <code>derive</code> feature) &middot; Repository: <a href="https://github.com/rust-amplify/amplify-derive"><code>rust-amplify/amplify-derive</code></a> &middot; <a href="https://crates.io/crates/amplify_derive">crates.io</a> &middot; <a href="https://docs.rs/amplify_derive">docs.rs</a> &middot; License: Apache-2.0
+          Crate: <code>amplify_derive</code> &middot; Facade: root derives (default <code>derive</code> feature) &middot; <a href="https://github.com/rust-amplify/amplify-derive"><code>rust-amplify/amplify-derive</code></a> &middot; <a href="https://crates.io/crates/amplify_derive">crates.io</a> &middot; <a href="https://docs.rs/amplify_derive">docs.rs</a> &middot; Apache-2.0
         </p>
         <p class="lead">
-          <code>amplify_derive</code> provides the procedural derive macros Rust’s standard library leaves out—covering strongly typed newtypes (<code>Wrapper</code>, <code>WrapperMut</code>, <code>Deref</code>), declarative and doc-comment <code>Display</code> formatting, <code>no_std</code>-ready <code>Error</code> types, automatic <code>From</code> conversions, encapsulated field <code>Getters</code>, and <code>AsAny</code> downcasting.
+          Zero-unsafe, <code>#![no_std]</code>-ready procedural derives built on <a href="amplify-syn.html"><code>amplify_syn</code></a> for newtype wrappers, declarative and doc-comment <code>Display</code>, <code>Error</code>, <code>From</code>, <code>Getters</code>, and <code>AsAny</code>.
         </p>
       </div>
 
-      <section id="rationale">
-        <h2>Closing Everyday Derive Gaps on Stable Rust</h2>
-        <p>
-          Idiomatic Rust encourages wrapping raw primitives, hashes, and collections into distinct domain newtypes and algebraic error enums. Yet standard <code>#[derive]</code> stops at <code>Clone</code>, <code>Copy</code>, <code>PartialEq</code>, <code>Eq</code>, <code>PartialOrd</code>, <code>Ord</code>, <code>Hash</code>, <code>Debug</code>, and <code>Default</code>—leaving developers to hand-write repetitive <code>Deref</code>, <code>Display</code>, <code>Error</code>, <code>From</code>, operator-forwarding, and accessor impls across dozens of types.
-        </p>
-        <p>
-          Built on <a href="amplify-syn.html"><code>amplify_syn</code></a>, <code>amplify_derive</code> generates clean, zero-unsafe, zero-overhead implementations that work equally well in <code>#![no_std]</code> crates and full server workspaces.
-        </p>
-      </section>
-
       <section id="macros">
-        <h2>Available Derive Macros</h2>
+        <h2>Derive Macros</h2>
 
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Derive Macro</th>
+                <th>Macro</th>
                 <th>Helper Attributes</th>
-                <th>Traits &amp; Methods Generated</th>
+                <th>Generated Implementations</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><code>Wrapper</code></td>
                 <td><code>#[wrap]</code>, <code>#[wrapper(...)]</code></td>
-                <td><code>amplify::Wrapper</code>, <code>AsRef</code>, <code>Borrow</code>, <code>From&lt;Self&gt; for Inner</code>, plus selected <code>Deref</code>, formatting, indexing, range, and value-operator traits</td>
+                <td><code>amplify::Wrapper</code>, <code>AsRef</code>, <code>Borrow</code>, <code>From&lt;Self&gt; for Inner</code>, plus selected <code>Deref</code>, formatting, indexing, and operator bundles</td>
               </tr>
               <tr>
                 <td><code>WrapperMut</code></td>
                 <td><code>#[wrapper_mut(...)]</code></td>
-                <td><code>amplify::WrapperMut</code>, <code>AsMut</code>, <code>BorrowMut</code>, plus selected <code>DerefMut</code>, mutable indexing, and assignment-operator traits</td>
+                <td><code>amplify::WrapperMut</code>, <code>AsMut</code>, <code>BorrowMut</code>, plus selected <code>DerefMut</code>, <code>IndexMut</code>, and assignment bundles</td>
               </tr>
               <tr>
                 <td><code>Display</code></td>
                 <td><code>#[display(...)]</code></td>
-                <td><code>core::fmt::Display</code> from format strings, <code>///</code> doc comments, delegated traits (<code>Debug</code>, <code>LowerHex</code>), inner fields, or custom functions</td>
+                <td><code>core::fmt::Display</code> from format strings, <code>///</code> doc comments, delegated traits (<code>Debug</code>, <code>LowerHex</code>), <code>inner</code>, or custom functions</td>
               </tr>
               <tr>
                 <td><code>Error</code></td>
-                <td>Composes with <code>Display</code>, <code>From</code></td>
-                <td><code>core::error::Error</code> and <code>Into&lt;String&gt;</code> (works in <code>no_std</code> + <code>alloc</code> as well as <code>std</code>)</td>
+                <td>Pairs with <code>Display</code>, <code>From</code></td>
+                <td><code>core::error::Error</code> and <code>Into&lt;String&gt;</code> (works in <code>no_std</code> + <code>alloc</code> and <code>std</code>)</td>
               </tr>
               <tr>
                 <td><code>From</code></td>
                 <td><code>#[from]</code>, <code>#[from(Type)]</code></td>
-                <td><code>core::convert::From&lt;T&gt;</code> for unit structs, newtypes, multi-field structs (with <code>Default</code>), and enum variants</td>
+                <td><code>core::convert::From&lt;T&gt;</code> for unit structs, newtypes, multi-field structs (filling <code>Default</code>), and enum variants</td>
               </tr>
               <tr>
                 <td><code>Getters</code></td>
                 <td><code>#[getter(...)]</code></td>
-                <td><code>&amp;T</code>, <code>T</code> (<code>as_copy</code> / <code>as_clone</code>), and <code>&amp;mut T</code> (<code>as_mut</code>) accessors with custom visibility and prefixes</td>
+                <td><code>&amp;T</code>, <code>T</code> (<code>as_copy</code> / <code>as_clone</code>), and <code>&amp;mut T</code> (<code>as_mut</code>) accessors with visibility and prefix controls</td>
               </tr>
               <tr>
                 <td><code>AsAny</code></td>
                 <td><code>#[amplify_crate(...)]</code></td>
-                <td><code>amplify::AsAny</code> conversion into <code>&amp;dyn core::any::Any</code> for safe runtime downcasting</td>
+                <td><code>amplify::AsAny</code> conversion into <code>&amp;dyn core::any::Any</code> for runtime downcasting</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h3>Newtype Wrappers and Selective Trait Forwarding</h3>
-        <p>
-          <code>#[derive(Wrapper)]</code> and <code>#[derive(WrapperMut)]</code> turn single-field structs—or multi-field structs with PhantomData/metadata where the primary field is marked <code>#[wrap]</code>—into rich domain types. Callers opt into exact trait bundles without exposing unintended operations:
-        </p>
         <ul>
           <li>
-            <strong>Reference &amp; parsing traits</strong>: <code>Deref</code>, <code>DerefMut</code>, <code>FromStr</code>, <code>FromHex</code>, <code>Index</code>, <code>IndexMut</code>, <code>RangeOps</code>, <code>RangeMut</code>, or <code>NoRefs</code> to suppress default <code>AsRef</code> / <code>Borrow</code> impls.
+            <strong>Selective wrapper bundles</strong> — forward <code>Deref</code> / <code>DerefMut</code>, <code>FromStr</code>, <code>FromHex</code>, <code>Index</code> / <code>RangeOps</code>, formatting (<code>Hex</code>, <code>Exp</code>, <code>Octal</code>, <code>Binary</code>, <code>NumberFmt</code>), and operators (<code>MathOps</code>, <code>BitOps</code>, <code>BoolOps</code>, plus <code>*Assign</code>), or pass <code>NoRefs</code> to omit default <code>AsRef</code>/<code>Borrow</code>.
           </li>
           <li>
-            <strong>Formatting bundles</strong>: <code>Hex</code> (<code>LowerHex</code> + <code>UpperHex</code>), <code>Exp</code> (<code>LowerExp</code> + <code>UpperExp</code>), <code>Octal</code>, <code>Binary</code>, and <code>NumberFmt</code> (all numeric formatting traits).
+            <strong>Single-source <code>Display</code></strong> — interpolate named or tuple fields (<code>#[display("({x}, {y})")]</code>), define <code>{:#}</code> via <code>alt = "..."</code>, join slices with <code>separator = ", "</code>, or use <code>#[display(doc_comments)]</code> (alias <code>docs</code>) so <code>///</code> comments drive both Rustdoc and runtime formatting.
           </li>
           <li>
-            <strong>Operator bundles</strong>: <code>MathOps</code> / <code>MathAssign</code> (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code>, unary <code>-</code>), <code>BitOps</code> / <code>BitAssign</code> (<code>&amp;</code>, <code>|</code>, <code>^</code>, <code>!</code>, <code>&lt;&lt;</code>, <code>&gt;&gt;</code>), and <code>BoolOps</code> / <code>BoolAssign</code>.
+            <strong>Encapsulated <code>Getters</code></strong> — configure <code>as_ref</code>, <code>as_copy</code>, <code>as_clone</code>, <code>as_mut</code>, visibility (<code>crate</code>, <code>super</code>, <code>self</code>), <code>prefix = "get_"</code>, <code>base_name = "..."</code>, and <code>skip</code> per struct or field.
           </li>
         </ul>
-
-        <h3>Formatted Display and Doc-Comment Interpolation</h3>
-        <p>
-          <code>#[derive(Display)]</code> supports standard <code>format!</code> syntax referencing named fields (<code>#[display("({x}, {y})")]</code>) or positional tuple fields (<code>#[display("frame #{0}")]</code>), optional alternate formatting for <code>{:#}</code> via <code>alt = "..."</code>, inner-field delegation via <code>#[display(inner)]</code>, case transforms (<code>lowercase</code>, <code>uppercase</code>), slice/collection joining (<code>separator = ", "</code>), trait forwarding (<code>#[display(LowerHex)]</code>), and <code>#[display(doc_comments)]</code> (alias <code>#[display(docs)]</code>) so <code>///</code> doc comments serve as the single source of truth for both Rustdoc and runtime messages.
-        </p>
-
-        <h3>Structured Errors Across Standard and Embedded Targets</h3>
-        <p>
-          <code>#[derive(Error)]</code> implements <code>core::error::Error</code> rather than requiring <code>std</code>, automatically adding <code>Display</code> and <code>Debug</code> bounds on generic type parameters so error types compile cleanly in <code>no_std</code> + <code>alloc</code> crates.
-        </p>
-
-        <h3>Automatic From Conversions</h3>
-        <p>
-          <code>#[derive(From)]</code> generates <code>From&lt;T&gt;</code> for single-field structs without extra attributes, converts multiple upstream types into enum variants via repeatable <code>#[from(Type)]</code> attributes, and populates auxiliary fields on multi-field structs or variants using <code>Default::default()</code>.
-        </p>
-
-        <h3>Configurable Field Getters</h3>
-        <p>
-          <code>#[derive(Getters)]</code> keeps struct fields private while generating clean read/write accessors controlled at the struct or field level: <code>as_ref</code>, <code>as_copy</code>, <code>as_clone</code>, <code>as_mut</code>, visibility overrides (<code>crate</code>, <code>super</code>, <code>self</code>), <code>prefix = "get_"</code>, <code>base_name = "..."</code>, and <code>skip</code>.
-        </p>
-
-        <h3>Dynamic Downcasting via Trait Objects</h3>
-        <p>
-          <code>#[derive(AsAny)]</code> implements <code>amplify::AsAny</code>, providing an ergonomic <code>.as_any()</code> conversion to <code>&amp;dyn core::any::Any</code> on concrete and generic types (automatically bounding <code>Self: 'static</code>) for plugin registries and heterogeneous event buses.
-        </p>
       </section>
 
       <section id="cargo">
-        <h2>Cargo Setup and Feature Configuration</h2>
+        <h2>Cargo Setup</h2>
         <pre><code># Enabled by default in the amplify umbrella crate:
 [dependencies]
 amplify = "5.0.0-beta.2"
 
-# Or standalone alongside custom crate-path overrides via #[amplify_crate(...)]:
+# Or standalone (override crate path via #[amplify_crate(...)] if needed):
 [dependencies]
 amplify_derive = "5.0.0-beta.1"</code></pre>
       </section>
 
       <section id="examples">
-        <h2>Code Examples</h2>
+        <h2>Examples</h2>
 
-        <h3>Strongly Typed Domain Identifiers with Deref and Hex</h3>
+        <h3>Newtype Identifiers with <code>Deref</code> &amp; <code>Hex</code></h3>
         <pre><code>use amplify::hex::FromHex;
 use amplify::{Bytes32, Display, From, Wrapper};
 
@@ -219,7 +180,7 @@ assert_eq!(id.len(), 32); // Deref -&gt; [u8; 32]
 assert_eq!(id[0], 0x00);
 assert_eq!(id.to_string().len(), 64);</code></pre>
 
-        <h3>Doc-Commented Protocol Errors and Automatic Conversions</h3>
+        <h3>Doc-Commented Errors &amp; <code>From</code></h3>
         <pre><code>use amplify::{confined, Display, Error, From};
 
 #[derive(Debug, Display, Error, From)]
@@ -237,7 +198,7 @@ pub enum WireError {
     VersionMismatch { version: u8, expected: u8 },
 }</code></pre>
 
-        <h3>Encapsulated Structs with Generated Accessors</h3>
+        <h3>Generated Field Accessors</h3>
         <pre><code>use amplify::Getters;
 
 #[derive(Getters, Default)]
@@ -267,7 +228,7 @@ assert_eq!(cfg.peers().len(), 1);</code></pre>
         &copy; 2019&ndash;2026 <a href="https://ubideco.org">UBIDECO Labs</a>, Institute for Distributed and Cognitive Computing, Switzerland.
       </p>
       <p>
-        Open-source software from the <a href="https://github.com/rust-amplify">rust-amplify</a> organization (<a href="https://ubideco.org">ubideco.org</a>), distributed under the MIT and Apache-2.0 licenses. Pure HTML5 &amp; CSS3 &mdash; no JavaScript, animations, cookies, or trackers.
+        MIT / Apache-2.0 &middot; <a href="https://github.com/rust-amplify">github.com/rust-amplify</a> &middot; Pure HTML5 &amp; CSS3 &mdash; no JavaScript, cookies, or trackers.
       </p>
     </footer>
   </div>

@@ -3,30 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rust Amplify — Practical Language and Type Extensions for Rust</title>
-  <meta name="description" content="Amplifying Rust with custom numerals, bounded collections, traits, and macros. Safe, minimal-dependency libraries by UBIDECO Labs from bare-metal no_std to server backends.">
+  <title>Amplify Rust — Numerals, Confined Types, I/O &amp; Macros</title>
+  <meta name="description" content="Modular, zero-unsafe Rust crates for custom bit-width numerals, compile-time bounded collections and streams, I/O adapters, core traits, and derive macros.">
   <meta name="author" content="UBIDECO Labs, Institute for Distributed and Cognitive Computing, Switzerland">
   <meta name="theme-color" content="#f5680f">
   <link rel="canonical" href="https://amplify.rs/">
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Rust Amplify">
-  <meta property="og:title" content="Rust Amplify — Practical Language and Type Extensions for Rust">
-  <meta property="og:description" content="Amplifying Rust with custom numerals, bounded collections, traits, and macros. Safe, minimal-dependency libraries by UBIDECO Labs from bare-metal no_std to server backends.">
+  <meta property="og:site_name" content="Amplify Rust">
+  <meta property="og:title" content="Amplify Rust — Numerals, Confined Types, I/O &amp; Macros">
+  <meta property="og:description" content="Modular, zero-unsafe Rust crates for custom bit-width numerals, compile-time bounded collections and streams, I/O adapters, core traits, and derive macros.">
   <meta property="og:url" content="https://amplify.rs/">
   <meta property="og:image" content="https://amplify.rs/og/index.png">
   <meta property="og:image:secure_url" content="https://amplify.rs/og/index.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Rust Amplify — Practical Language and Type Extensions for Rust: custom numerals, bounded collections, I/O, derive macros, and foundational traits">
+  <meta property="og:image:alt" content="Amplify Rust — Custom numerals, confined collections, bounded I/O, derive macros, and core traits">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:domain" content="amplify.rs">
   <meta name="twitter:url" content="https://amplify.rs/">
-  <meta name="twitter:title" content="Rust Amplify — Practical Language and Type Extensions for Rust">
-  <meta name="twitter:description" content="Amplifying Rust with custom numerals, bounded collections, traits, and macros. Safe, minimal-dependency libraries by UBIDECO Labs from bare-metal no_std to server backends.">
+  <meta name="twitter:title" content="Amplify Rust — Numerals, Confined Types, I/O &amp; Macros">
+  <meta name="twitter:description" content="Modular, zero-unsafe Rust crates for custom bit-width numerals, compile-time bounded collections and streams, I/O adapters, core traits, and derive macros.">
   <meta name="twitter:image" content="https://amplify.rs/og/index.png">
-  <meta name="twitter:image:alt" content="Rust Amplify — Practical Language and Type Extensions for Rust: custom numerals, bounded collections, I/O, derive macros, and foundational traits">
+  <meta name="twitter:image:alt" content="Amplify Rust — Custom numerals, confined collections, bounded I/O, derive macros, and core traits">
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -38,11 +38,11 @@
   <div class="page">
     <header class="site-header">
       <div class="hero">
-        <img class="hero-logo" src="logo.svg" width="88" height="88" alt="Rust Amplify emblem">
+        <img class="hero-logo" src="logo.svg" width="88" height="88" alt="Amplify Rust emblem">
         <div class="hero-text">
-          <h1>Rust Amplify</h1>
+          <h1>Amplify Rust</h1>
           <p class="lead">
-            A family of lightweight, safe Rust libraries that fills everyday gaps in the language and standard library—adding custom bit-width numbers, compile-time bounded collections and streams, enhanced I/O, missing derive macros, and reusable core traits. Usable standalone or through the single <code>amplify</code> crate, from bare-metal <code>no_std</code> firmware to server backends.
+            Modular, zero-unsafe Rust crates for custom bit-width numerals, compile-time bounded collections and streams, I/O adapters, core traits, and derive macros—from bare-metal <code>no_std</code> firmware to servers.
           </p>
           <p class="hero-links">
             <a href="https://github.com/rust-amplify">GitHub</a>
@@ -80,9 +80,9 @@
 
     <main>
       <section id="capabilities">
-        <h2>What Rust Amplify Provides</h2>
+        <h2>Crate Family</h2>
         <p>
-          Each capability below is implemented as a dedicated crate in the <a href="https://github.com/rust-amplify"><code>rust-amplify</code></a> organization and re-exported under the top-level <code>amplify</code> facade. Select any card to open its crate guide and Rust examples.
+          Standalone crates in the <a href="https://github.com/rust-amplify"><code>rust-amplify</code></a> organization, unified under the <code>amplify</code> facade.
         </p>
 
         <div class="capabilities-grid">
@@ -91,15 +91,15 @@
               <img src="diagrams/cap-num.svg" width="420" height="136" alt="">
             </a>
             <div class="capability-body">
-              <h3><a href="amplify-num.html">Bit-Sized and Custom-Sized Numerals and Numeric Traits</a></h3>
+              <h3><a href="amplify-num.html">Bit-Sized &amp; Big Numerals</a></h3>
               <p class="capability-meta">
-                Crate: <code>amplify_num</code> &middot; Facade: <code>amplify::num</code>, <code>amplify::hex</code> &middot; Zero-dep <code>#![no_std]</code>
+                <code>amplify_num</code> &middot; <code>amplify::num</code>, <code>amplify::hex</code> &middot; Zero-dep <code>#![no_std]</code>
               </p>
               <p>
-                Sub-byte unsigned integers (<code>u1</code>&ndash;<code>u7</code>), custom wire widths (<code>u10</code>&ndash;<code>u56</code>, including 24-bit framing integers), and fixed-width big integers (<code>u256</code>&ndash;<code>u1024</code>, <code>i256</code>&ndash;<code>i1024</code>), paired with unified numeric traits and explicit overflow arithmetic (<code>Checked</code>, <code>Saturate</code>, <code>Wrapping</code>, <code>Overflowing</code>).
+                Sub-byte (<code>u1</code>&ndash;<code>u7</code>), wire-width (<code>u10</code>&ndash;<code>u56</code>), and stack big integers (<code>u256</code>&ndash;<code>i1024</code>) with release-checked overflow and unified numeric traits.
               </p>
               <p class="capability-cta">
-                <a class="more-link" href="amplify-num.html">Read the <code>amplify_num</code> guide &rarr;</a>
+                <a class="more-link" href="amplify-num.html"><code>amplify_num</code> guide &rarr;</a>
               </p>
             </div>
           </article>
@@ -109,15 +109,15 @@
               <img src="diagrams/cap-confined.svg" width="420" height="136" alt="">
             </a>
             <div class="capability-body">
-              <h3><a href="confined.html">Compile-Time Guaranteed Bounds for Collection Sizes and Iterators</a></h3>
+              <h3><a href="confined.html">Bounded Collections &amp; Iterators</a></h3>
               <p class="capability-meta">
-                Crate: <code>confined</code> &middot; Facade: <code>amplify::confined</code>, <code>amplify::array</code> &middot; <code>no_std</code> / <code>alloc</code> / <code>std</code>
+                <code>confined</code> &middot; <code>amplify::confined</code>, <code>amplify::array</code> &middot; <code>no_std</code> / <code>alloc</code> / <code>std</code>
               </p>
               <p>
-                Encodes size invariants in <code class="code-wrap">Confined&lt;C, MIN_LEN, MAX_LEN&gt;</code> across standard, custom-allocator, and <code>heapless</code> containers. Enforces bounds on construction, short-circuiting iterators (<code>try_from_iter</code>), and mutation while unlocking infallible <code>first()</code> accessors, cast-free <code>u8</code>&ndash;<code>u32</code> lengths, and fixed <code>Array</code> / <code>Bytes*</code> types.
+                <code class="code-wrap">Confined&lt;C, MIN_LEN, MAX_LEN&gt;</code> size invariants across <code>std</code>, custom-allocator, and <code>heapless</code> containers—unlocking infallible <code>first()</code>, <code>u8</code>&ndash;<code>u32</code> lengths, and <code>Bytes*</code> arrays.
               </p>
               <p class="capability-cta">
-                <a class="more-link" href="confined.html">Read the <code>confined</code> guide &rarr;</a>
+                <a class="more-link" href="confined.html"><code>confined</code> guide &rarr;</a>
               </p>
             </div>
           </article>
@@ -127,15 +127,15 @@
               <img src="diagrams/cap-confined-io.svg" width="420" height="136" alt="">
             </a>
             <div class="capability-body">
-              <h3><a href="confined-io.html">Compile-Time Guaranteed Bounds for Streams and I/O</a></h3>
+              <h3><a href="confined-io.html">Bounded Streaming I/O</a></h3>
               <p class="capability-meta">
-                Crate: <code>confined_io</code> &middot; Facade: <code>amplify::confined_io</code>, <code>amplify::io</code> &middot; Stateful <code>std::io</code> bounds
+                <code>confined_io</code> &middot; <code>amplify::confined_io</code>, <code>amplify::io</code> &middot; Stateful <code>std::io</code>
               </p>
               <p>
-                Brings <code>MIN..=MAX</code> byte-transfer invariants to live streams via <code>ConfinedReader</code>, <code>ConfinedWriter</code>, and bidirectional <code>ConfinedIo</code>—stopping reads cleanly at protocol frame boundaries, rejecting oversized writes before mutating the sink, and finalizing directly into confined buffers.
+                Enforces <code>MIN..=MAX</code> byte bounds on live streams via <code>ConfinedReader</code>, <code>ConfinedWriter</code>, and <code>ConfinedIo</code>—clamping frame reads and rejecting oversized writes.
               </p>
               <p class="capability-cta">
-                <a class="more-link" href="confined-io.html">Read the <code>confined_io</code> guide &rarr;</a>
+                <a class="more-link" href="confined-io.html"><code>confined_io</code> guide &rarr;</a>
               </p>
             </div>
           </article>
@@ -145,15 +145,15 @@
               <img src="diagrams/cap-io.svg" width="420" height="136" alt="">
             </a>
             <div class="capability-body">
-              <h3><a href="amplify-io.html">Enhanced Stream I/O and Deque Buffers</a></h3>
+              <h3><a href="amplify-io.html">Stream Counters &amp; Deque Buffers</a></h3>
               <p class="capability-meta">
-                Crate: <code>amplify_io</code> &middot; Facade: <code>amplify::io</code> &middot; Zero-dep <code>alloc</code> / <code>std</code>
+                <code>amplify_io</code> &middot; <code>amplify::io</code> &middot; Zero-dep <code>alloc</code> / <code>std</code>
               </p>
               <p>
-                Supplies low-level I/O primitives missing from <code>std::io</code>: byte-accounting <code>ReadCounter</code>, <code>WriteCounter</code>, and <code>IoCounter</code> (with infinite-source guards), full-duplex <code>SplitIo</code> and <code>IoPair</code> stream splitting, seekable <code>CursorDeque</code> buffers with write limits, and a cloneable, equality-comparable <code>IoError</code>.
+                Byte-counting readers and writers, full-duplex <code>SplitIo</code> splitting, write-capped <code>CursorDeque</code> ring buffers, and comparable <code>IoError</code> values.
               </p>
               <p class="capability-cta">
-                <a class="more-link" href="amplify-io.html">Read the <code>amplify_io</code> guide &rarr;</a>
+                <a class="more-link" href="amplify-io.html"><code>amplify_io</code> guide &rarr;</a>
               </p>
             </div>
           </article>
@@ -163,15 +163,15 @@
               <img src="diagrams/cap-syn.svg" width="420" height="136" alt="">
             </a>
             <div class="capability-body">
-              <h3><a href="amplify-syn.html">Advanced Macros for Declarative Derivation Statements</a></h3>
+              <h3><a href="amplify-syn.html">Declarative Proc-Macro Attributes</a></h3>
               <p class="capability-meta">
-                Crate: <code>amplify_syn</code> &middot; Facade: <code>amplify::proc_attr</code> &middot; Built on <code>syn</code>
+                <code>amplify_syn</code> &middot; <code>amplify::proc_attr</code> &middot; Built on <code>syn</code>
               </p>
               <p>
-                Lets procedural-macro authors state the complete grammar of custom <code>#[attr]</code> derivation statements up front via <code>AttrReq</code>—declaring permitted arguments, value classes, defaults, list rules, and mutually exclusive options—and extracts validated <code>ParametrizedAttr</code> trees with span-accurate diagnostics.
+                Declares <code>#[attr]</code> schemas up front via <code>AttrReq</code>—validating arguments, defaults, and conflicts into <code>ParametrizedAttr</code> with span-accurate errors.
               </p>
               <p class="capability-cta">
-                <a class="more-link" href="amplify-syn.html">Read the <code>amplify_syn</code> guide &rarr;</a>
+                <a class="more-link" href="amplify-syn.html"><code>amplify_syn</code> guide &rarr;</a>
               </p>
             </div>
           </article>
@@ -181,15 +181,15 @@
               <img src="diagrams/cap-derive.svg" width="420" height="136" alt="">
             </a>
             <div class="capability-body">
-              <h3><a href="amplify-derive.html">Advanced Derivation Macros Missing from Standard Rust</a></h3>
+              <h3><a href="amplify-derive.html">Derive Macros for Newtypes &amp; Errors</a></h3>
               <p class="capability-meta">
-                Crate: <code>amplify_derive</code> &middot; Facade: root derives (default <code>derive</code> feature) &middot; Zero-unsafe proc-macros
+                <code>amplify_derive</code> &middot; Root derives (<code>derive</code> feature) &middot; Zero-unsafe proc-macros
               </p>
               <p>
-                Eliminates repetitive boilerplate on stable Rust with <code class="code-wrap">#[derive(Wrapper, WrapperMut)]</code> (selectively forwarding <code>Deref</code>, <code>DerefMut</code>, formatting, indexing, and arithmetic/bit operators), <code>#[derive(Display)]</code> (from format strings or doc comments), <code>#[derive(Error)]</code>, <code>#[derive(From)]</code>, <code>#[derive(Getters)]</code>, and <code>#[derive(AsAny)]</code>.
+                <code class="code-wrap">#[derive(Wrapper, WrapperMut)]</code> with selective trait forwarding, plus <code>Display</code> (format strings or doc comments), <code>Error</code>, <code>From</code>, <code>Getters</code>, and <code>AsAny</code>.
               </p>
               <p class="capability-cta">
-                <a class="more-link" href="amplify-derive.html">Read the <code>amplify_derive</code> guide &rarr;</a>
+                <a class="more-link" href="amplify-derive.html"><code>amplify_derive</code> guide &rarr;</a>
               </p>
             </div>
           </article>
@@ -199,15 +199,15 @@
               <img src="diagrams/cap-amplify.svg" width="420" height="184" alt="">
             </a>
             <div class="capability-body">
-              <h3><a href="amplify.html">Useful Traits and Language Extensions</a></h3>
+              <h3><a href="amplify.html">Core Traits, Macros &amp; Facade</a></h3>
               <p class="capability-meta">
-                Crate: <code>amplify</code> (with <a href="collections.html"><code>collections-traits</code></a>) &middot; Umbrella facade &amp; shared core
+                <code>amplify</code> (with <a href="collections.html"><code>collections-traits</code></a>) &middot; Umbrella facade &amp; shared core
               </p>
               <p>
-                Coordinates Cargo feature flags across the entire crate family while providing canonical <code>Wrapper</code> / <code>WrapperMut</code> and <code>ByteArray</code> traits, the <code>Holder&lt;T, S&gt;</code> strategy pattern for multiple non-overlapping blanket implementations, unboxed <code>MultiError</code> sum types, container-generic <a href="collections.html">collection traits</a>, and sealed <code>zero!</code>, <code>zeros!</code>, <code>empty!</code>, and <code>default!</code> constructors.
+                Unifies Cargo features across all crates while supplying <code>Wrapper</code>, <code>ByteArray</code>, <code>Holder&lt;T, S&gt;</code> blanket-impl strategies, unboxed <code>MultiError</code>, <a href="collections.html">collection traits</a>, and checked <code>zero!</code>, <code>zeros!</code>, <code>empty!</code>, and <code>default!</code> macros.
               </p>
               <p class="capability-cta">
-                <a class="more-link" href="amplify.html">Read the <code>amplify</code> crate guide &rarr;</a>
+                <a class="more-link" href="amplify.html"><code>amplify</code> guide &rarr;</a>
               </p>
             </div>
           </article>
@@ -215,42 +215,42 @@
       </section>
 
       <section id="guarantees">
-        <h2>Design Guarantees and Quick Start</h2>
+        <h2>Guarantees &amp; Quick Start</h2>
         <p>
-          Developed at <a href="https://ubideco.org">UBIDECO Labs</a> (Institute for Distributed and Cognitive Computing, Switzerland) for deterministic computing, cryptographic protocols, and consensus-critical systems, every crate in the family follows strict engineering rules:
+          Built at <a href="https://ubideco.org">UBIDECO Labs</a> for deterministic protocols and consensus-critical Rust:
         </p>
 
         <div class="principles-grid">
           <div class="principle">
-            <h3>Invariants in Type Signatures</h3>
+            <h3>Invariants in Types</h3>
             <p>
-              Size limits, bit widths, and domain wrappers live in types rather than comments or scattered runtime assertions. Callers validate untrusted input once at the boundary; internal APIs stay infallible.
+              Validate sizes, bit widths, and newtypes once at the boundary; keep internal APIs infallible.
             </p>
           </div>
 
           <div class="principle">
             <h3>Zero Unsafe Code</h3>
             <p>
-              Library crates compile with <code>#![forbid(unsafe_code)]</code> and run under Miri in continuous integration, relying on safe newtypes and const generics instead of raw pointer casts.
+              Compiled with <code>#![forbid(unsafe_code)]</code> and verified under Miri in CI—no raw pointer casts.
             </p>
           </div>
 
           <div class="principle">
-            <h3>Bare-Metal to Server Portability</h3>
+            <h3>Firmware to Server</h3>
             <p>
-              Core crates support strict heap-free <code>#![no_std]</code> firmware (ARM Cortex-M, RISC-V with <code>heapless</code>), scale up with <code>alloc</code> (WebAssembly, kernels), and integrate with <code>std::io</code> on servers.
+              Scales from heap-free <code>#![no_std]</code> (Cortex-M, RISC-V, <code>heapless</code>) through <code>alloc</code> to <code>std::io</code>.
             </p>
           </div>
 
           <div class="principle">
-            <h3>Standalone or Unified Facade</h3>
+            <h3>Standalone or Facade</h3>
             <p>
-              Pull in a single zero-dependency crate like <code>amplify_num</code> when that is all you need, or depend on <code>amplify</code> so every sub-crate in your workspace shares identical trait versions.
+              Use individual zero-dep crates directly, or depend on <code>amplify</code> to lock trait versions across a workspace.
             </p>
           </div>
         </div>
 
-        <pre><code># Full standard-library setup (enables std, derive, and hex by default)
+        <pre><code># Standard-library setup (std, derive, hex enabled by default)
 [dependencies]
 amplify = "5.0.0-beta.2"
 
@@ -259,14 +259,14 @@ amplify = "5.0.0-beta.2"
 amplify = { version = "5.0.0-beta.2", default-features = false, features = ["derive", "hex", "heapless"] }</code></pre>
 
         <p>
-          See <a href="architecture.html">Architecture &amp; Usage</a> for the inter-crate dependency diagram, target capability tiers, full Cargo feature matrix, and migration table.
+          See <a href="architecture.html">Architecture &amp; Usage</a> for the dependency graph, target tiers, feature matrix, and 5.0 migration table.
         </p>
       </section>
 
       <section id="ecosystem">
-        <h2>Trusted in Production Rust</h2>
+        <h2>Production Adoption</h2>
         <p>
-          Across crates.io, core Amplify packages have exceeded <strong>2.67 million downloads</strong> (~575,000 downloads every 90 days) with <strong>153 direct reverse-dependent crates</strong>. Amplify underpins anonymity routers, client-side-validated smart contracts, zero-knowledge virtual machines, and shielded cryptocurrency stacks:
+          <strong>2.67M+ downloads</strong> per core crate (~575k / 90 days) and <strong>153 direct reverse dependencies</strong> on crates.io:
         </p>
 
         <div class="users-grid">
@@ -336,7 +336,7 @@ amplify = { version = "5.0.0-beta.2", default-features = false, features = ["der
         </div>
 
         <p>
-          <a class="more-link" href="adoption.html">Explore Crates.io Download Metrics and Ecosystem Users &rarr;</a>
+          <a class="more-link" href="adoption.html">Download metrics &amp; ecosystem users &rarr;</a>
         </p>
       </section>
     </main>
@@ -346,7 +346,7 @@ amplify = { version = "5.0.0-beta.2", default-features = false, features = ["der
         &copy; 2019&ndash;2026 <a href="https://ubideco.org">UBIDECO Labs</a>, Institute for Distributed and Cognitive Computing, Switzerland.
       </p>
       <p>
-        Open-source software from the <a href="https://github.com/rust-amplify">rust-amplify</a> organization (<a href="https://ubideco.org">ubideco.org</a>), distributed under the MIT and Apache-2.0 licenses. Pure HTML5 &amp; CSS3 &mdash; no JavaScript, animations, cookies, or trackers.
+        MIT / Apache-2.0 &middot; <a href="https://github.com/rust-amplify">github.com/rust-amplify</a> &middot; Pure HTML5 &amp; CSS3 &mdash; no JavaScript, cookies, or trackers.
       </p>
     </footer>
   </div>

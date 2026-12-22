@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Generic Collection Traits — collections-traits — Rust Amplify</title>
-  <meta name="description" content="Developer guide to collections-traits: generic Rust traits for sequences, byte buffers, sets, maps, and entries across std, alloc, indexmap, hashbrown, ascii, and heapless.">
+  <title>Generic Collection Traits — collections-traits — Amplify Rust</title>
+  <meta name="description" content="collections-traits: generic Rust traits for sequences, byte buffers, sets, maps, and entries across std, alloc, indexmap, hashbrown, ascii, and heapless.">
   <meta name="author" content="UBIDECO Labs, Institute for Distributed and Cognitive Computing, Switzerland">
   <meta name="theme-color" content="#f5680f">
   <link rel="canonical" href="https://amplify.rs/collections.html">
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Rust Amplify">
+  <meta property="og:site_name" content="Amplify Rust">
   <meta property="og:title" content="Generic Collection Traits — collections-traits">
   <meta property="og:description" content="Container-agnostic Rust collection, set, map, entry, and byte-array traits from heap-free no_std to std.">
   <meta property="og:url" content="https://amplify.rs/collections.html">
@@ -39,8 +39,8 @@
     <header class="site-header">
       <div class="brand-bar">
         <a class="brand" href="index.html">
-          <img class="brand-logo" src="logo.svg" width="38" height="38" alt="Rust Amplify emblem">
-          <span class="brand-name">Rust Amplify</span>
+          <img class="brand-logo" src="logo.svg" width="38" height="38" alt="Amplify Rust emblem">
+          <span class="brand-name">Amplify Rust</span>
         </a>
         <p class="brand-links">
           <a href="https://github.com/rust-amplify">GitHub</a>
@@ -77,27 +77,17 @@
       <div class="page-intro">
         <h1>Generic Collection Traits</h1>
         <p class="crate-meta">
-          Package: <code>collections-traits</code> (imported as <code>collections</code>) &middot; Facade: <code>amplify::collections</code> &middot; Repository: <a href="https://github.com/rust-amplify/collections"><code>rust-amplify/collections</code></a> &middot; <a href="https://crates.io/crates/collections-traits">crates.io</a> &middot; <a href="https://docs.rs/collections-traits">docs.rs</a> &middot; License: Apache-2.0
+          Package: <code>collections-traits</code> (imported as <code>collections</code>) &middot; Facade: <code>amplify::collections</code> &middot; <a href="https://github.com/rust-amplify/collections"><code>rust-amplify/collections</code></a> &middot; <a href="https://crates.io/crates/collections-traits">crates.io</a> &middot; <a href="https://docs.rs/collections-traits">docs.rs</a> &middot; Apache-2.0
         </p>
         <p class="lead">
-          <code>collections-traits</code> supplies the container trait hierarchy missing from <code>core</code> and <code>std</code>—allowing generic Rust code and <a href="confined.html"><code>confined</code></a> wrappers to work unchanged across <code>Vec</code>, <code>String</code>, <code>BTreeMap</code>, <code>HashMap</code>, <code>IndexMap</code>, <code>hashbrown</code>, and stack-allocated <code>heapless</code> containers.
+          Container-agnostic trait hierarchy for sequences, byte buffers, sets, maps, and entries—portable from allocator-free <code>#![no_std]</code> firmware to <code>std</code> and powering <a href="confined.html"><code>confined</code></a>.
         </p>
       </div>
 
-      <section id="motivation">
-        <h2>Writing Container-Agnostic Rust</h2>
-        <p>
-          Standard Rust collections share method names like <code>len</code>, <code>is_empty</code>, <code>clear</code>, <code>with_capacity</code>, and <code>insert</code> only as inherent methods on each concrete type. Without a shared trait, a parser or algorithm cannot let callers choose whether output lands in a <code>Vec</code>, a deduplicated <code>BTreeSet</code>, an order-preserving <code>IndexMap</code>, or a heap-free <code>heapless::Vec</code> on a microcontroller.
-        </p>
-        <p>
-          With <code>default-features = false</code>, <code>collections-traits</code> links neither <code>std</code> nor <code>alloc</code>, so firmware without a global allocator can implement and consume the traits directly.
-        </p>
-      </section>
-
       <section id="hierarchy">
-        <h2>Trait Hierarchy and Explicit Length Units</h2>
+        <h2>Trait Hierarchy</h2>
         <p>
-          The trait design deliberately omits an ambiguous <code>len()</code> method—because on <code>String</code>, <code>len()</code> counts UTF-8 bytes while <code>Item</code> is <code>char</code>. Instead, generic code states its unit explicitly:
+          Omits an ambiguous <code>len()</code> (since <code>String::len()</code> counts bytes while <code>Item</code> is <code>char</code>), separating explicit <code>item_count()</code> from <code>byte_len()</code>:
         </p>
 
         <div class="table-wrap">
@@ -113,12 +103,12 @@
               <tr>
                 <td><code>CollectionBase</code></td>
                 <td><code>type Item</code>, <code>item_count()</code>, <code>is_empty()</code>, <code>push()</code>, <code>clear()</code></td>
-                <td>Constructor-free base implemented by every supported collection</td>
+                <td>Constructor-free base across all containers</td>
               </tr>
               <tr>
                 <td><code>CollectionBytes</code></td>
                 <td><code>byte_len()</code>, <code>item_byte_len(&amp;item)</code></td>
-                <td>Constant-time contiguous byte size for <code>Vec&lt;u8&gt;</code>, <code>String</code>, <code>AsciiString</code>, and fixed byte buffers</td>
+                <td>Contiguous byte length for <code>Vec&lt;u8&gt;</code>, <code>String</code>, <code>AsciiString</code>, and fixed byte buffers</td>
               </tr>
               <tr>
                 <td><code>Collection</code></td>
@@ -133,17 +123,17 @@
               <tr>
                 <td><code>CollectionCapacity</code></td>
                 <td><code>capacity()</code>, <code class="code-wrap">try_push(item) -&gt; Result&lt;(), Item&gt;</code></td>
-                <td>Fallible insertion returning the rejected element when a fixed-capacity buffer is full</td>
+                <td>Fallible insertion returning the rejected element when full</td>
               </tr>
               <tr>
                 <td><code>CollectionSet</code></td>
                 <td><code>contains()</code>, <code>insert()</code>, <code>remove()</code></td>
-                <td>Unified set interface over ordered, hashed, indexed, and fixed-capacity sets</td>
+                <td>Unified ordered, hashed, indexed, and stack sets</td>
               </tr>
               <tr>
                 <td><code>CollectionMap</code> &amp; <code>CollectionEntry</code></td>
                 <td><code>get()</code>, <code>get_mut()</code>, <code>insert()</code>, <code>remove()</code>, <code>entry() -&gt; MapEntry</code></td>
-                <td>Single-lookup in-place map updates (<code>or_insert</code>, <code>and_modify</code>) across all map backends</td>
+                <td>Single-lookup map updates (<code>or_insert</code>, <code>and_modify</code>) across all map backends</td>
               </tr>
               <tr>
                 <td><code>ByteArray</code></td>
@@ -156,22 +146,19 @@
       </section>
 
       <section id="backends">
-        <h2>Supported Collection Backends and Shorthand Macros</h2>
+        <h2>Backends &amp; Cargo</h2>
         <ul>
           <li>
-            <strong><code>alloc</code> &amp; <code>std</code> (default)</strong>: <code>Vec</code>, <code>String</code>, <code>VecDeque</code>, <code>LinkedList</code>, <code>BinaryHeap</code>, <code>BTreeSet</code>, <code>BTreeMap</code>, <code>HashSet</code>, and <code>HashMap</code>.
+            <strong><code>alloc</code> &amp; <code>std</code> (default)</strong> — <code>Vec</code>, <code>String</code>, <code>VecDeque</code>, <code>LinkedList</code>, <code>BinaryHeap</code>, <code>BTreeSet</code>, <code>BTreeMap</code>, <code>HashSet</code>, <code>HashMap</code>.
           </li>
           <li>
-            <strong>Optional crate integrations</strong>: <code>ascii::AsciiString</code> (<code>ascii</code>), <code class="code-wrap">indexmap::{IndexSet, IndexMap}</code> (<code>indexmap</code>), allocator-aware <code class="code-wrap">hashbrown::{HashSet, HashMap}</code> (<code>hashbrown</code>), and heap-free <code class="code-wrap">heapless::{Vec, String, Deque, IndexSet, IndexMap}</code> (<code>heapless</code>).
+            <strong>Optional crates</strong> — <code>ascii::AsciiString</code> (<code>ascii</code>), <code class="code-wrap">indexmap::{IndexSet, IndexMap}</code> (<code>indexmap</code>), <code class="code-wrap">hashbrown::{HashSet, HashMap}</code> (<code>hashbrown</code>), and heap-free <code class="code-wrap">heapless::{Vec, String, Deque, IndexSet, IndexMap}</code> (<code>heapless</code>).
           </li>
           <li>
-            <strong>Constructor macros</strong>: <code>s!</code>, <code>bmap!</code>, <code>bset!</code>, <code>map!</code>, <code>set!</code>, <code>deque!</code>, <code>list!</code>, and <code>heap!</code> mirror <code>vec!</code> syntax for concise initialization.
+            <strong>Literal macros</strong> — <code>s!</code>, <code>bmap!</code>, <code>bset!</code>, <code>map!</code>, <code>set!</code>, <code>deque!</code>, <code>list!</code>, and <code>heap!</code>.
           </li>
         </ul>
-      </section>
 
-      <section id="cargo">
-        <h2>Cargo Features and Portability</h2>
         <pre><code># Re-exported automatically by amplify as amplify::collections:
 [dependencies]
 amplify = "5.0.0-beta.2"
@@ -182,9 +169,9 @@ collections = { package = "collections-traits", version = "0.2.0", default-featu
       </section>
 
       <section id="examples">
-        <h2>Code Examples</h2>
+        <h2>Examples</h2>
 
-        <h3>Single Implementation Across Ordered, Hashed, and Stack Maps</h3>
+        <h3>Generic Ordered, Hashed &amp; Stack Maps</h3>
         <pre><code>use std::collections::{BTreeMap, HashMap};
 use amplify::collections::{Collection, CollectionEntry, CollectionMap, MapEntry};
 
@@ -203,7 +190,7 @@ let ordered: BTreeMap&lt;&amp;str, usize&gt; = frequency_table(["op", "push", "o
 let hashed: HashMap&lt;&amp;str, usize&gt; = frequency_table(["op", "push", "op"]);
 assert_eq!(ordered["op"], hashed["op"]);</code></pre>
 
-        <h3>Item Counts vs Contiguous Byte Lengths</h3>
+        <h3>Item Counts vs Byte Lengths</h3>
         <pre><code>use amplify::collections::{CollectionBase, CollectionBytes};
 
 fn push_within_bytes&lt;C: CollectionBytes&gt;(buf: &amp;mut C, item: C::Item, max_bytes: usize) -&gt; bool {
@@ -231,7 +218,7 @@ assert_eq!((text.item_count(), text.byte_len()), (1, 1));</code></pre>
         &copy; 2019&ndash;2026 <a href="https://ubideco.org">UBIDECO Labs</a>, Institute for Distributed and Cognitive Computing, Switzerland.
       </p>
       <p>
-        Open-source software from the <a href="https://github.com/rust-amplify">rust-amplify</a> organization (<a href="https://ubideco.org">ubideco.org</a>), distributed under the MIT and Apache-2.0 licenses. Pure HTML5 &amp; CSS3 &mdash; no JavaScript, animations, cookies, or trackers.
+        MIT / Apache-2.0 &middot; <a href="https://github.com/rust-amplify">github.com/rust-amplify</a> &middot; Pure HTML5 &amp; CSS3 &mdash; no JavaScript, cookies, or trackers.
       </p>
     </footer>
   </div>

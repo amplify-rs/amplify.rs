@@ -1,8 +1,8 @@
 # amplify.rs
 
-Static website and developer guide for the [Rust Amplify](https://github.com/rust-amplify) crate family (`amplify`, `collections-traits`, `confined`, `confined_io`, `amplify_num`, `amplify_io`, `amplify_derive`, and `amplify_syn`), published at [amplify.rs](https://amplify.rs).
+Static website and developer guide for [Amplify Rust](https://github.com/rust-amplify) (`amplify`, `collections-traits`, `confined`, `confined_io`, `amplify_num`, `amplify_io`, `amplify_derive`, `amplify_syn`), published at [amplify.rs](https://amplify.rs).
 
-The site is pure HTML5, CSS3, and standalone SVG graphics—no build step, static site generator, JavaScript, CSS animations, cookies, trackers, or external runtime requests.
+Pure HTML5, CSS3, and standalone SVG—no build step, JavaScript, animations, cookies, trackers, or external requests.
 
 ## Repository Structure
 
@@ -20,7 +20,7 @@ The site is pure HTML5, CSS3, and standalone SVG graphics—no build step, stati
 ├── amplify.html                # Shared traits, strategies, errors & macros (amplify)
 ├── collections.html            # Generic collection traits (collections-traits)
 ├── style.css                   # Restrained copper & slate typography and responsive layout
-├── logo.svg                    # Vector Rust Amplify emblem (favicon, header, hero)
+├── logo.svg                    # Vector Amplify Rust emblem (favicon, header, hero)
 ├── favicon.ico                 # Multi-size browser favicon (16x16, 32x32, 48x48)
 ├── favicon-32x32.png           # 32x32 raster PNG favicon
 ├── apple-touch-icon.png        # 180x180 iOS/Safari touch icon
@@ -109,4 +109,4 @@ At the DNS provider for `amplify.rs`, configure the apex (`@`) records pointing 
 
 © 2019–2026 [UBIDECO Labs](https://ubideco.org), Institute for Distributed and Cognitive Computing, Switzerland.
 
-Distributed under the MIT and Apache-2.0 licenses, matching the Rust Amplify crate family.
+Distributed under the MIT and Apache-2.0 licenses, matching the Amplify Rust crates.

@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Enhanced Stream I/O and Deque Buffers — amplify_io — Rust Amplify</title>
-  <meta name="description" content="Developer guide to amplify_io: zero-dependency ReadCounter, WriteCounter, IoCounter, SplitIo stream splitting, seekable CursorDeque with write limits, and value-comparable IoError.">
+  <title>Stream Counters &amp; Deque Buffers — amplify_io — Amplify Rust</title>
+  <meta name="description" content="amplify_io: zero-dependency ReadCounter, WriteCounter, IoCounter, SplitIo stream splitting, write-capped CursorDeque, and comparable IoError.">
   <meta name="author" content="UBIDECO Labs, Institute for Distributed and Cognitive Computing, Switzerland">
   <meta name="theme-color" content="#f5680f">
   <link rel="canonical" href="https://amplify.rs/amplify-io.html">
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Rust Amplify">
-  <meta property="og:title" content="Enhanced Stream I/O and Deque Buffers — amplify_io">
+  <meta property="og:site_name" content="Amplify Rust">
+  <meta property="og:title" content="Stream Counters &amp; Deque Buffers — amplify_io">
   <meta property="og:description" content="Zero-dependency byte-counting I/O adapters, stream splitting, bounded VecDeque cursors, and cloneable/comparable IoError.">
   <meta property="og:url" content="https://amplify.rs/amplify-io.html">
   <meta property="og:image" content="https://amplify.rs/og/amplify-io.png">
@@ -23,7 +23,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:domain" content="amplify.rs">
   <meta name="twitter:url" content="https://amplify.rs/amplify-io.html">
-  <meta name="twitter:title" content="Enhanced Stream I/O and Deque Buffers — amplify_io">
+  <meta name="twitter:title" content="Stream Counters &amp; Deque Buffers — amplify_io">
   <meta name="twitter:description" content="Zero-dependency byte-counting I/O adapters, stream splitting, bounded VecDeque cursors, and cloneable/comparable IoError.">
   <meta name="twitter:image" content="https://amplify.rs/og/amplify-io.png">
   <meta name="twitter:image:alt" content="amplify_io — Zero-dependency byte counters, SplitIo stream splitting, bounded CursorDeque buffers, and value-comparable IoError">
@@ -39,8 +39,8 @@
     <header class="site-header">
       <div class="brand-bar">
         <a class="brand" href="index.html">
-          <img class="brand-logo" src="logo.svg" width="38" height="38" alt="Rust Amplify emblem">
-          <span class="brand-name">Rust Amplify</span>
+          <img class="brand-logo" src="logo.svg" width="38" height="38" alt="Amplify Rust emblem">
+          <span class="brand-name">Amplify Rust</span>
         </a>
         <p class="brand-links">
           <a href="https://github.com/rust-amplify">GitHub</a>
@@ -75,71 +75,52 @@
 
     <main>
       <div class="page-intro">
-        <h1>Enhanced Stream I/O and Deque Buffers</h1>
+        <h1>Stream Counters &amp; Deque Buffers</h1>
         <p class="crate-meta">
-          Crate: <code>amplify_io</code> &middot; Facade: <code>amplify::io</code> &middot; Repository: <a href="https://github.com/rust-amplify/amplify-io"><code>rust-amplify/amplify-io</code></a> &middot; <a href="https://crates.io/crates/amplify_io">crates.io</a> &middot; <a href="https://docs.rs/amplify_io">docs.rs</a> &middot; License: Apache-2.0
+          Crate: <code>amplify_io</code> &middot; Facade: <code>amplify::io</code> &middot; <a href="https://github.com/rust-amplify/amplify-io"><code>rust-amplify/amplify-io</code></a> &middot; <a href="https://crates.io/crates/amplify_io">crates.io</a> &middot; <a href="https://docs.rs/amplify_io">docs.rs</a> &middot; Apache-2.0
         </p>
         <p class="lead">
-          <code>amplify_io</code> is a zero-dependency library of practical I/O adapters, byte-transfer counters, bidirectional stream splitters, seekable deque cursors, and value-comparable error types—used both directly in protocol implementations and as the engine underneath <a href="confined-io.html"><code>confined_io</code></a>.
+          Zero-dependency I/O counters, bidirectional stream splitting, write-capped deque cursors, and value-comparable I/O errors—powering protocol codecs and <a href="confined-io.html"><code>confined_io</code></a>.
         </p>
       </div>
 
-      <section id="rationale">
-        <h2>Missing Building Blocks for Standard Rust I/O</h2>
-        <p>
-          Rust’s <code>std::io</code> defines <code>Read</code>, <code>Write</code>, and <code>Seek</code>, yet leaves out several small primitives needed in binary encoders, network framing layers, and test harnesses: <code>std::io::Error</code> implements neither <code>Clone</code> nor <code>PartialEq</code> (making structured error enums untestable with <code>assert_eq!</code>), <code>std::io::Cursor</code> cannot wrap a ring-buffered <code>VecDeque&lt;u8&gt;</code> or cap seek-extended writes, full-duplex streams have no standard split/rejoin trait, and <code>std::io::repeat</code> silently hangs or panics on <code>read_to_end</code>.
-        </p>
-        <p>
-          <code>amplify_io</code> solves each of these problems with zero external dependencies and <code>#![forbid(unsafe_code)]</code>.
-        </p>
-      </section>
-
       <section id="primitives">
-        <h2>Core Adapters and Primitives</h2>
-
-        <h3>Byte-Counting Readers, Writers, and Infinite-Source Guards</h3>
-        <p>
-          <code>ReadCounter&lt;R&gt;</code>, <code>WriteCounter&lt;W&gt;</code>, and bidirectional <code>IoCounter&lt;S&gt;</code> wrap any stream and record exact bytes transferred through the adapter. Dedicated constructors <code>ReadCounter::zeros()</code>, <code>ReadCounter::repeat(byte)</code>, and <code class="code-wrap">ReadCounter::repeat_with_count(byte, initial)</code> provide repeating byte sources that explicitly reject unbounded <code>read_to_end</code> and <code>read_to_string</code> calls rather than exhausting memory, while <code>NullIo</code> supplies a zero-cost sink/empty endpoint.
-        </p>
-
-        <h3>Full-Duplex Stream Splitting and Pairing</h3>
-        <p>
-          The <code>SplitIo</code> trait splits a bidirectional stream into independent <code>StreamReader</code> and <code>StreamWriter</code> handles (implemented for standard sockets/streams and composable pairs) and reunites them cleanly. Failure types <code>SplitIoError</code> and <code>JoinIoError</code> preserve ownership of the underlying handles so callers never lose a live connection on error, while <code>IoPair&lt;R, W&gt;</code> combines any separate reader and writer into a single duplex stream.
-        </p>
-
-        <h3>Seekable Deque Cursors with Write Limits</h3>
-        <p>
-          <code>CursorDeque</code> implements <code>Read</code>, <code>Write</code>, and <code>Seek</code> over <code>VecDeque&lt;u8&gt;</code>, allowing callers to pop consumed front bytes without shifting buffer memory while still seeking and writing freely. When untrusted input controls seek offsets, <code class="code-wrap">CursorDeque::with_write_limit(deque, max_end)</code> caps the maximum end position of writes—including any zero-filled gap created after seeking past the current buffer end—returning <code>ErrorKind::FileTooLarge</code> instead of allocating gigabytes of zeros.
-        </p>
-        <p>
-          In <code>no_std</code> environments with <code>alloc</code> enabled, <code>amplify_io</code> also exports <code>AsDequeRef</code> and <code>AsDequeMut</code> traits for generic access to <code>alloc::collections::VecDeque</code> buffers.
-        </p>
-
-        <h3>Cloneable and Comparable I/O Errors</h3>
-        <p>
-          <code>IoError</code> wraps <code>std::io::Error</code> while implementing <code>Clone</code>, <code>PartialEq</code>, <code>Eq</code>, and <code>Hash</code>. When constructed from an OS error code or <code>ErrorKind</code>, equality compares those semantics; when wrapping a custom error payload, <code>IoError</code> assigns a stable comparison key shared across clones so error values remain usable in assertions, state machines, and hash sets.
-        </p>
+        <h2>Core Primitives</h2>
+        <ul>
+          <li>
+            <strong><code>ReadCounter</code>, <code>WriteCounter</code> &amp; <code>IoCounter</code></strong> — count exact bytes transferred; <code>ReadCounter::zeros()</code> and <code>repeat(byte)</code> reject unbounded <code>read_to_end</code> calls, and <code>NullIo</code> provides a zero-cost sink/empty stream.
+          </li>
+          <li>
+            <strong><code>SplitIo</code> &amp; <code>IoPair&lt;R, W&gt;</code></strong> — split bidirectional sockets into independent <code>StreamReader</code> and <code>StreamWriter</code> handles and reunite them cleanly; <code>SplitIoError</code> and <code>JoinIoError</code> preserve handle ownership on failure.
+          </li>
+          <li>
+            <strong><code>CursorDeque</code></strong> — implements <code>Read</code>, <code>Write</code>, and <code>Seek</code> over <code>VecDeque&lt;u8&gt;</code>; <code class="code-wrap">CursorDeque::with_write_limit(deque, max_end)</code> caps seek-extended writes with <code>ErrorKind::FileTooLarge</code>. In <code>no_std</code> + <code>alloc</code>, exports <code>AsDequeRef</code> and <code>AsDequeMut</code>.
+          </li>
+          <li>
+            <strong><code>IoError</code></strong> — wraps <code>std::io::Error</code> with <code>Clone</code>, <code>PartialEq</code>, <code>Eq</code>, and <code>Hash</code> for deterministic state machines and assertions.
+          </li>
+        </ul>
       </section>
 
       <section id="cargo">
-        <h2>Cargo Setup and Feature Tiers</h2>
+        <h2>Cargo &amp; Feature Tiers</h2>
         <pre><code># Via the umbrella crate (re-exported in amplify::io)
 [dependencies]
 amplify = "5.0.0-beta.2"
 
-# Standalone with full std::io adapters (default)
+# Standalone with std::io adapters (default)
 [dependencies]
 amplify_io = "0.1.0"
 
-# Standalone in no_std + alloc (exports AsDequeRef and AsDequeMut)
+# Standalone in no_std + alloc (AsDequeRef, AsDequeMut)
 [dependencies]
 amplify_io = { version = "0.1.0", default-features = false, features = ["alloc"] }</code></pre>
       </section>
 
       <section id="examples">
-        <h2>Code Examples</h2>
+        <h2>Examples</h2>
 
-        <h3>Capped Seek-and-Write Over a Deque Cursor</h3>
+        <h3>Write-Capped Deque Cursor</h3>
         <pre><code>use std::collections::VecDeque;
 use std::io::{ErrorKind, Read, Write};
 use amplify::io::{CursorDeque, ReadCounter};
@@ -147,17 +128,17 @@ use amplify::io::{CursorDeque, ReadCounter};
 let mut input = ReadCounter::repeat(b'x');
 let mut output = CursorDeque::with_write_limit(VecDeque::new(), 8);
 
-// Seeking to offset 4 and copying 4 bytes fills the 4-byte gap with zeros:
+// Seeking to offset 4 and copying 4 bytes zero-fills the gap:
 output.set_position(4);
 std::io::copy(&amp;mut input.by_ref().take(4), &amp;mut output)?;
 assert_eq!(input.count(), 4);
 
-// Any write past the 8-byte cap fails immediately with FileTooLarge:
+// Any write past the 8-byte cap fails with FileTooLarge:
 assert_eq!(output.write(b"!").unwrap_err().kind(), ErrorKind::FileTooLarge);
 assert_eq!(output.into_inner(), *b"\0\0\0\0xxxx");
 # Ok::&lt;(), std::io::Error&gt;(())</code></pre>
 
-        <h3>Tracking Transferred Bytes Across Paired Streams</h3>
+        <h3>Paired Stream Counters &amp; Comparable Errors</h3>
         <pre><code>use std::io::{Cursor, Read, Write};
 use amplify::io::{IoCounter, IoError};
 
@@ -169,7 +150,6 @@ stream.write_all(&amp;buf)?;
 assert_eq!(stream.read_count(), 5);
 assert_eq!(stream.write_count(), 5);
 
-// Cloneable, equality-comparable I/O errors for deterministic state machines:
 let err = IoError::from(std::io::ErrorKind::UnexpectedEof);
 assert_eq!(err.clone(), err);
 # Ok::&lt;(), std::io::Error&gt;(())</code></pre>
@@ -186,7 +166,7 @@ assert_eq!(err.clone(), err);
         &copy; 2019&ndash;2026 <a href="https://ubideco.org">UBIDECO Labs</a>, Institute for Distributed and Cognitive Computing, Switzerland.
       </p>
       <p>
-        Open-source software from the <a href="https://github.com/rust-amplify">rust-amplify</a> organization (<a href="https://ubideco.org">ubideco.org</a>), distributed under the MIT and Apache-2.0 licenses. Pure HTML5 &amp; CSS3 &mdash; no JavaScript, animations, cookies, or trackers.
+        MIT / Apache-2.0 &middot; <a href="https://github.com/rust-amplify">github.com/rust-amplify</a> &middot; Pure HTML5 &amp; CSS3 &mdash; no JavaScript, cookies, or trackers.
       </p>
     </footer>
   </div>
